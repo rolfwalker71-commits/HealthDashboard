@@ -38,7 +38,7 @@ export function NotificationsPage() {
       <PageHeader title={t("notifications.title")} actions={
         <>
           <Button variant="secondary" onClick={() => readAll.mutate()} disabled={readAll.isPending || unread === 0}><CheckCheck className="size-4" aria-hidden />{t("notifications.markAllRead")}</Button>
-          <Link to="/einstellungen" className="surface inline-flex min-h-11 items-center rounded-xl px-4 text-sm">{t("notifications.settingsLink")}</Link>
+          <Link to="/einstellungen" className="surface inline-flex min-h-11 items-center rounded-md px-4 text-sm">{t("notifications.settingsLink")}</Link>
         </>} />
       <Segmented label={t("notifications.filter")} value={unreadOnly ? "unread" : "all"} onChange={(v) => setUnreadOnly(v === "unread")}
         options={[{ value: "all", label: t("notifications.filterAll") }, { value: "unread", label: t("notifications.filterUnread") }]} />

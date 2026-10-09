@@ -36,20 +36,33 @@ export function Chart({ option, height = 220, ariaLabel }: { option: EChartsCore
   return <div ref={ref} role="img" aria-label={ariaLabel} style={{ height, width: "100%" }} />;
 }
 
+/** Kategorische Reihenfolge der geprüften Palette (hell/dunkel), siehe dataviz-Palette. */
+export const SERIES_LIGHT = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#4a3aa7", "#e34948"];
+export const SERIES_DARK = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#008300", "#9085e9", "#e66767"];
+export const seriesColors = () => (isDark() ? SERIES_DARK : SERIES_LIGHT);
+
 export function withTheme(option: EChartsCoreOption): EChartsCoreOption {
   const dark = isDark();
-  const text = dark ? "#93a3b8" : "#5b6b7f";
-  const line = dark ? "#243049" : "#e3e8ee";
+  const text = dark ? "#8b92a1" : "#646d7e";
+  const line = dark ? "#262a32" : "#e7eaf0";
+  const panel = dark ? "#1d2025" : "#ffffff";
+  const edge = dark ? "#3a3f4a" : "#c9ced8";
   const o = option as Record<string, unknown>;
   return {
     backgroundColor: "transparent",
-    textStyle: { color: text },
-    color: [dark ? "#2dd4bf" : "#0f766e", "#f59e0b", "#6366f1", "#ef4444"],
-    grid: { left: 8, right: 12, top: 16, bottom: 8, containLabel: true },
-    tooltip: { trigger: "axis", confine: true },
+    textStyle: { color: text, fontSize: 11, fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif" },
+    color: seriesColors(),
+    grid: { left: 4, right: 10, top: 14, bottom: 4, containLabel: true },
     ...o,
-    xAxis: withDefaults(o.xAxis, { axisLine: { lineStyle: { color: line } }, axisLabel: { color: text } }),
-    yAxis: withDefaults(o.yAxis, { splitLine: { lineStyle: { color: line } }, axisLabel: { color: text } }),
+    tooltip: {
+      trigger: "axis", confine: true, backgroundColor: panel, borderColor: edge, borderWidth: 1, padding: [6, 10],
+      textStyle: { color: dark ? "#d4d7e0" : "#1f2430", fontSize: 12 },
+      axisPointer: { type: "line", lineStyle: { color: edge, width: 1 } },
+      extraCssText: "box-shadow:0 4px 14px rgba(0,0,0,.28);border-radius:6px;",
+      ...((o.tooltip as object | undefined) ?? {}),
+    },
+    xAxis: withDefaults(o.xAxis, { axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, axisLabel: { color: text, fontSize: 11 }, splitLine: { show: false } }),
+    yAxis: withDefaults(o.yAxis, { axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: line } }, axisLabel: { color: text, fontSize: 11 } }),
   };
 }
 

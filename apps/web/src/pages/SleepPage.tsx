@@ -64,7 +64,7 @@ function NightRow({ n }: { n: SleepNight }) {
   const { t } = useTranslation();
   const { user } = useAuth();
   return (
-    <li><Link to={`/gesundheit/schlaf/${n.date}`} className="surface flex items-center justify-between gap-3 rounded-2xl p-3">
+    <li><Link to={`/gesundheit/schlaf/${n.date}`} className="surface flex items-center justify-between gap-3 rounded-lg p-3">
       <div><div className="font-medium">{formatDay(n.date)}</div><div className="muted text-xs">{n.sleep_start && n.wake ? `${formatTime(n.sleep_start, user?.timezone)} – ${formatTime(n.wake, user?.timezone)}` : "–"}</div></div>
       <div className="text-right text-sm"><div className="font-medium">{formatDuration(n.asleep_s)}</div><div className="muted text-xs">{n.efficiency ? t("sleep.eff", { v: formatNumber(n.efficiency * 100, 0) }) : ""}{n.nap_s > 0 ? ` · ${t("sleep.nap", { v: formatDuration(n.nap_s) })}` : ""}</div></div>
     </Link></li>

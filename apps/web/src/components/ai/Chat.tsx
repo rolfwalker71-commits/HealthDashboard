@@ -17,7 +17,7 @@ function Bubble({ m, tz }: { m: AiMessage; tz?: string }) {
   const mine = m.role === "user";
   return (
     <li className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-      <div className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 sm:max-w-[80%] ${mine ? "bg-brand-700 text-white dark:bg-brand-600" : "surface"}`}>
+      <div className={`max-w-[92%] rounded-lg px-3.5 py-2.5 sm:max-w-[80%] ${mine ? "bg-brand-700 text-white dark:bg-brand-600" : "surface"}`}>
         <span className="sr-only">{mine ? t("ai.chat.you") : t("ai.chat.assistant")}: </span>
         {mine ? <p className="whitespace-pre-line break-words text-sm">{m.content}</p> : <Markdown text={m.content} />}
         {!mine && m.tool_calls && <ToolTrace calls={m.tool_calls} />}
@@ -67,7 +67,7 @@ export function Chat({ status, conversationId, onSelect }: { status: AiStatus; c
 
   return (
     <div className="flex min-h-[60vh] flex-col gap-3">
-      <p className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+      <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
         <strong>{t("ai.noDiagnosis")}</strong> {t("ai.disclaimer")}
       </p>
       <div className="min-h-0 flex-1 space-y-3" >
@@ -79,7 +79,7 @@ export function Chat({ status, conversationId, onSelect }: { status: AiStatus; c
               {EXAMPLE_KEYS.map((k) => (
                 <li key={k}>
                   <button type="button" disabled={send.isPending} onClick={() => submit(t(`ai.examples.${k}`))}
-                    className="surface min-h-11 w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-black/5 dark:hover:bg-white/5">
+                    className="surface min-h-11 w-full rounded-md px-3 py-2 text-left text-sm hover:bg-black/5 dark:hover:bg-white/5">
                     {t(`ai.examples.${k}`)}
                   </button>
                 </li>
@@ -104,12 +104,12 @@ export function Chat({ status, conversationId, onSelect }: { status: AiStatus; c
         )}
         <div ref={end} />
       </div>
-      <form onSubmit={onSubmit} className="surface sticky bottom-0 space-y-2 rounded-2xl p-3">
+      <form onSubmit={onSubmit} className="surface sticky bottom-0 space-y-2 rounded-lg p-3">
         <label className="block text-sm">
           <span className="sr-only">{t("ai.chat.inputLabel")}</span>
           <textarea value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} rows={2} maxLength={4000}
             placeholder={t("ai.chat.placeholder")} aria-label={t("ai.chat.inputLabel")} disabled={send.isPending}
-            className="min-h-11 w-full resize-y rounded-xl border bg-[var(--surface)] px-3 py-2 text-base" style={{ borderColor: "var(--border)" }} />
+            className="min-h-11 w-full resize-y rounded-md border bg-[var(--surface)] px-3 py-2 text-base" style={{ borderColor: "var(--border)" }} />
         </label>
         <div className="flex flex-wrap items-center justify-between gap-2">
           {status.models.length > 1 ? (

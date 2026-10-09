@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Chart } from "./Chart";
+import { Chart, seriesColors } from "./Chart";
 import { displayValue, formatValue, pointValue, type Stat } from "../lib/catalog";
 import { formatDay, formatNumber } from "../lib/format";
 import type { CatalogType, Series } from "../lib/types";
@@ -11,21 +11,32 @@ export function MetricChart({ series, type, stat, kind, height }: {
 }) {
   const { t } = useTranslation();
   const option = useMemo(() => {
+    const color = seriesColors()[0];
     const data = series.points.map((p) => {
       const v = pointValue(p, stat);
       return [p.bucket, v === null ? null : displayValue(type, series.type, v).value] as [string, number | null];
     });
     const unit = displayValue(type, series.type, series.points.find((p) => p.sum !== null)?.sum ?? 1).unit;
     return {
+      grid: { top: 26, left: 4, right: 12, bottom: 4, containLabel: true },
       tooltip: {
         trigger: "axis",
-        valueFormatter: (v: number | null) => (v === null || v === undefined ? "–" : `${formatNumber(Number(v), 2)} ${unit}`.trim()),
+        formatter: (params: { axisValue: number; value: [string, number | null]; marker: string }[]) => {
+          const p = params[0];
+          if (!p) return "";
+          const v = p.value?.[1];
+          const day = formatDay(new Date(p.axisValue).toISOString().slice(0, 10));
+          return `<div style="font-size:11px;opacity:.7;margin-bottom:2px">${day}</div>${p.marker}<b>${v === null || v === undefined ? "–" : `${formatNumber(Number(v), 2)} ${unit}`.trim()}</b>`;
+        },
       },
-      xAxis: { type: "time", axisLabel: { formatter: (v: number) => formatDay(new Date(v).toISOString().slice(0, 10)).slice(0, 5) } },
-      yAxis: { type: "value", scale: kind === "line", name: unit, nameTextStyle: { align: "left" } },
+      xAxis: { type: "time", splitNumber: 6, axisLabel: { hideOverlap: true, showMinLabel: false, showMaxLabel: false,  formatter: (v: number) => formatDay(new Date(v).toISOString().slice(0, 10)).slice(0, 5) } },
+      yAxis: { type: "value", scale: kind === "line", name: unit, nameGap: 10, nameTextStyle: { align: "left", fontSize: 11, padding: [0, 0, 0, 0] } },
       series: [{
-        type: kind, data, showSymbol: series.points.length < 40, smooth: false, connectNulls: false,
-        ...(kind === "bar" ? { barMaxWidth: 18, itemStyle: { borderRadius: [4, 4, 0, 0] } } : { lineStyle: { width: 2 }, areaStyle: { opacity: 0.08 } }),
+        type: kind, data, showSymbol: false, symbolSize: 7, smooth: false, connectNulls: false,
+        ...(kind === "bar"
+          ? { barMaxWidth: 16, itemStyle: { color, borderRadius: [3, 3, 0, 0] }, emphasis: { itemStyle: { color } } }
+          : { lineStyle: { width: 1.75, color }, itemStyle: { color, borderColor: "transparent" },
+              areaStyle: { color: { type: "linear", x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: `${color}55` }, { offset: 1, color: `${color}00` }] } } }),
       }],
     };
   }, [series, type, stat, kind]);

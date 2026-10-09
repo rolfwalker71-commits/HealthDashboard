@@ -31,7 +31,7 @@ export function ViewAsBar() {
         {list.map((x) => <option key={x.owner.id} value={x.owner.id}>{x.owner.display_name}</option>)}
       </Select></div>
       {current && (
-        <div role="status" className="flex items-start gap-2 rounded-xl bg-sky-50 p-3 text-sm text-sky-900 dark:bg-sky-950 dark:text-sky-200">
+        <div role="status" className="flex items-start gap-2 rounded-md bg-sky-50 p-3 text-sm text-sky-900 dark:bg-sky-950 dark:text-sky-200">
           <Eye className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>{t("sharing.banner", { name: active?.owner.display_name ?? "…", categories: (active?.categories ?? []).map((c) => (c === "gps" ? t("sharing.gps") : t(`group.${c}`))).join(", ") })}</span>
         </div>

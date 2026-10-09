@@ -29,7 +29,7 @@ export function ReportsPage() {
         {list.isPending ? <Spinner /> : list.isError ? <ErrorBox error={list.error} /> : list.data.length === 0 ? <Empty>{t("reports.empty")}</Empty> : (
           <ul className="grid gap-2">{list.data.map((r) => (
             <li key={r.id}>
-              <Link to={`/berichte/${r.id}`} className="surface flex min-h-14 items-center gap-3 rounded-2xl px-4 py-2">
+              <Link to={`/berichte/${r.id}`} className="surface flex min-h-14 items-center gap-3 rounded-lg px-4 py-2">
                 <FileText className="size-5 shrink-0 text-brand-600" aria-hidden />
                 <span className="min-w-0 flex-1"><span className="block truncate font-medium">{r.title}</span>
                   <span className="muted block text-xs">{t("reports.createdOn", { date: formatDateTime(r.created_at, tz) })}{r.automatic ? ` · ${t("reports.automatic")}` : ""}</span></span>
@@ -105,7 +105,7 @@ function Schedules() {
       <Card className="space-y-2">
         <p className="muted text-sm">{t("reports.schedules.intro")}</p>
         {items.map((s) => (
-          <fieldset key={s.kind} className="rounded-xl border p-3" style={{ borderColor: "var(--border)" }}>
+          <fieldset key={s.kind} className="rounded-md border p-3" style={{ borderColor: "var(--border)" }}>
             <legend className="px-1 text-sm font-medium">{t(`reports.schedules.${s.kind}`)}</legend>
             <Check label={t("reports.schedules.enabled")} hint={t(`reports.schedules.${s.kind}Hint`)} checked={s.enabled} onChange={(e) => change(s.kind, { enabled: e.target.checked })} disabled={save.isPending} />
             <Check label={t("reports.withAi")} checked={s.include_ai} disabled={!s.enabled || save.isPending} onChange={(e) => change(s.kind, { include_ai: e.target.checked })} />

@@ -25,12 +25,12 @@ export function ConversationList({ items, activeId, onSelect, onNew }: {
         {items.map((c) => (
           <li key={c.id} className="flex items-stretch gap-1">
             <button type="button" aria-current={c.id === activeId ? "true" : undefined} onClick={() => onSelect(c.id)}
-              className={`min-h-11 min-w-0 flex-1 rounded-xl px-3 py-1 text-left text-sm hover:bg-black/5 dark:hover:bg-white/10 ${c.id === activeId ? "bg-black/5 font-medium dark:bg-white/10" : ""}`}>
+              className={`min-h-11 min-w-0 flex-1 rounded-md px-3 py-1 text-left text-sm hover:bg-black/5 dark:hover:bg-white/10 ${c.id === activeId ? "bg-black/5 font-medium dark:bg-white/10" : ""}`}>
               <span className="block truncate">{c.title || t("ai.conversations.untitled")}</span>
               <span className="muted block text-xs">{formatDateTime(c.updated_at, user?.timezone)}</span>
             </button>
             <button type="button" aria-label={t("ai.conversations.delete", { title: c.title || t("ai.conversations.untitled") })}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-black/5 dark:hover:bg-white/10"
               onClick={() => { if (window.confirm(t("ai.conversations.confirmDelete"))) del.mutate(c.id); }}>
               <Trash2 className="size-4" aria-hidden />
             </button>

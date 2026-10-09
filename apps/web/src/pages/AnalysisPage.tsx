@@ -138,7 +138,7 @@ function CorrelationPanel({ opts, range_, initial }: { opts: ReturnType<typeof u
           {scatter && <Chart option={scatter} height={260} ariaLabel={t("corr.title")} />}
         </>
       )}
-      <p role="note" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">{t("corr.warning")}</p>
+      <p role="note" className="rounded-md bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">{t("corr.warning")}</p>
     </Card>
   );
 }

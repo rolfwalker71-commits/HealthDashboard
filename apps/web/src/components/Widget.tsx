@@ -8,6 +8,7 @@ import { formatDate, formatDay, formatDuration, formatNumber, isoDay } from "../
 import { formatPace, sportIcon } from "../lib/sport";
 import type { Ring, SleepOverview, WorkoutSummary } from "../lib/types";
 import { MetricChart } from "./MetricChart";
+import { Chart, seriesColors } from "./Chart";
 import { GoalWidget } from "./reports/GoalWidget";
 import { Card, Empty, ErrorBox, Spinner } from "./ui";
 import { defaultStat, formatValue, type Stat } from "../lib/catalog";
@@ -39,12 +40,12 @@ export function WidgetCard({ widget, timeZone }: { widget: Widget; timeZone: str
   const title = widget.kind === "goal" && !widget.title ? t("widget.kind.goal") : widgetTitle(widget, name);
 
   return (
-    <Card className="flex h-full min-h-40 flex-col gap-2">
+    <Card className="flex h-full min-h-36 flex-col gap-2 !p-3">
       <div className="flex items-start justify-between gap-2">
-        <h2 className="text-sm font-medium">{title}</h2>
-        {widget.kind === "workouts" && <Link to="/aktivitaeten" className="text-xs text-brand-700 underline dark:text-brand-300">{t("common.details")}</Link>}
-        {widget.kind === "sleep" && <Link to="/gesundheit/schlaf" className="text-xs text-brand-700 underline dark:text-brand-300">{t("common.details")}</Link>}
-        {type && <Link to={`/gesundheit/${encodeURIComponent(type)}`} className="text-xs text-brand-700 underline dark:text-brand-300">{t("common.details")}</Link>}
+        <h2 className="panel-title truncate">{title}</h2>
+        {widget.kind === "workouts" && <Link to="/aktivitaeten" className="panel-link shrink-0">{t("common.details")}</Link>}
+        {widget.kind === "sleep" && <Link to="/gesundheit/schlaf" className="panel-link shrink-0">{t("common.details")}</Link>}
+        {type && <Link to={`/gesundheit/${encodeURIComponent(type)}`} className="panel-link shrink-0">{t("common.details")}</Link>}
       </div>
       {widget.kind === "number" && stat === "latest" ? <LatestBody type={type} timeZone={timeZone} /> : null}
       {widget.kind === "number" && stat !== "latest" ? <StatBody type={type} stat={stat} range={range} /> : null}
@@ -74,7 +75,7 @@ function LatestBody({ type, timeZone }: { type: string; timeZone: string }) {
     return <ErrorBox error={q.error} />;
   }
   if (!row) return <Empty>{t("common.noData")}</Empty>;
-  return <BigNumber value={formatValue(spec, type, row.value)} sub={formatDateTime(row.at, timeZone)} />;
+  return <BigNumber value={formatValue(spec, type, row.value)} sub={formatDateTime(row.at, timeZone)} spark={<Spark type={type} />} />;
 }
 
 function StatBody({ type, stat, range }: { type: string; stat: Stat; range: RangeKey }) {
@@ -89,7 +90,7 @@ function StatBody({ type, stat, range }: { type: string; stat: Stat; range: Rang
   const sum = pts.reduce((a, p) => a + (p.sum ?? 0), 0);
   const n = pts.reduce((a, p) => a + p.count, 0);
   const value = stat === "sum" ? sum : stat === "min" ? Math.min(...pts.map((p) => p.min ?? Infinity)) : stat === "max" ? Math.max(...pts.map((p) => p.max ?? -Infinity)) : (pts.reduce((a, p) => a + (p.avg ?? 0) * p.count, 0) / (n || 1));
-  return <BigNumber value={formatValue(map.get(type), type, value)} sub={t(`range.${range}`)} />;
+  return <BigNumber value={formatValue(map.get(type), type, value)} sub={t(`range.${range}`)} spark={<Spark type={type} />} />;
 }
 
 function SeriesBody({ type, kind, stat, range, bucket, height }: { type: string; kind: "line" | "bar"; stat: Stat; range: RangeKey; bucket: Bucket; height: number }) {
@@ -116,13 +117,32 @@ function SeriesBody({ type, kind, stat, range, bucket, height }: { type: string;
   );
 }
 
-function BigNumber({ value, sub }: { value: string; sub?: string }) {
+function BigNumber({ value, sub, spark }: { value: string; sub?: string; spark?: React.ReactNode }) {
   return (
-    <div className="mt-auto">
-      <div className="text-3xl font-semibold tracking-tight">{value}</div>
+    <div className="mt-auto flex flex-col gap-1">
+      <div className="stat-value text-4xl" style={{ color: "var(--accent)" }}>{value}</div>
       {sub && <div className="muted text-xs">{sub}</div>}
+      {spark}
     </div>
   );
+}
+
+/** Kleiner Verlauf der letzten 30 Tage unter der Kennzahl (wie ein «Stat»-Panel). Fehler und leere Reihen bleiben unsichtbar. */
+function Spark({ type }: { type: string }) {
+  const { from, to } = rangeToDates("30d");
+  const q = useSeries(type, from, to, "day");
+  const pts = q.data?.points.map((p) => [p.bucket, p.avg ?? p.sum] as [string, number | null]).filter((p) => p[1] !== null) ?? [];
+  if (pts.length < 2) return null;
+  const color = seriesColors()[0];
+  const option = {
+    grid: { left: 0, right: 0, top: 2, bottom: 0, containLabel: false },
+    tooltip: { show: false },
+    xAxis: { type: "time", show: false },
+    yAxis: { type: "value", show: false, scale: true },
+    series: [{ type: "line", data: pts, showSymbol: false, silent: true, lineStyle: { width: 1.5, color },
+      areaStyle: { color: { type: "linear", x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: `${color}44` }, { offset: 1, color: `${color}00` }] } } }],
+  };
+  return <div aria-hidden className="-mx-1 mt-1"><Chart option={option} height={44} ariaLabel="" /></div>;
 }
 
 function RingsBody() {
@@ -152,8 +172,8 @@ function SleepBody() {
   const seg = (v: number, c: string) => <div style={{ width: `${(v / total) * 100}%`, background: c }} />;
   return (
     <div className="mt-auto space-y-2">
-      <div className="text-3xl font-semibold tracking-tight">{formatDuration(n.asleep_s)}</div>
-      <div className="flex h-2 overflow-hidden rounded-full">{seg(n.deep_s, "#4338ca")}{seg(n.core_s, "#6366f1")}{seg(n.rem_s, "#a855f7")}{seg(n.unspecified_s, "#94a3b8")}{seg(n.awake_s, "#f59e0b")}</div>
+      <div className="stat-value text-4xl" style={{ color: "var(--accent)" }}>{formatDuration(n.asleep_s)}</div>
+      <div className="flex h-2 gap-0.5 overflow-hidden rounded-full">{seg(n.deep_s, "#4338ca")}{seg(n.core_s, "#6366f1")}{seg(n.rem_s, "#a855f7")}{seg(n.unspecified_s, "#94a3b8")}{seg(n.awake_s, "#f59e0b")}</div>
       <div className="muted text-xs">{formatDate(`${n.date}T12:00:00`)}{n.efficiency ? ` · ${t("sleep.eff", { v: formatNumber(n.efficiency * 100, 0) })}` : ""}</div>
     </div>
   );

@@ -75,6 +75,6 @@ function MapLibreRouteMap({ route, cursor, height = 320, extra }: Props) {
     else marker.current.setLngLat([p.lon, p.lat]);
   }, [cursor, route]);
 
-  if (failed) return <div role="status" className="muted rounded-xl border p-4 text-sm" style={{ borderColor: "var(--border)" }}>{t("map.unavailable")}</div>;
-  return <div ref={el} role="region" aria-label={t("map.label")} className="overflow-hidden rounded-xl" style={{ height }} />;
+  if (failed) return <div role="status" className="muted rounded-md border p-4 text-sm" style={{ borderColor: "var(--border)" }}>{t("map.unavailable")}</div>;
+  return <div ref={el} role="region" aria-label={t("map.label")} className="overflow-hidden rounded-md" style={{ height }} />;
 }

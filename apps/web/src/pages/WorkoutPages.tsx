@@ -84,7 +84,7 @@ export function WorkoutDetailPage() {
         {d.zones.some((z) => z.seconds > 0) ? <ZoneBars zones={d.zones} ariaLabel={t("workouts.zones")} /> : <p className="muted text-sm">{t("workouts.noZones")}</p>}
         <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); savePref.mutate(); }}>
           <label className="block space-y-1 text-sm"><span className="muted">{t("workouts.maxHrSetting")}</span>
-            <input type="number" min={100} max={240} value={maxHr} placeholder={String(d.max_hr_setting)} onChange={(e) => setMaxHr(e.target.value)} className="min-h-11 w-28 rounded-xl border bg-[var(--surface)] px-3" style={{ borderColor: "var(--border)" }} /></label>
+            <input type="number" min={100} max={240} value={maxHr} placeholder={String(d.max_hr_setting)} onChange={(e) => setMaxHr(e.target.value)} className="min-h-11 w-28 rounded-md border bg-[var(--surface)] px-3" style={{ borderColor: "var(--border)" }} /></label>
           <Button type="submit" variant="secondary" disabled={!maxHr || savePref.isPending}>{t("common.save")}</Button>
         </form>
         <p className="muted text-xs">{t("workouts.zoneNote")}</p>

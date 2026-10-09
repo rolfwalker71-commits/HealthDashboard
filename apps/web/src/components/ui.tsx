@@ -4,25 +4,25 @@ import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAt
 import { useTranslation } from "react-i18next";
 
 export function Card({ className, children, ...rest }: { className?: string; children: ReactNode } & React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={clsx("surface rounded-2xl p-4 shadow-sm", className)} {...rest}>{children}</div>;
+  return <div className={clsx("panel p-4", className)} {...rest}>{children}</div>;
 }
 
 export function Button({ variant = "primary", className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "danger" | "ghost" }) {
   const styles = {
-    primary: "bg-brand-700 text-white hover:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-500",
-    secondary: "surface hover:bg-black/5 dark:hover:bg-white/5",
+    primary: "bg-brand-600 text-white hover:bg-brand-500 dark:bg-brand-600 dark:hover:bg-brand-500",
+    secondary: "surface hover-bg",
     danger: "bg-red-600 text-white hover:bg-red-700",
-    ghost: "hover:bg-black/5 dark:hover:bg-white/10",
+    ghost: "hover-bg",
   }[variant];
   return (
     <button
-      className={clsx("inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium transition disabled:opacity-50", styles, className)}
+      className={clsx("inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-3.5 text-sm font-medium transition md:min-h-9 disabled:opacity-50", styles, className)}
       {...rest}
     />
   );
 }
 
-const field = "min-h-11 w-full rounded-xl border px-3 text-base bg-[var(--surface)] border-[var(--border)]";
+const field = "min-h-10 w-full rounded-md border px-3 text-sm bg-[var(--surface-2)] border-[var(--border)] md:min-h-9";
 export function Input({ label, className, id, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   const fid = id ?? `f-${label.replace(/\W+/g, "-").toLowerCase()}`;
   return (
@@ -54,20 +54,20 @@ export function ErrorBox({ error }: { error: unknown }) {
   const msg = error instanceof Error ? error.message : String(error);
   const offline = typeof navigator !== "undefined" && !navigator.onLine;
   return (
-    <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
+    <div role="alert" className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
       {offline ? t("common.offlineError") : msg}
     </div>
   );
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="rounded-xl border border-dashed p-6 text-center text-sm muted" style={{ borderColor: "var(--border)" }}>{children}</div>;
+  return <div className="rounded-md border border-dashed p-6 text-center text-sm muted" style={{ borderColor: "var(--border)" }}>{children}</div>;
 }
 
 export function PageHeader({ title, actions }: { title: string; actions?: ReactNode }) {
   return (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
       <div className="flex items-center gap-2">{actions}</div>
     </div>
   );
@@ -77,10 +77,10 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
   value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex rounded-xl border p-0.5" style={{ borderColor: "var(--border)" }}>
+    <div role="group" aria-label={label} className="inline-flex rounded-md border p-0.5" style={{ borderColor: "var(--border)" }}>
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}
-          className={clsx("min-h-9 rounded-[10px] px-3 text-sm", o.value === value ? "bg-brand-700 text-white dark:bg-brand-600" : "hover:bg-black/5 dark:hover:bg-white/10")}>
+          className={clsx("min-h-9 rounded px-3 text-sm md:min-h-8", o.value === value ? "bg-brand-600 text-white" : "hover-bg")}>
           {o.label}
         </button>
       ))}

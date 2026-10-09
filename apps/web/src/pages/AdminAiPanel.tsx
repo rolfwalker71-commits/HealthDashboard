@@ -51,7 +51,7 @@ function Providers() {
       <ul className="divide-y" style={{ borderColor: "var(--border)" }}>
         {list.data?.map((p) => <ProviderRow key={p.id} p={p} onChange={refresh} />)}
       </ul>
-      <form onSubmit={onAdd} className="space-y-3 rounded-xl border p-3" style={{ borderColor: "var(--border)" }} aria-label={t("ai.admin.addProvider")}>
+      <form onSubmit={onAdd} className="space-y-3 rounded-md border p-3" style={{ borderColor: "var(--border)" }} aria-label={t("ai.admin.addProvider")}>
         <h4 className="text-sm font-medium">{t("ai.admin.addProvider")}</h4>
         <div className="grid gap-3 sm:grid-cols-2">
           <Select label={t("ai.admin.kind")} value={kind} onChange={(e) => setKind(e.target.value as ProviderKind)}>
@@ -115,13 +115,13 @@ function ProviderRow({ p, onChange }: { p: AdminProvider; onChange: () => void }
       </div>
       {test.isPending && <Spinner label={t("ai.admin.testing")} />}
       {result && (
-        <div role="status" className={`rounded-xl border p-3 text-sm ${result.ok ? "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100" : "border-red-300 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"}`}>
+        <div role="status" className={`rounded-md border p-3 text-sm ${result.ok ? "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100" : "border-red-300 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"}`}>
           {result.ok ? t("ai.admin.testOk", { count: result.model_count ?? 0 }) : (msg ?? t("ai.admin.testFailed"))}
         </div>
       )}
       {(patch.isError || del.isError || test.isError || load.isError || imp.isError) && <ErrorBox error={patch.error ?? del.error ?? test.error ?? load.error ?? imp.error} />}
       {remote && (
-        <fieldset className="space-y-2 rounded-xl border p-3" style={{ borderColor: "var(--border)" }}>
+        <fieldset className="space-y-2 rounded-md border p-3" style={{ borderColor: "var(--border)" }}>
           <legend className="px-1 text-sm font-medium">{t("ai.admin.remoteModels", { count: remote.length })}</legend>
           {remote.length === 0 && <p className="muted text-sm">{t("ai.admin.noRemoteModels")}</p>}
           <ul className="max-h-60 space-y-1 overflow-y-auto">

@@ -41,7 +41,7 @@ export function ActivitiesPage() {
         <div className="w-48"><Select label={t("workouts.sport")} value={sport} onChange={(e) => setSport(e.target.value)}>
           <option value="">{t("workouts.allSports")}</option>{sports.map((s) => <option key={s} value={s}>{sportLabel(t, s)}</option>)}</Select></div>
         <label className="block space-y-1 text-sm"><span className="muted">{t("workouts.minKm")}</span>
-          <input type="number" min={0} step={1} value={minKm} onChange={(e) => setMinKm(e.target.value)} className="min-h-11 w-28 rounded-xl border bg-[var(--surface)] px-3" style={{ borderColor: "var(--border)" }} /></label>
+          <input type="number" min={0} step={1} value={minKm} onChange={(e) => setMinKm(e.target.value)} className="min-h-11 w-28 rounded-md border bg-[var(--surface)] px-3" style={{ borderColor: "var(--border)" }} /></label>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -66,7 +66,7 @@ export function ActivitiesPage() {
             const pace = w.distance_m && w.duration_s ? w.duration_s / (w.distance_m / 1000) : null;
             const on = picked.includes(w.id);
             return (
-              <li key={w.id} className={clsx("surface flex items-center gap-3 rounded-2xl p-3", on && "ring-2 ring-brand-600")}>
+              <li key={w.id} className={clsx("surface flex items-center gap-3 rounded-lg p-3", on && "ring-2 ring-brand-600")}>
                 <input type="checkbox" className="size-5" checked={on} onChange={() => toggle(w.id)} aria-label={t("workouts.select", { name: sportLabel(t, w.activity_name) })} />
                 <Link to={`/aktivitaeten/${w.id}`} className="flex min-w-0 flex-1 items-center gap-3">
                   <Icon className="size-6 shrink-0 text-brand-600" aria-hidden />

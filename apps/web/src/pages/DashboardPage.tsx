@@ -78,7 +78,7 @@ export function DashboardPage() {
         {list.data.map((d) => (
           <button key={d.id} role="tab" aria-selected={d.id === active.id} disabled={editing}
             onClick={() => setActiveId(d.id)}
-            className={clsx("min-h-9 rounded-full px-4 text-sm", d.id === active.id ? "bg-brand-700 text-white dark:bg-brand-600" : "surface")}>{d.name}</button>
+            className={clsx("min-h-9 rounded-md px-3.5 text-[13px] font-medium", d.id === active.id ? "bg-brand-600 text-white" : "surface hover-bg")}>{d.name}</button>
         ))}
         {!editing && <Button variant="ghost" className="min-h-9" onClick={() => create.mutate()}><Plus className="size-4" aria-hidden />{t("dashboard.new")}</Button>}
       </div>
@@ -95,7 +95,7 @@ export function DashboardPage() {
       {widgets.length === 0 ? <Empty>{t("dashboard.empty")}</Empty> : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
           <SortableContext items={widgets.map((w) => w._key)} strategy={rectSortingStrategy}>
-            <div className="grid auto-rows-[minmax(11rem,auto)] gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid auto-rows-[minmax(10rem,auto)] gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {widgets.map((w) => (
                 <SortableWidget key={w._key} id={w._key} editing={editing} widget={w}
                   timeZone={user?.timezone ?? "Europe/Zurich"}
@@ -123,7 +123,7 @@ function SortableWidget({ id, editing, widget, timeZone, onChange, onRemove }: {
     <div ref={s.setNodeRef} style={style} className={clsx("relative", widthClass(widget.width), heightClass(widget.height))}>
       <WidgetCard widget={widget} timeZone={timeZone} />
       {editing && (
-        <div className="absolute inset-x-2 top-2 flex items-center justify-between gap-1 rounded-xl bg-[var(--surface)]/90 p-1 shadow backdrop-blur">
+        <div className="absolute inset-x-2 top-2 flex items-center justify-between gap-1 rounded-md bg-[var(--surface)]/90 p-1 shadow backdrop-blur">
           <button className="flex min-h-9 cursor-grab touch-none items-center gap-1 rounded-lg px-2 text-xs" aria-label={t("dashboard.move", { name: widgetTitle(widget, name) })} {...s.attributes} {...s.listeners}>
             <GripVertical className="size-4" aria-hidden />{t("dashboard.dragHint")}
           </button>

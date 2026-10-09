@@ -51,5 +51,5 @@ export function AppleRouteMap({ route, cursor, height = 320, extra, onFail }: {
     if (p) { s.cursor = new s.mapkit.MarkerAnnotation(new s.mapkit.Coordinate(p.lat, p.lon), { color: "#2563eb", glyphText: "•" }); s.map.addAnnotation(s.cursor); }
   }, [cursor, route]);
 
-  return <div ref={el} role="region" aria-label={t("map.label")} data-map="apple" className="overflow-hidden rounded-xl" style={{ height }} />;
+  return <div ref={el} role="region" aria-label={t("map.label")} data-map="apple" className="overflow-hidden rounded-md" style={{ height }} />;
 }

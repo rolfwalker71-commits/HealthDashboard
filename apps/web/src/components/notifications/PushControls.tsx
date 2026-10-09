@@ -25,7 +25,7 @@ export function PushControls() {
       <h2 id="push-title" className="flex items-center gap-2 text-lg font-semibold"><BellRing className="size-5 text-brand-600" aria-hidden />{t("push.title")}</h2>
       <p className="muted text-sm">{t("push.intro")}</p>
       {availability === "ios-install" && (
-        <div role="note" className="flex gap-3 rounded-xl border p-3 text-sm" style={{ borderColor: "var(--border)" }}>
+        <div role="note" className="flex gap-3 rounded-md border p-3 text-sm" style={{ borderColor: "var(--border)" }}>
           <Smartphone className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden />
           <div><p className="font-medium">{t("push.ios.title")}</p>
             <ol className="mt-1 list-decimal space-y-1 pl-5"><li>{t("push.ios.step1")}</li><li>{t("push.ios.step2")}</li><li>{t("push.ios.step3")}</li></ol></div>
@@ -46,7 +46,7 @@ export function PushControls() {
           {test.data && <p role="status" className="text-sm">{test.data.delivered > 0 ? t("push.testSent") : t("push.testNone")}</p>}
         </>
       )}
-      {err ? <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
+      {err ? <p role="alert" className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
         {on.error ? t(pushErrorKey(on.error)) : <ErrorBox error={err} />}</p> : null}
       <p className="muted text-xs">{t("push.privacy")}</p>
     </Card>

@@ -65,7 +65,7 @@ function PersonGrant({ person, categories, current, label }: { person: Person; c
             <span>{label(c.id)}{c.sensitive && <span className="ml-1 text-xs text-amber-700 dark:text-amber-300">· {t("sharing.sensitive")}</span>}</span>
           </label>))}
       </fieldset>
-      {sel.includes("gps") && <p role="note" className="rounded-xl bg-amber-50 p-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">{t("sharing.gpsWarning")}</p>}
+      {sel.includes("gps") && <p role="note" className="rounded-md bg-amber-50 p-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">{t("sharing.gpsWarning")}</p>}
       {save.isError && <ErrorBox error={save.error} />}
       <div className="flex gap-2"><Button onClick={() => save.mutate()} disabled={!dirty || save.isPending}>{t("sharing.save")}</Button>
         {current.length > 0 && <Button variant="secondary" onClick={() => { if (confirm(t("sharing.confirmRevoke", { name: person.display_name }))) revoke.mutate(); }}>{t("sharing.revokeAll")}</Button>}</div>

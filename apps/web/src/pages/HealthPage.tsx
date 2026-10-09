@@ -39,9 +39,9 @@ export function HealthListPage() {
           <label className="relative mb-4 block">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 muted" aria-hidden />
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("health.search")} aria-label={t("health.search")}
-              className="min-h-11 w-full rounded-xl border bg-[var(--surface)] pl-9 pr-3" style={{ borderColor: "var(--border)" }} />
+              className="min-h-11 w-full rounded-md border bg-[var(--surface)] pl-9 pr-3" style={{ borderColor: "var(--border)" }} />
           </label>
-          <Link to="/gesundheit/schlaf" className="surface mb-4 flex min-h-14 items-center justify-between rounded-2xl px-4"><span className="font-medium">{t("sleep.title")}</span><span className="muted text-xs">{t("sleep.linkHint")}</span></Link>
+          <Link to="/gesundheit/schlaf" className="surface mb-4 flex min-h-14 items-center justify-between rounded-lg px-4"><span className="font-medium">{t("sleep.title")}</span><span className="muted text-xs">{t("sleep.linkHint")}</span></Link>
           <div className="space-y-6">
             {groups.map(([group, items]) => (
               <section key={group} aria-labelledby={`g-${group}`}>
@@ -49,7 +49,7 @@ export function HealthListPage() {
                 <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {items.sort((a, b) => name(a.spec.id).localeCompare(name(b.spec.id))).map(({ spec, count }) => (
                     <li key={spec.id}>
-                      <Link to={`/gesundheit/${encodeURIComponent(spec.id)}`} className="surface flex min-h-14 items-center justify-between rounded-2xl px-4">
+                      <Link to={`/gesundheit/${encodeURIComponent(spec.id)}`} className="surface flex min-h-14 items-center justify-between rounded-lg px-4">
                         <span>{name(spec.id)}</span><span className="muted text-xs">{t("health.samples", { count: formatNumber(count, 0) })}</span>
                       </Link>
                     </li>
