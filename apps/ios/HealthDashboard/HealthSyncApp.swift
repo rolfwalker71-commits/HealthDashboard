@@ -1,5 +1,6 @@
 import SwiftUI
 import BackgroundTasks
+import UserNotifications
 
 @main
 struct HealthSyncApp: App {
@@ -26,14 +27,22 @@ struct HealthSyncApp: App {
     }
 }
 
-final class AppDelegate: NSObject, UIApplicationDelegate {
+final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         // BGTask-Handler und Observer-Queries müssen bei jedem Start (auch im Hintergrund) bereitstehen.
         BackgroundScheduler.register()
+        UNUserNotificationCenter.current().delegate = self
         Task { @MainActor in AppModel.shared.bootstrap() }
         return true
+    }
+
+    /// Mitteilungen auch anzeigen, während die App im Vordergrund ist.
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter, willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions {
+        [.banner, .list]
     }
 }

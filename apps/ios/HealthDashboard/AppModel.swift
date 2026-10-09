@@ -4,6 +4,7 @@ import Observation
 import SwiftUI
 import UIKit
 import UserNotifications
+import WidgetKit
 
 enum Reachability {
     case unknown, reachable, unreachable
@@ -41,6 +42,8 @@ final class AppModel {
     private(set) var isWifi = true
     private(set) var supportedIDs: Set<String> = []
     private(set) var requestState = AuthorizationRequestState.unknown
+    /// Wird wahr, sobald der Anfragestatus von Health einmal abgefragt wurde.
+    private(set) var requestStateResolved = false
     private(set) var startupProblem: String?
 
     // Geräte-Tab
@@ -62,6 +65,8 @@ final class AppModel {
     private var snapshotRefreshPending = false
 
     var isSignedIn: Bool { credentials != nil }
+    /// Einrichtung zeigen, solange nicht angemeldet oder der Health-Zugriff noch nie angefragt wurde.
+    var needsOnboarding: Bool { !isSignedIn || requestState == .shouldRequest }
     var isRunning: Bool { snapshot.isRunning }
 
     private init() {
@@ -175,6 +180,7 @@ final class AppModel {
         case .cancelled, .skippedBackoff, .deferred: break
         }
         await refreshSnapshot()
+        publishWidgetStatus()
         await evaluateAlerts()
         return outcome
     }
@@ -209,6 +215,7 @@ final class AppModel {
 
     func refreshRequestState() async {
         requestState = await healthKit.authorizationRequestState(catalog: catalog)
+        requestStateResolved = true
     }
 
     var healthDataAvailable: Bool { HealthKitService.isAvailable }
@@ -275,7 +282,8 @@ final class AppModel {
             configureSession()
             startObserving()
             await requestNotificationPermission()
-            Task { await sync(.manual) }
+            // Ohne Health-Freigabe (Einrichtung, Schritt 3) gäbe der Sync nur Fehler; er startet nach der Freigabe.
+            if requestState != .shouldRequest { Task { await sync(.manual) } }
             return nil
         } catch {
             return describe(error)
@@ -291,6 +299,9 @@ final class AppModel {
         client = nil
         credentials = nil
         snapshot = SyncSnapshot()
+        WidgetStatus.clear()
+        WidgetCenter.shared.reloadAllTimelines()
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [Self.staleReminderID])
         devices = []
         sessions = []
         reachability = .unknown
@@ -400,15 +411,56 @@ final class AppModel {
         _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert])
     }
 
-    /// Hinweis, wenn seit über 24 h trotz Verbindung nichts erfolgreich synchronisiert wurde (höchstens einmal je 24 h).
+    static let staleReminderID = "stale-reminder"
+    private static let staleAfter: TimeInterval = Double(WidgetStatus.staleAfterHours) * 3600
+
+    /// Hinweis, wenn seit über 48 h trotz Anmeldung und Health-Freigabe nichts erfolgreich synchronisiert wurde
+    /// (höchstens einmal je 24 h). Zusätzlich liegt eine geplante Mitteilung bereit, die auch ohne App-Start auslöst.
     private func evaluateAlerts() async {
-        guard isSignedIn, isOnline, !snapshot.isRunning else { return }
+        guard isSignedIn, requestState == .requested else { return }
         let reference = snapshot.meta.lastSuccessAt ?? defaults.object(forKey: "signedInAt") as? Date
-        guard let reference, Date().timeIntervalSince(reference) > 24 * 3600 else { return }
+        scheduleStaleReminder(reference: reference)
+        guard isOnline, !snapshot.isRunning else { return }
+        guard let reference, Date().timeIntervalSince(reference) > Self.staleAfter else { return }
         let last = defaults.object(forKey: "lastStaleNotice") as? Date
         guard last == nil || Date().timeIntervalSince(last!) > 24 * 3600 else { return }
         defaults.set(Date(), forKey: "lastStaleNotice")
         notify(id: "stale", title: tr("notify.stale.title"), body: tr("notify.stale.body"))
+    }
+
+    /// Plant die Mitteilung 48 h nach der letzten Synchronisation; jeder Erfolg verschiebt sie.
+    private func scheduleStaleReminder(reference: Date?) {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [Self.staleReminderID])
+        // Ist die Frist schon verstrichen, übernimmt der direkte Hinweis in evaluateAlerts.
+        guard let reference else { return }
+        let delay = reference.addingTimeInterval(Self.staleAfter).timeIntervalSinceNow
+        guard delay > 60 else { return }
+        let content = UNMutableNotificationContent()
+        content.title = tr("notify.stale.title")
+        content.body = tr("notify.stale.body")
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)
+        center.add(UNNotificationRequest(identifier: Self.staleReminderID, content: content, trigger: trigger))
+    }
+
+    // MARK: Widget
+
+    /// Schreibt den kleinen Status (ohne Gesundheitswerte) für das Widget und lädt dessen Timelines neu.
+    private func publishWidgetStatus() {
+        let snap = snapshot
+        let state: WidgetSyncState
+        if failedTypeCount > 0 || snap.lastOutcome == .offline {
+            state = .error
+        } else if snap.meta.lastSuccessAt == nil || snap.queue.batchCount > 0 {
+            state = .pending
+        } else {
+            state = .ok
+        }
+        WidgetStatus(
+            lastSuccessAt: snap.meta.lastSuccessAt, syncedCount: snap.totalSynced, state: state,
+            historyPercent: WidgetStatus.percent(done: completedTypeCount, total: supportedTypes.count)
+        ).save()
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func notify(id: String, title: String, body: String) {

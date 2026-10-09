@@ -4,7 +4,12 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        if model.isSignedIn {
+        if model.needsOnboarding {
+            OnboardingView()
+        } else if model.isSignedIn, !model.requestStateResolved, model.healthDataAvailable {
+            // Kurz warten, bis feststeht, ob der Health-Zugriff schon angefragt wurde (vermeidet Flackern).
+            ProgressView()
+        } else if model.isSignedIn {
             TabView {
                 SyncView()
                     .tabItem { Label("tab.sync", systemImage: "arrow.triangle.2.circlepath") }
@@ -15,8 +20,6 @@ struct RootView: View {
                 SettingsView()
                     .tabItem { Label("tab.settings", systemImage: "gearshape") }
             }
-        } else {
-            LoginView()
         }
     }
 }
