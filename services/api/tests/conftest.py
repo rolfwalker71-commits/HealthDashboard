@@ -3,16 +3,16 @@ import os
 os.environ.setdefault("HEALTH_SECRET_KEY", "test-secret-key-test-secret-key-0123456789")
 os.environ.setdefault("HEALTH_PASSWORD_MIN_LENGTH", "12")
 
-import pytest  # noqa: E402
-from alembic import command  # noqa: E402
-from alembic.config import Config  # noqa: E402
-from httpx import ASGITransport, AsyncClient  # noqa: E402
-from sqlalchemy import text  # noqa: E402
+import pytest
+from alembic import command
+from alembic.config import Config
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import text
 
-from health_api import db as dbmod  # noqa: E402
-from health_api.main import create_app  # noqa: E402
-from health_api.models import Base  # noqa: E402
-from health_api.ratelimit import MemoryRateLimiter  # noqa: E402
+from health_api import db as dbmod
+from health_api.main import create_app
+from health_api.models import Base
+from health_api.ratelimit import MemoryRateLimiter
 
 # Standard: SQLite-Datei; in CI mit TEST_DATABASE_URL gegen PostgreSQL.
 DB_URL = os.environ.get("TEST_DATABASE_URL", "sqlite+aiosqlite:///./test.db")
