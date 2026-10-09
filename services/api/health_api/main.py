@@ -11,7 +11,7 @@ from .bootstrap import ensure_bootstrap_admin
 from .config import get_settings
 from .db import get_engine, session_maker
 from .ratelimit import RedisRateLimiter
-from .routers import admin, auth, me
+from .routers import admin, auth, me, sync
 
 
 def create_app(limiter=None) -> FastAPI:
@@ -49,7 +49,7 @@ def create_app(limiter=None) -> FastAPI:
             await db.execute(text("SELECT 1"))
         return {"status": "ok", "version": __version__}
 
-    for r in (auth.router, me.router, admin.router):
+    for r in (auth.router, me.router, admin.router, sync.router):
         app.include_router(r, prefix="/api/v1")
     return app
 

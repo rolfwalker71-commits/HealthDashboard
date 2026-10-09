@@ -1,0 +1,2561 @@
+{
+ "version": 1,
+ "note": "Einheit 'percent': HealthKit liefert Anteile (0..1). Schlaf-Kategoriewerte: 0 imBett, 1 schläft (unspezifisch), 2 wach, 3 Kernschlaf, 4 Tiefschlaf, 5 REM.",
+ "units": [
+  "IU",
+  "L",
+  "L/min",
+  "W",
+  "cm",
+  "count",
+  "count/min",
+  "dBASPL",
+  "degC",
+  "g",
+  "kcal",
+  "kcal/kg/hr",
+  "kg",
+  "m",
+  "m/s",
+  "mL",
+  "mL/kg/min",
+  "mcg",
+  "mg",
+  "mg/dL",
+  "min",
+  "mmHg",
+  "ms",
+  "percent",
+  "uS"
+ ],
+ "types": [
+  {
+   "id": "HKQuantityTypeIdentifierHeartRate",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Herzfrequenz",
+    "en": "Heart rate"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRestingHeartRate",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Ruheherzfrequenz",
+    "en": "Resting heart rate"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierHeartRateVariabilitySDNN",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "ms",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Herzfrequenzvariabilität (SDNN)",
+    "en": "Heart rate variability (SDNN)"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWalkingHeartRateAverage",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Durchschnittlicher Gehpuls",
+    "en": "Walking heart rate average"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierHeartRateRecoveryOneMinute",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Herzfrequenzerholung (1 Minute)",
+    "en": "Heart rate recovery (1 min)"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierVO2Max",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "mL/kg/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "VO₂max",
+    "en": "VO₂ max"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierOxygenSaturation",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Sauerstoffsättigung",
+    "en": "Oxygen saturation"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBloodPressureSystolic",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "mmHg",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Blutdruck systolisch",
+    "en": "Blood pressure systolic"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBloodPressureDiastolic",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "mmHg",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Blutdruck diastolisch",
+    "en": "Blood pressure diastolic"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAtrialFibrillationBurden",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vorhofflimmern-Anteil",
+    "en": "Atrial fibrillation burden"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierPeripheralPerfusionIndex",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Periphere Perfusion",
+    "en": "Peripheral perfusion index"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRespiratoryRate",
+   "kind": "quantity",
+   "group": "respiratory",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Atemfrequenz",
+    "en": "Respiratory rate"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierForcedVitalCapacity",
+   "kind": "quantity",
+   "group": "respiratory",
+   "unit": "L",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Forcierte Vitalkapazität",
+    "en": "Forced vital capacity"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierForcedExpiratoryVolume1",
+   "kind": "quantity",
+   "group": "respiratory",
+   "unit": "L",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Einsekundenkapazität (FEV1)",
+    "en": "Forced expiratory volume (FEV1)"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierPeakExpiratoryFlowRate",
+   "kind": "quantity",
+   "group": "respiratory",
+   "unit": "L/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Spitzenfluss (PEF)",
+    "en": "Peak expiratory flow rate"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierInhalerUsage",
+   "kind": "quantity",
+   "group": "respiratory",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Inhalator-Anwendungen",
+    "en": "Inhaler usage"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierStepCount",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Schritte",
+    "en": "Steps"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDistanceWalkingRunning",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Geh- und Laufdistanz",
+    "en": "Walking + running distance"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDistanceCycling",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Raddistanz",
+    "en": "Cycling distance"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDistanceSwimming",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Schwimmdistanz",
+    "en": "Swimming distance"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDistanceWheelchair",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Rollstuhldistanz",
+    "en": "Wheelchair distance"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDistanceDownhillSnowSports",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Distanz Ski/Snowboard",
+    "en": "Downhill snow sports distance"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierPushCount",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Rollstuhl-Stösse",
+    "en": "Wheelchair pushes"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierSwimmingStrokeCount",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Schwimmzüge",
+    "en": "Swimming stroke count"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierFlightsClimbed",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Stockwerke",
+    "en": "Flights climbed"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierActiveEnergyBurned",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "kcal",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Aktive Energie",
+    "en": "Active energy"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBasalEnergyBurned",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "kcal",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Ruheenergie",
+    "en": "Resting energy"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleExerciseTime",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "min",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Trainingsminuten",
+    "en": "Exercise minutes"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleMoveTime",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "min",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Bewegungsminuten",
+    "en": "Move minutes"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleStandTime",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "min",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Stehminuten",
+    "en": "Stand minutes"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierPhysicalEffort",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "kcal/kg/hr",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Körperliche Anstrengung",
+    "en": "Physical effort"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierTimeInDaylight",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "min",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Zeit im Tageslicht",
+    "en": "Time in daylight"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierCyclingSpeed",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m/s",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Radgeschwindigkeit",
+    "en": "Cycling speed"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierCyclingPower",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "W",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Radleistung",
+    "en": "Cycling power"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierCyclingCadence",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Trittfrequenz",
+    "en": "Cycling cadence"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierCyclingFunctionalThresholdPower",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "W",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Funktionelle Leistungsschwelle",
+    "en": "Cycling functional threshold power"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRunningSpeed",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m/s",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Laufgeschwindigkeit",
+    "en": "Running speed"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRunningPower",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "W",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Laufleistung",
+    "en": "Running power"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRunningStrideLength",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Laufschrittlänge",
+    "en": "Running stride length"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRunningVerticalOscillation",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "cm",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vertikale Oszillation",
+    "en": "Running vertical oscillation"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRunningGroundContactTime",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "ms",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Bodenkontaktzeit",
+    "en": "Running ground contact time"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierUnderwaterDepth",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Tauchtiefe",
+    "en": "Underwater depth"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWaterTemperature",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "degC",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Wassertemperatur",
+    "en": "Water temperature"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWalkingSpeed",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "m/s",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Gehgeschwindigkeit",
+    "en": "Walking speed"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWalkingStepLength",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "m",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Schrittlänge",
+    "en": "Walking step length"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWalkingAsymmetryPercentage",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Gehasymmetrie",
+    "en": "Walking asymmetry"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWalkingDoubleSupportPercentage",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Doppelte Stützphase",
+    "en": "Walking double support"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleWalkingSteadiness",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Gehstabilität",
+    "en": "Walking steadiness"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierStairAscentSpeed",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "m/s",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Treppensteiggeschwindigkeit",
+    "en": "Stair ascent speed"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierStairDescentSpeed",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "m/s",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Treppenabstiegsgeschwindigkeit",
+    "en": "Stair descent speed"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierSixMinuteWalkTestDistance",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "m",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "6-Minuten-Gehtest",
+    "en": "Six-minute walk test distance"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierNumberOfTimesFallen",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Anzahl Stürze",
+    "en": "Number of falls"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBodyMass",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "kg",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Körpergewicht",
+    "en": "Body mass"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierHeight",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "m",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Körpergrösse",
+    "en": "Height"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBodyMassIndex",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "count",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Body-Mass-Index",
+    "en": "Body mass index"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBodyFatPercentage",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "percent",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Körperfettanteil",
+    "en": "Body fat percentage"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierLeanBodyMass",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "kg",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Fettfreie Körpermasse",
+    "en": "Lean body mass"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWaistCircumference",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "m",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Taillenumfang",
+    "en": "Waist circumference"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBodyTemperature",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "degC",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Körpertemperatur",
+    "en": "Body temperature"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBasalBodyTemperature",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "degC",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Basaltemperatur",
+    "en": "Basal body temperature"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleSleepingWristTemperature",
+   "kind": "quantity",
+   "group": "sleep",
+   "unit": "degC",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Handgelenktemperatur im Schlaf",
+    "en": "Sleeping wrist temperature"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleSleepingBreathingDisturbances",
+   "kind": "quantity",
+   "group": "sleep",
+   "unit": "count",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Atemstörungen im Schlaf",
+    "en": "Sleeping breathing disturbances"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBloodGlucose",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "mg/dL",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Blutzucker",
+    "en": "Blood glucose"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierInsulinDelivery",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "IU",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Insulinabgabe",
+    "en": "Insulin delivery"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBloodAlcoholContent",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Blutalkohol",
+    "en": "Blood alcohol content"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierNumberOfAlcoholicBeverages",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Alkoholische Getränke",
+    "en": "Alcoholic beverages"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierElectrodermalActivity",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "uS",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Elektrodermale Aktivität",
+    "en": "Electrodermal activity"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierUVExposure",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "UV-Belastung",
+    "en": "UV exposure"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierEnvironmentalAudioExposure",
+   "kind": "quantity",
+   "group": "audio",
+   "unit": "dBASPL",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Umgebungslärm",
+    "en": "Environmental audio exposure"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierHeadphoneAudioExposure",
+   "kind": "quantity",
+   "group": "audio",
+   "unit": "dBASPL",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Kopfhörerlautstärke",
+    "en": "Headphone audio exposure"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierEnvironmentalSoundReduction",
+   "kind": "quantity",
+   "group": "audio",
+   "unit": "dBASPL",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Umgebungsgeräuschreduktion",
+    "en": "Environmental sound reduction"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryEnergyConsumed",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "kcal",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Energieaufnahme",
+    "en": "Dietary energy"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryCarbohydrates",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Kohlenhydrate",
+    "en": "Carbohydrates"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryProtein",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Eiweiss",
+    "en": "Protein"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFatTotal",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Fett gesamt",
+    "en": "Total fat"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFatSaturated",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Gesättigte Fette",
+    "en": "Saturated fat"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFatMonounsaturated",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Einfach ungesättigte Fette",
+    "en": "Monounsaturated fat"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFatPolyunsaturated",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Mehrfach ungesättigte Fette",
+    "en": "Polyunsaturated fat"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryCholesterol",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Cholesterin",
+    "en": "Cholesterol"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietarySodium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Natrium",
+    "en": "Sodium"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFiber",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Ballaststoffe",
+    "en": "Fiber"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietarySugar",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Zucker",
+    "en": "Sugar"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryWater",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mL",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Wasseraufnahme",
+    "en": "Water"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryCaffeine",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Koffein",
+    "en": "Caffeine"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryCalcium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Calcium",
+    "en": "Calcium"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryIron",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Eisen",
+    "en": "Iron"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryPotassium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Kalium",
+    "en": "Potassium"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryMagnesium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Magnesium",
+    "en": "Magnesium"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryZinc",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Zink",
+    "en": "Zinc"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminA",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin A",
+    "en": "Vitamin A"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminB6",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin B6",
+    "en": "Vitamin B6"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminB12",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin B12",
+    "en": "Vitamin B12"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminC",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin C",
+    "en": "Vitamin C"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminD",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin D",
+    "en": "Vitamin D"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminE",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin E",
+    "en": "Vitamin E"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminK",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin K",
+    "en": "Vitamin K"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFolate",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Folat",
+    "en": "Folate"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryBiotin",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Biotin",
+    "en": "Biotin"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryChloride",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Chlorid",
+    "en": "Chloride"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryChromium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Chrom",
+    "en": "Chromium"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryCopper",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Kupfer",
+    "en": "Copper"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryIodine",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Jod",
+    "en": "Iodine"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryManganese",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Mangan",
+    "en": "Manganese"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryMolybdenum",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Molybdän",
+    "en": "Molybdenum"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryNiacin",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Niacin",
+    "en": "Niacin"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryPantothenicAcid",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Pantothensäure",
+    "en": "Pantothenic acid"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryPhosphorus",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Phosphor",
+    "en": "Phosphorus"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryRiboflavin",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Riboflavin",
+    "en": "Riboflavin"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietarySelenium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Selen",
+    "en": "Selenium"
+   }
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryThiamin",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Thiamin",
+    "en": "Thiamin"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSleepAnalysis",
+   "kind": "category",
+   "group": "sleep",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Schlafanalyse",
+    "en": "Sleep analysis"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierMindfulSession",
+   "kind": "category",
+   "group": "mindfulness",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Achtsamkeit",
+    "en": "Mindful session"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierAppleStandHour",
+   "kind": "category",
+   "group": "activity",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Stehstunden",
+    "en": "Stand hours"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHighHeartRateEvent",
+   "kind": "category",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Hohe Herzfrequenz (Ereignis)",
+    "en": "High heart rate event"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLowHeartRateEvent",
+   "kind": "category",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Niedrige Herzfrequenz (Ereignis)",
+    "en": "Low heart rate event"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierIrregularHeartRhythmEvent",
+   "kind": "category",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Unregelmässiger Rhythmus (Ereignis)",
+    "en": "Irregular heart rhythm event"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLowCardioFitnessEvent",
+   "kind": "category",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Niedrige Fitness (Ereignis)",
+    "en": "Low cardio fitness event"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierEnvironmentalAudioExposureEvent",
+   "kind": "category",
+   "group": "audio",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Umgebungslärm (Ereignis)",
+    "en": "Environmental audio exposure event"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHeadphoneAudioExposureEvent",
+   "kind": "category",
+   "group": "audio",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Kopfhörerlautstärke (Ereignis)",
+    "en": "Headphone audio exposure event"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHandwashingEvent",
+   "kind": "category",
+   "group": "other",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Händewaschen",
+    "en": "Handwashing"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierToothbrushingEvent",
+   "kind": "category",
+   "group": "other",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Zähneputzen",
+    "en": "Toothbrushing"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSexualActivity",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Sexuelle Aktivität",
+    "en": "Sexual activity"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierMenstrualFlow",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Menstruationsblutung",
+    "en": "Menstrual flow"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierIntermenstrualBleeding",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Zwischenblutung",
+    "en": "Intermenstrual bleeding"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierCervicalMucusQuality",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Zervixschleim",
+    "en": "Cervical mucus quality"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierOvulationTestResult",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Ovulationstest",
+    "en": "Ovulation test result"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierPregnancyTestResult",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Schwangerschaftstest",
+    "en": "Pregnancy test result"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierProgesteroneTestResult",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Progesterontest",
+    "en": "Progesterone test result"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierContraceptive",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Verhütung",
+    "en": "Contraceptive"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLactation",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Stillzeit",
+    "en": "Lactation"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierPregnancy",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Schwangerschaft",
+    "en": "Pregnancy"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierInfrequentMenstrualCycles",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Seltene Zyklen",
+    "en": "Infrequent menstrual cycles"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierIrregularMenstrualCycles",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Unregelmässige Zyklen",
+    "en": "Irregular menstrual cycles"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierPersistentIntermenstrualBleeding",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Anhaltende Zwischenblutung",
+    "en": "Persistent intermenstrual bleeding"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierProlongedMenstrualPeriods",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Verlängerte Periode",
+    "en": "Prolonged menstrual periods"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierAbdominalCramps",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Bauchkrämpfe",
+    "en": "Abdominal cramps"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierAcne",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Akne",
+    "en": "Acne"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierAppetiteChanges",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Appetitveränderungen",
+    "en": "Appetite changes"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierBladderIncontinence",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Blasenschwäche",
+    "en": "Bladder incontinence"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierBloating",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Blähungen",
+    "en": "Bloating"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierBreastPain",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Brustschmerzen",
+    "en": "Breast pain"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierChestTightnessOrPain",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Brustenge oder -schmerzen",
+    "en": "Chest tightness or pain"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierChills",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Schüttelfrost",
+    "en": "Chills"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierConstipation",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Verstopfung",
+    "en": "Constipation"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierCoughing",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Husten",
+    "en": "Coughing"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierDiarrhea",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Durchfall",
+    "en": "Diarrhea"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierDizziness",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Schwindel",
+    "en": "Dizziness"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierDrySkin",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Trockene Haut",
+    "en": "Dry skin"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierFainting",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Ohnmacht",
+    "en": "Fainting"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierFatigue",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Müdigkeit",
+    "en": "Fatigue"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierFever",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Fieber",
+    "en": "Fever"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierGeneralizedBodyAche",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Gliederschmerzen",
+    "en": "Generalized body ache"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHairLoss",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Haarausfall",
+    "en": "Hair loss"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHeadache",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Kopfschmerzen",
+    "en": "Headache"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHeartburn",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Sodbrennen",
+    "en": "Heartburn"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHotFlashes",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Hitzewallungen",
+    "en": "Hot flashes"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLossOfSmell",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Geruchsverlust",
+    "en": "Loss of smell"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLossOfTaste",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Geschmacksverlust",
+    "en": "Loss of taste"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLowerBackPain",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Rückenschmerzen unten",
+    "en": "Lower back pain"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierMemoryLapse",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Gedächtnislücken",
+    "en": "Memory lapse"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierMoodChanges",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Stimmungsschwankungen",
+    "en": "Mood changes"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierNausea",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Übelkeit",
+    "en": "Nausea"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierNightSweats",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Nachtschweiss",
+    "en": "Night sweats"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierPelvicPain",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Beckenschmerzen",
+    "en": "Pelvic pain"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierRapidPoundingOrFlutteringHeartbeat",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Herzrasen oder -flattern",
+    "en": "Rapid, pounding, or fluttering heartbeat"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierRunnyNose",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Laufende Nase",
+    "en": "Runny nose"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierShortnessOfBreath",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Kurzatmigkeit",
+    "en": "Shortness of breath"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSinusCongestion",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Verstopfte Nase",
+    "en": "Sinus congestion"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSkippedHeartbeat",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Herzaussetzer",
+    "en": "Skipped heartbeat"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSleepChanges",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Schlafveränderungen",
+    "en": "Sleep changes"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSoreThroat",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Halsschmerzen",
+    "en": "Sore throat"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierVaginalDryness",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Vaginale Trockenheit",
+    "en": "Vaginal dryness"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierVomiting",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Erbrechen",
+    "en": "Vomiting"
+   }
+  },
+  {
+   "id": "HKCategoryTypeIdentifierWheezing",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Pfeifende Atmung",
+    "en": "Wheezing"
+   }
+  },
+  {
+   "id": "HKWorkoutType",
+   "kind": "workout",
+   "group": "workout",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": false,
+   "name": {
+    "de": "Workouts",
+    "en": "Workouts"
+   },
+   "note": "Workout-Adapter (Phase 4)"
+  },
+  {
+   "id": "HKWorkoutRoute",
+   "kind": "route",
+   "group": "workout",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": true,
+   "name": {
+    "de": "GPS-Routen",
+    "en": "GPS routes"
+   },
+   "note": "Routen-Adapter (Phase 4); besonders sensibel"
+  },
+  {
+   "id": "HKElectrocardiogramType",
+   "kind": "ecg",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": true,
+   "name": {
+    "de": "EKG",
+    "en": "Electrocardiograms"
+   },
+   "note": "Spezial-Adapter (Phase 4)"
+  },
+  {
+   "id": "HKDataTypeIdentifierHeartbeatSeries",
+   "kind": "series",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": false,
+   "name": {
+    "de": "Herzschlagserien",
+    "en": "Heartbeat series"
+   },
+   "note": "Spezial-Adapter (Phase 4)"
+  },
+  {
+   "id": "HKAudiogramSampleType",
+   "kind": "audiogram",
+   "group": "audio",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": false,
+   "name": {
+    "de": "Audiogramme",
+    "en": "Audiograms"
+   },
+   "note": "Spezial-Adapter (Phase 4)"
+  },
+  {
+   "id": "HKActivitySummaryType",
+   "kind": "activity_summary",
+   "group": "activity",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": false,
+   "name": {
+    "de": "Aktivitätsringe (Tageszusammenfassung)",
+    "en": "Activity summaries"
+   },
+   "note": "Wird als Tageszusammenfassung übertragen (Phase 4)"
+  },
+  {
+   "id": "HKStateOfMindType",
+   "kind": "state_of_mind",
+   "group": "mindfulness",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": true,
+   "name": {
+    "de": "Gemütszustand",
+    "en": "State of mind"
+   },
+   "note": "Spezial-Adapter (Phase 4); sensibel"
+  },
+  {
+   "id": "HKClinicalTypeIdentifierAllergyRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Allergien",
+    "en": "Clinical: allergies"
+   },
+   "note": "Bleibt lokal; Übertragung nur nach rechtlicher Prüfung"
+  },
+  {
+   "id": "HKClinicalTypeIdentifierConditionRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Diagnosen",
+    "en": "Clinical: conditions"
+   },
+   "note": "Bleibt lokal"
+  },
+  {
+   "id": "HKClinicalTypeIdentifierImmunizationRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Impfungen",
+    "en": "Clinical: immunizations"
+   },
+   "note": "Bleibt lokal"
+  },
+  {
+   "id": "HKClinicalTypeIdentifierLabResultRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Laborwerte",
+    "en": "Clinical: lab results"
+   },
+   "note": "Bleibt lokal"
+  },
+  {
+   "id": "HKClinicalTypeIdentifierMedicationRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Medikamente",
+    "en": "Clinical: medications"
+   },
+   "note": "Bleibt lokal"
+  },
+  {
+   "id": "HKClinicalTypeIdentifierProcedureRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Eingriffe",
+    "en": "Clinical: procedures"
+   },
+   "note": "Bleibt lokal"
+  },
+  {
+   "id": "HKClinicalTypeIdentifierVitalSignRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Vitalwerte",
+    "en": "Clinical: vital signs"
+   },
+   "note": "Bleibt lokal"
+  },
+  {
+   "id": "HKCharacteristicTypeIdentifierDateOfBirth",
+   "kind": "characteristic",
+   "group": "profile",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": false,
+   "name": {
+    "de": "Geburtsdatum",
+    "en": "Date of birth"
+   },
+   "note": "Eigenschaft; nicht per Anchored Query abfragbar (Phase 4)"
+  },
+  {
+   "id": "HKCharacteristicTypeIdentifierBiologicalSex",
+   "kind": "characteristic",
+   "group": "profile",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": false,
+   "name": {
+    "de": "Biologisches Geschlecht",
+    "en": "Biological sex"
+   },
+   "note": "Eigenschaft (Phase 4)"
+  },
+  {
+   "id": "HKCharacteristicTypeIdentifierBloodType",
+   "kind": "characteristic",
+   "group": "profile",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": false,
+   "name": {
+    "de": "Blutgruppe",
+    "en": "Blood type"
+   },
+   "note": "Eigenschaft (Phase 4)"
+  },
+  {
+   "id": "HKCharacteristicTypeIdentifierFitzpatrickSkinType",
+   "kind": "characteristic",
+   "group": "profile",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": false,
+   "name": {
+    "de": "Hauttyp",
+    "en": "Skin type"
+   },
+   "note": "Eigenschaft (Phase 4)"
+  },
+  {
+   "id": "HKCharacteristicTypeIdentifierWheelchairUse",
+   "kind": "characteristic",
+   "group": "profile",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": false,
+   "name": {
+    "de": "Rollstuhlnutzung",
+    "en": "Wheelchair use"
+   },
+   "note": "Eigenschaft (Phase 4)"
+  }
+ ]
+}

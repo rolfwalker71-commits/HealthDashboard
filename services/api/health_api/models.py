@@ -2,7 +2,10 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Index, MetaData, String, Uuid
+from sqlalchemy import (
+    JSON, BigInteger, Boolean, DateTime, Float, ForeignKey, Index, Integer, MetaData, String, Text,
+    UniqueConstraint, Uuid,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 NAMING = {
@@ -148,6 +151,92 @@ class SystemSetting(Base):
     key: Mapped[str] = mapped_column(String(64), primary_key=True)
     value: Mapped[dict[str, Any]] = mapped_column(JSON)
     updated_at: Mapped[datetime] = _ts(default=utcnow, onupdate=utcnow)
+
+
+class HealthSample(Base):
+    """Ein HealthKit-Sample (Quantity oder Category). Eindeutig pro Benutzer über die HealthKit-UUID."""
+
+    __tablename__ = "health_samples"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    hk_uuid: Mapped[uuid.UUID] = mapped_column(Uuid)
+    type: Mapped[str] = mapped_column(String(96))
+    start_at: Mapped[datetime] = _ts()
+    end_at: Mapped[datetime] = _ts()
+    value: Mapped[float | None] = mapped_column(Float, nullable=True)
+    unit: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    category_value: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    source_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    source_bundle: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    source_device: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    sample_metadata: Mapped[dict[str, Any] | None] = mapped_column("metadata", JSON, nullable=True)
+    upload_device_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("devices.id", ondelete="SET NULL"), nullable=True
+    )
+    created_at: Mapped[datetime] = _ts(default=utcnow)
+    __table_args__ = (
+        UniqueConstraint("user_id", "hk_uuid", name="uq_health_samples_user_hk"),
+        Index("ix_health_samples_user_type_start", "user_id", "type", "start_at"),
+    )
+
+
+class SyncState(Base):
+    """Bestätigter Synchronisationsstand je Gerät und Datentyp."""
+
+    __tablename__ = "sync_states"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    device_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("devices.id", ondelete="CASCADE"))
+    data_type: Mapped[str] = mapped_column(String(96))
+    anchor: Mapped[str | None] = mapped_column(Text, nullable=True)
+    history_complete: Mapped[bool] = mapped_column(Boolean, default=False)
+    sample_count: Mapped[int] = mapped_column(BigInteger, default=0)
+    deleted_count: Mapped[int] = mapped_column(BigInteger, default=0)
+    last_synced_at: Mapped[datetime | None] = _ts(nullable=True)
+    __table_args__ = (UniqueConstraint("device_id", "data_type", name="uq_sync_states_device_type"),)
+
+
+class SyncBatch(Base):
+    """Idempotenzschlüssel: die vom Client erzeugte Batch-ID wird genau einmal verarbeitet."""
+
+    __tablename__ = "sync_batches"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    device_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("devices.id", ondelete="CASCADE"))
+    data_type: Mapped[str] = mapped_column(String(96))
+    received_at: Mapped[datetime] = _ts(default=utcnow)
+    sample_count: Mapped[int] = mapped_column(Integer, default=0)
+    inserted_count: Mapped[int] = mapped_column(Integer, default=0)
+    deleted_count: Mapped[int] = mapped_column(Integer, default=0)
+    __table_args__ = (Index("ix_sync_batches_user_id", "user_id"),)
+
+
+class SyncDeletion(Base):
+    __tablename__ = "sync_deletions"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    device_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("devices.id", ondelete="SET NULL"), nullable=True
+    )
+    hk_uuid: Mapped[uuid.UUID] = mapped_column(Uuid)
+    data_type: Mapped[str] = mapped_column(String(96))
+    deleted_at: Mapped[datetime] = _ts(default=utcnow)
+    __table_args__ = (Index("ix_sync_deletions_user_id", "user_id"),)
+
+
+class SyncError(Base):
+    """Vom Client gemeldete Fehler. Enthält nur technische Meldungen, keine Gesundheitswerte."""
+
+    __tablename__ = "sync_errors"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    device_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("devices.id", ondelete="SET NULL"), nullable=True
+    )
+    data_type: Mapped[str | None] = mapped_column(String(96), nullable=True)
+    message: Mapped[str] = mapped_column(String(500))
+    occurred_at: Mapped[datetime] = _ts(default=utcnow)
+    __table_args__ = (Index("ix_sync_errors_user_id", "user_id"),)
 
 
 def as_utc(dt: datetime) -> datetime:

@@ -114,3 +114,74 @@ class FamilyOut(ORM):
 class AdminUserUpdate(BaseModel):
     role: str | None = Field(default=None, pattern="^(admin|member)$")
     is_active: bool | None = None
+
+
+# ---------- Synchronisation ----------
+class SampleIn(BaseModel):
+    hk_uuid: uuid.UUID
+    start: datetime
+    end: datetime
+    value: float | None = None
+    unit: str | None = Field(default=None, max_length=32)
+    category_value: int | None = None
+    source_name: str | None = Field(default=None, max_length=120)
+    source_bundle: str | None = Field(default=None, max_length=160)
+    source_device: str | None = Field(default=None, max_length=120)
+    metadata: dict[str, str | int | float | bool] | None = None
+
+
+class BatchIn(BaseModel):
+    batch_id: uuid.UUID
+    device_id: uuid.UUID
+    data_type: str = Field(max_length=96)
+    samples: list[SampleIn] = Field(default_factory=list, max_length=5000)
+    deleted_uuids: list[uuid.UUID] = Field(default_factory=list, max_length=5000)
+    anchor: str | None = Field(default=None, max_length=100_000)
+    history_complete: bool = False
+
+
+class BatchOut(BaseModel):
+    batch_id: uuid.UUID
+    duplicate: bool
+    received: int
+    inserted: int
+    deleted: int
+
+
+class SyncStateOut(ORM):
+    data_type: str
+    anchor: str | None
+    history_complete: bool
+    sample_count: int
+    deleted_count: int
+    last_synced_at: datetime | None
+
+
+class SyncErrorIn(BaseModel):
+    device_id: uuid.UUID | None = None
+    data_type: str | None = Field(default=None, max_length=96)
+    message: str = Field(min_length=1, max_length=500)
+
+
+class SyncErrorOut(ORM):
+    id: uuid.UUID
+    device_id: uuid.UUID | None
+    data_type: str | None
+    message: str
+    occurred_at: datetime
+
+
+class DeviceSyncOut(BaseModel):
+    device_id: uuid.UUID
+    name: str
+    last_synced_at: datetime | None
+    sample_count: int
+
+
+class SyncStatusOut(BaseModel):
+    total_samples: int
+    last_synced_at: datetime | None
+    types_with_data: int
+    states: list[SyncStateOut]
+    devices: list[DeviceSyncOut]
+    last_error: SyncErrorOut | None
