@@ -19,4 +19,6 @@ Jede Phase endet mit Tests und einem Eintrag in `PROGRESS.md`.
 Nicht in die iOS-App gehören: Dashboards, Analysen, Schlaf/Gewicht/Workout-Auswertung, Karten, KI,
 Berichtsdarstellung, Familienfreigaben, Benutzeradministration.
 
+Stand 09.10.2026: Phasen 1–5 umgesetzt; Phase 6 läuft (RLS-Migration, Dokumentation, CI-Smoke-Test), Tag `v1.0.0` nach grüner CI.
+
 Offene Punkte (kein Blocker): Web Push auf iOS erfordert Installation auf dem Home-Bildschirm und HTTPS.

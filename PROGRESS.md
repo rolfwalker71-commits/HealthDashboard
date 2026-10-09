@@ -2,7 +2,13 @@
 
 **Architektur-Nachtrag 09.10.2026 übernommen:** Native iOS-App = HealthKit (schlank), Web-PWA = alle Analysen. Siehe DECISIONS 12–15.
 
-Stand: 09.10.2026
+Stand: 09.10.2026 (Phase 5 abgeschlossen, Phase 6 in Arbeit)
+
+## Phase 5 – KI, Berichte, Benachrichtigungen, Ziele, Freigaben (abgeschlossen)
+
+Verifiziert lokal am 09.10.2026: KI-Gateway (OpenAI, Anthropic, Ollama) mit Agent-Schleife, festen Werkzeugen, widerruflicher Zustimmung und Admin-Panel (`docs/AI.md`); Berichte als PDF/CSV/JSON mit Zeitplänen; Benachrichtigungen mit Glocke; Ziele; Web Push (VAPID) über den Service Worker `sw.ts` (`docs/REPORTS_NOTIFICATIONS.md`); Familienfreigaben. Alembic-Zweige 0005/0006/0007 sind mit 0008 zusammengeführt, 0009 aktiviert Row-Level-Security (Richtlinie je Benutzertabelle, Test gegen PostgreSQL). Datenexport und Kontolöschung decken die neuen Tabellen ab; Geheimnisse (KI-Schlüssel, Push-Abonnements) stehen nicht im Export.
+
+Nicht getestet: echte KI-Anbieter, Web Push auf einem echten iPhone, Apple Karten mit echtem Schlüssel.
 
 ## Phase 3 – Web-PWA (abgeschlossen)
 
@@ -44,4 +50,4 @@ Erledigt und in CI verifiziert (Lauf #7, 09.10.2026):
 Offen: Lockfile für Python-Abhängigkeiten, Backup-Skript (Phase 6), Web-Image ist nur Platzhalter bis Phase 3.
 
 ## Nächster Schritt
-Phase 5 – KI-Gateway, Chat, Berichte, Benachrichtigungen, Ziele, Familienfreigaben.
+Phase 6: CI-Läufe (`test-backup`, `smoke-deploy`) grün bekommen, danach Tag `v1.0.0`. Danach Deployment auf dem echten Proxmox-LXC und Test mit einem echten iPhone.

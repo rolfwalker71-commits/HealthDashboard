@@ -24,4 +24,11 @@
 | 20 | Pulszonen nach % der eingestellten maximalen Herzfrequenz (Standard 190) | Geburtsdatum wird nicht übertragen |
 | 21 | Nicht unterstützt in V1: Herzschlagserien, Audiogramme, Gemütszustand, Eigenschaften; klinische Daten bleiben lokal | Datenschutz und Aufwand; transparent ausgewiesen |
 | 22 | Bundle-ID `ch.rolfwalker.healthsync`, Team `9XZWUZ7Z26` | Muster der übrigen Apps des Betreibers |
-
+| 23 | Row-Level-Security: API verbindet als Rolle `health_app` (ohne BYPASSRLS), Migration 0009 legt je Tabelle mit `user_id` die Richtlinie `user_isolation` an; Worker, Migrationen und Backups nutzen die Besitzerrolle | Zweite Schutzschicht gegen vergessene Filter im Code |
+| 24 | Familienfreigaben nur innerhalb der Familie, je Kategorie; GPS-Routen als eigene Kategorie; Administratoren sehen keine Gesundheitsdaten | Datenschutz, Einwilligung pro Person |
+| 25 | Kartenanbieter konfigurierbar: Apple Karten (MapKit JS, Server-Token) mit automatischem Rückfall auf MapLibre/OSM | Schlüssel liegt noch nicht vor; App funktioniert ohne |
+| 26 | Backup: tägliche lokale Sicherung, 90 Tage, Restore-Selbsttest in CI | Vorgabe; nur lokal, keine externe Kopie |
+| 27 | Löschprotokoll liegt ausserhalb der Datenbank und wird nach einem Restore erneut angewendet | Gelöschte Daten dürfen nach Wiederherstellung nicht zurückkehren |
+| 28 | KI standardmässig aus; Zustimmung widerrufbar, sensible Daten mit eigener Zustimmung; Werkzeuge fest an den angemeldeten Benutzer gebunden | Datenschutz |
+| 29 | Berichte und Benachrichtigungen ohne E-Mail; Web Push mit VAPID, Schlüssel verschlüsselt in `system_settings` | Kein SMTP in V1 (siehe 6) |
+| 30 | Alembic-Zweige 0005/0006/0007 parallel entwickelt und mit Merge-Revision 0008 vereint | Parallele Arbeit ohne Konflikte |

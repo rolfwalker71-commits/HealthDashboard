@@ -40,7 +40,9 @@ ohne Tokens in URLs.
 ## Datenmodell
 
 Phase 1: `users, families, family_members, invitations, devices, sessions, password_resets, audit_events,
-system_settings`. Gesundheits-, Sync-, Dashboard-, KI- und Report-Tabellen folgen mit den jeweiligen Phasen.
+system_settings`. Seither ergänzt (Migrationen 0002–0009): Gesundheits- und Sync-Tabellen, Aggregate, Dashboards, Workouts/Routen/EKG,
+KI (`ai_*`), Berichte, Benachrichtigungen, Push-Abonnements, Ziele, `sharing_grants`. Tabellen mit `user_id` sind durch
+Row-Level-Security geschützt (Migration 0009, `health_api/rls.py`); die API verbindet als Rolle `health_app`.
 Alle Zeitstempel: `timestamptz`, UTC. `audit_events` enthalten nie Gesundheitsdaten.
 
 ## Technische Risiken (Analyse)

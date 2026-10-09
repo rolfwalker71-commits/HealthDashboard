@@ -1,6 +1,6 @@
 # Tests
 
-Stand: 09.10.2026. Lokal ausgeführt (Python 3.13 per uv): 78 Backend-Tests, Ruff; 30 Web-Unit-Tests, 30 Web-E2E-Tests (Playwright, Desktop und iPhone-Ansicht); 93 Swift-Tests (`swift test`), Simulator-Build. In GitHub Actions läuft zusätzlich PostgreSQL und der Image-Scan.
+Stand: 09.10.2026. Lokal ausgeführt (Python 3.13 per uv): 209 Backend-Tests bestanden, 4 übersprungen (SQLite; die PostgreSQL-Tests laufen mit `TEST_DATABASE_URL` ebenfalls grün, inklusive RLS), Ruff; 68 Web-Unit-Tests, 70 Web-E2E-Läufe (35 Tests je Desktop und iPhone-Ansicht, Playwright, mit stabil laufendem Vorschau-Server); 93 Swift-Tests (`swift test`), Simulator-Build. In GitHub Actions läuft zusätzlich PostgreSQL und der Image-Scan.
 
 | Bereich | Wo | Status |
 |---|---|---|
@@ -21,3 +21,5 @@ Einträge werden erst auf «Bestanden» gesetzt, nachdem sie tatsächlich gelauf
 
 Lehren aus dem ersten CI-Lauf: Das PostGIS-Image enthält eigene Tabellen; der Migrationstest vergleicht deshalb
 nur Tabellen aus unserem Modell.
+
+Hinweis E2E: Startet Playwright den Server selbst (`npm run build && npm run preview`), können parallele Läufe den Server verlieren (ERR_CONNECTION_REFUSED). Lokal Server vorher mit `npm run preview` starten.
