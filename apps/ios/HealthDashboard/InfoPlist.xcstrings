@@ -34,6 +34,23 @@
           }
         }
       }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health Sync does not write any data to Health. It only reads the data you allow."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health Sync schreibt keine Daten in Health. Es liest nur die von dir freigegebenen Daten."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

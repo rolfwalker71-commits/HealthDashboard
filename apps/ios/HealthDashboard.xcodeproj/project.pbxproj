@@ -266,6 +266,7 @@
 				DEVELOPMENT_TEAM = 9XZWUZ7Z26;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Health Sync";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Health Sync does not write any data to Health. It only reads the data you allow.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Health Sync reads the health data you allow and sends it to your own server. Nothing is written to Health.";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
@@ -308,6 +309,7 @@
 				DEVELOPMENT_TEAM = 9XZWUZ7Z26;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Health Sync";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Health Sync does not write any data to Health. It only reads the data you allow.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Health Sync reads the health data you allow and sends it to your own server. Nothing is written to Health.";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
