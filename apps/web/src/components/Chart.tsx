@@ -47,7 +47,12 @@ export function withTheme(option: EChartsCoreOption): EChartsCoreOption {
     grid: { left: 8, right: 12, top: 16, bottom: 8, containLabel: true },
     tooltip: { trigger: "axis", confine: true },
     ...o,
-    xAxis: { axisLine: { lineStyle: { color: line } }, axisLabel: { color: text }, ...(o.xAxis as object) },
-    yAxis: { splitLine: { lineStyle: { color: line } }, axisLabel: { color: text }, ...(o.yAxis as object) },
+    xAxis: withDefaults(o.xAxis, { axisLine: { lineStyle: { color: line } }, axisLabel: { color: text } }),
+    yAxis: withDefaults(o.yAxis, { splitLine: { lineStyle: { color: line } }, axisLabel: { color: text } }),
   };
+}
+
+/** Achsen dürfen ein Objekt oder ein Array (mehrere Achsen) sein; Standardfarben gelten für jede. */
+function withDefaults(axis: unknown, defaults: object): object | object[] {
+  return Array.isArray(axis) ? axis.map((a) => ({ ...defaults, ...(a as object) })) : { ...defaults, ...((axis as object) ?? {}) };
 }

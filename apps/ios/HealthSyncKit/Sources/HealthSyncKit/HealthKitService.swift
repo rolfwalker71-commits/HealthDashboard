@@ -53,7 +53,9 @@ public enum AuthorizationRequestState: Sendable {
 }
 
 public final class HealthKitService: HealthDataSource, @unchecked Sendable {
-    private let store = HKHealthStore()
+    let store = HKHealthStore()
+    /// Statistik-Einheiten und Symptomtypen aus dem Katalog (für Workouts und EKG).
+    let adapterInfo = AdapterInfo()
     private var observerQueries: [HKObserverQuery] = []
     private let lock = NSLock()
 
@@ -79,13 +81,28 @@ public final class HealthKitService: HealthDataSource, @unchecked Sendable {
         }
     }
 
+    /// Wie `sampleType(for:)`, zusätzlich für die Adapter (Workouts, Routen, EKG, Aktivitätsringe).
+    public func objectType(for type: CatalogType) -> HKObjectType? {
+        switch type.kind {
+        case "workout": HKObjectType.workoutType()
+        case "route": HKSeriesType.workoutRoute()
+        case "ecg": HKObjectType.electrocardiogramType()
+        case "activity_summary": HKObjectType.activitySummaryType()
+        default: sampleType(for: type)
+        }
+    }
+
+    /// Nur `sync` und `adapter`; `unsupported` und `local_only` werden nie angefragt.
     public func supportedTypes(in catalog: Catalog) async -> [CatalogType] {
         guard Self.isAvailable else { return [] }
-        return catalog.syncTypes.filter { sampleType(for: $0) != nil }
+        return catalog.importTypes.filter { objectType(for: $0) != nil }
     }
 
     public func readTypes(in catalog: Catalog) -> Set<HKObjectType> {
-        Set(catalog.syncTypes.compactMap { sampleType(for: $0) })
+        var types = Set(catalog.importTypes.compactMap { objectType(for: $0) })
+        // Symptome zu EKG-Aufnahmen liest die App nur, wenn der Nutzer sie ohnehin freigibt.
+        types.formUnion(adapterInfo.symptomTypes.map { $0 as HKObjectType })
+        return types
     }
 
     // MARK: Berechtigungen
@@ -113,6 +130,13 @@ public final class HealthKitService: HealthDataSource, @unchecked Sendable {
     // MARK: Abfrage
 
     public func fetchPage(type: CatalogType, anchor: String?, limit: Int) async throws -> SourcePage {
+        switch type.kind {
+        case "workout": return try await fetchWorkouts(anchor: anchor, limit: limit)
+        case "ecg": return try await fetchElectrocardiograms(anchor: anchor, limit: limit)
+        case "activity_summary": return try await fetchActivitySummaries(anchor: anchor)
+        case "route": throw HealthKitError.unsupportedType // Routen laufen mit den Workouts
+        default: break
+        }
         guard let sampleType = sampleType(for: type) else { throw HealthKitError.unsupportedType }
         let unit = type.unit.flatMap(UnitMapper.unit(for:))
         let predicate: HKSamplePredicate<HKSample> = .sample(type: sampleType)
@@ -190,8 +214,9 @@ public final class HealthKitService: HealthDataSource, @unchecked Sendable {
         onChange: @escaping @Sendable (_ typeID: String, _ done: @escaping @Sendable () -> Void) -> Void
     ) {
         guard Self.isAvailable else { return }
-        for type in catalog.syncTypes {
-            guard let sampleType = sampleType(for: type) else { continue }
+        // Beobachtbar sind Samples und damit auch Workouts und EKG; Routen und Ringe folgen mit den Workouts bzw. dem Tageslauf.
+        for type in catalog.importTypes where type.kind != "route" && type.kind != "activity_summary" {
+            guard let sampleType = objectType(for: type) as? HKSampleType else { continue }
             let query = HKObserverQuery(sampleType: sampleType, predicate: nil) { _, completion, error in
                 let box = CompletionBox(call: completion)
                 guard error == nil else { box.call(); return }

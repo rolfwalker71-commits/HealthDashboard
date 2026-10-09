@@ -1378,23 +1378,6 @@
         }
       }
     },
-    "perm.type.later": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coming in a later version"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Folgt in einer späteren Version"
-          }
-        }
-      }
-    },
     "perm.type.local": {
       "extractionState": "manual",
       "localizations": {
@@ -1442,6 +1425,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Auf diesem Gerät nicht verfügbar"
+          }
+        }
+      }
+    },
+    "perm.type.unsupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not supported in version 1"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Version 1 nicht unterstützt"
           }
         }
       }

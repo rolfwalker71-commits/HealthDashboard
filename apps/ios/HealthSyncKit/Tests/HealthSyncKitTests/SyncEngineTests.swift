@@ -223,6 +223,14 @@ actor FlakyAPI: SyncAPI {
         if calls == failOnCall { throw APIError.http(status: 500, detail: nil) }
         return try await base.postBatch(batch)
     }
+    func postWorkouts(_ batch: WorkoutBatchRequest) async throws -> BatchResponse { try await base.postWorkouts(batch) }
+    func postRouteChunk(workoutUUID: UUID, _ chunk: RouteChunkRequest) async throws -> RouteChunkResponse {
+        try await base.postRouteChunk(workoutUUID: workoutUUID, chunk)
+    }
+    func postActivitySummaries(_ batch: ActivityBatchRequest) async throws -> BatchResponse {
+        try await base.postActivitySummaries(batch)
+    }
+    func postEcg(_ batch: EcgBatchRequest) async throws -> BatchResponse { try await base.postEcg(batch) }
     func syncState(deviceID: UUID) async throws -> [ServerSyncState] { try await base.syncState(deviceID: deviceID) }
     func reportError(deviceID: UUID?, dataType: String?, message: String) async {
         await base.reportError(deviceID: deviceID, dataType: dataType, message: message)

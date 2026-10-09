@@ -4,6 +4,19 @@
 
 Stand: 09.10.2026
 
+## Phase 3 – Web-PWA (abgeschlossen)
+
+Verifiziert am 09.10.2026: React/Vite/Tailwind-PWA mit Anmeldung (Refresh-Token als HttpOnly-Cookie, Access-Token nur im Arbeitsspeicher), konfigurierbarem Dashboard (Widgets hinzufügen, entfernen, per Ziehen sortieren, Grösse ändern, mehrere Dashboards), Gesundheitsdaten (Liste, Detail, Statistik), Einstellungen (Profil, Geräte, Synchronisation, Sicherheit, Datenschutz, Administration), Dark/Light, de-CH/en, mobiler Tab-Leiste und Desktop-Seitenleiste, Offline-Hinweis, Update-Erkennung und optionalem Offline-Speicher (Opt-in, bei Abmeldung gelöscht). Service Worker cached nur statische Dateien, nie `/api`.
+
+Tests: Unit-Tests (Vitest), End-to-End (Playwright, Desktop und iPhone-Ansicht, API gemockt), Backend-Tests für Aggregation, Daten-API, Dashboards und Cookie-Anmeldung.
+
+## Phase 4 – Erweiterte Analysen und Spezialadapter (abgeschlossen)
+
+Backend: Workouts mit Statistiken, GPS-Routen (in Blöcken, idempotent), Aktivitätsringe, EKG, Schlafanalyse (überlappende Quellen nicht doppelt gezählt, Nächte/Nickerchen, Regelmässigkeit), Pulszonen, Splits, Höhenprofil, Vergleich, Mehrfachreihen, Statistik/Trend, Korrelation (Pearson/Spearman, p-Wert, Hinweis «keine Kausalität»), CSV/JSON-Export. Web: Aktivitäten mit Karte (MapLibre), Höhen-/Geschwindigkeits-/Pulsprofil, Vergleich, Schlaf, Analysen, neue Widgets. iOS: Adapter für Workouts, Routen, EKG und Aktivitätsringe.
+
+Geprüft: 78 Backend-Tests, 30 Web-Unit-Tests, 30 Web-E2E-Tests, 93 Swift-Tests, Simulator-Build. Nicht geprüft: echte HealthKit-Daten und Geräte, Karte mit echten Kacheln, Background Delivery.
+Nicht unterstützt in V1 (dokumentiert in `docs/HEALTHKIT_COMPATIBILITY.md`): Herzschlagserien, Audiogramme, Gemütszustand, Eigenschaften (Geburtsdatum usw.). Klinische Daten bleiben lokal.
+
 ## Phase 2 – Health Sync App (iOS) und Sync-Backend (abgeschlossen)
 
 Verifiziert am 09.10.2026:
@@ -31,5 +44,4 @@ Erledigt und in CI verifiziert (Lauf #7, 09.10.2026):
 Offen: Lockfile für Python-Abhängigkeiten, Backup-Skript (Phase 6), Web-Image ist nur Platzhalter bis Phase 3.
 
 ## Nächster Schritt
-Phase 2 – Health Sync App: Backend-Ingest (`health_samples`, `sync_*`, Dedup) und schlanke SwiftUI-App
-(Anmeldung, Berechtigungen, Import, Synchronisationsmonitor, Geräte, Einstellungen).
+Phase 5 – KI-Gateway, Chat, Berichte, Benachrichtigungen, Ziele, Familienfreigaben.

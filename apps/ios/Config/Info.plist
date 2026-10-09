@@ -4,8 +4,8 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.rolfwalker.HealthSync.refresh</string>
-		<string>com.rolfwalker.HealthSync.processing</string>
+		<string>ch.rolfwalker.healthsync.refresh</string>
+		<string>ch.rolfwalker.healthsync.processing</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

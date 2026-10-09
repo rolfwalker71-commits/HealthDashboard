@@ -4,8 +4,8 @@ import HealthSyncKit
 
 /// Hintergrundaufgaben. iOS entscheidet, ob und wann sie laufen; es gibt keine festen Intervalle.
 nonisolated enum BackgroundScheduler {
-    static let refreshID = "com.rolfwalker.HealthSync.refresh"
-    static let processingID = "com.rolfwalker.HealthSync.processing"
+    static let refreshID = "ch.rolfwalker.healthsync.refresh"
+    static let processingID = "ch.rolfwalker.healthsync.processing"
 
     private struct TaskBox: @unchecked Sendable {
         let task: BGTask

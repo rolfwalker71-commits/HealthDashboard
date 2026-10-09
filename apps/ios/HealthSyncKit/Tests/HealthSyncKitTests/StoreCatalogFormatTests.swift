@@ -77,15 +77,36 @@ struct CatalogTests {
         #expect(catalog.version == 1)
         #expect(Set(catalog.types.map(\.id)).count == catalog.types.count)
         #expect(catalog.syncTypes.count == 174)
+        #expect(catalog.adapterTypes.count == 4)
+        #expect(catalog.unsupportedTypes.count == 8)
+        #expect(catalog.localOnlyTypes.count == 7)
     }
 
-    @Test func adapterAndLocalOnlyAreNeverSynced() throws {
+    @Test func adapterUnsupportedAndLocalOnlyAreNeverPlainSynced() throws {
         let catalog = try Catalog.bundled()
         let synced = Set(catalog.syncTypes.map(\.id))
-        for t in catalog.adapterTypes + catalog.localOnlyTypes { #expect(!synced.contains(t.id)) }
+        for t in catalog.adapterTypes + catalog.unsupportedTypes + catalog.localOnlyTypes { #expect(!synced.contains(t.id)) }
         #expect(catalog.localOnlyTypes.allSatisfy { $0.kind == "clinical" })
         #expect(catalog.syncTypes.allSatisfy { $0.kind == "quantity" || $0.kind == "category" })
-        #expect(catalog.adapterTypes.count + catalog.localOnlyTypes.count + catalog.syncTypes.count == catalog.types.count)
+        #expect(Set(catalog.adapterTypes.map(\.id)) == [
+            AdapterID.workout, AdapterID.route, AdapterID.ecg, AdapterID.activitySummary])
+        let all = catalog.syncTypes.count + catalog.adapterTypes.count + catalog.unsupportedTypes.count + catalog.localOnlyTypes.count
+        #expect(all == catalog.types.count)
+    }
+
+    @Test func importTypesAreSyncPlusAdapterOnly() throws {
+        let catalog = try Catalog.bundled()
+        let ids = Set(catalog.importTypes.map(\.id))
+        #expect(ids.count == catalog.syncTypes.count + catalog.adapterTypes.count)
+        for t in catalog.unsupportedTypes + catalog.localOnlyTypes { #expect(!ids.contains(t.id)) }
+        #expect(catalog.unsupportedTypes.map(\.id).contains("HKDataTypeIdentifierHeartbeatSeries"))
+        #expect(catalog.unsupportedTypes.map(\.id).contains("HKAudiogramSampleType"))
+        #expect(catalog.unsupportedTypes.map(\.id).contains("HKStateOfMindType"))
+        #expect(catalog.unsupportedTypes.filter { $0.kind == "characteristic" }.count == 5)
+    }
+
+    @Test func syncModeDecodesUnsupported() throws {
+        #expect(try JSONDecoder().decode(SyncMode.self, from: Data(#""unsupported""#.utf8)) == .unsupported)
     }
 
     @Test func quantityTypesHaveUnitsAndNamesInBothLanguages() throws {

@@ -11,6 +11,7 @@ export class ApiError extends Error {
 
 export const setSessionLostHandler = (fn: (() => void) | null) => { onSessionLost = fn; };
 export const hasToken = () => accessToken !== null;
+export const getToken = () => accessToken;
 export const clearToken = () => { accessToken = null; };
 
 export function refreshAccess(): Promise<string | null> {

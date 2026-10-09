@@ -31,6 +31,9 @@ public struct SyncSnapshot: Sendable, Equatable {
 
 public actor SyncEngine {
     public static let defaultPageSize = 2000
+    /// Kleine Batches für die schweren Adapter (Server erlaubt 200 Workouts, wir senden 25).
+    public static let workoutsPerBatch = 25
+    public static let ecgPerBatch = 10
 
     private let api: any SyncAPI
     private let store: SyncStore
@@ -45,6 +48,8 @@ public actor SyncEngine {
     private var currentType: String?
     private var lastOutcome: SyncOutcome?
     private var changeHandler: (@Sendable () -> Void)?
+    /// Routen werden nur geholt, wenn der Routen-Typ auf diesem Gerät abfragbar ist.
+    private var routesSupported = false
 
     public init(
         api: any SyncAPI, store: SyncStore, source: any HealthDataSource, catalog: Catalog,
@@ -113,7 +118,10 @@ public actor SyncEngine {
         let meta = await store.meta()
         if !trigger.bypassesBackoff, let until = meta.backoffUntil, now() < until { return .skippedBackoff }
 
-        let types = await source.supportedTypes(in: catalog)
+        let available = await source.supportedTypes(in: catalog)
+        routesSupported = available.contains { $0.id == AdapterID.route }
+        // Routen laufen als Teil der Workouts und haben keinen eigenen Durchlauf.
+        let types = available.filter { $0.kind != "route" }
         var failures = 0
         var outcome = SyncOutcome.completed
         do {
@@ -188,16 +196,19 @@ public actor SyncEngine {
         while true {
             try Task.checkCancellation()
             let state = await store.state(for: type.id)
+            let limit = pageLimit(for: type)
             let page = try await source.fetchPage(
-                type: type, anchor: state.enqueuedAnchor ?? state.confirmedAnchor, limit: pageSize
+                type: type, anchor: state.enqueuedAnchor ?? state.confirmedAnchor, limit: limit
             )
             let count = page.itemCount
             // Nur wenn die Seite nicht voll ist, ist der Rückstand abgearbeitet.
-            let reachedEnd = count < pageSize
+            // Quellen ohne Anchored-Query (Aktivität) sagen selbst, ob weitere Blöcke folgen.
+            let reachedEnd = page.hasMore.map { !$0 } ?? (count < limit)
             let completesHistory = !state.historyComplete && reachedEnd
-            if count == 0 && !completesHistory { return }
+            if count == 0 && !completesHistory && page.hasMore != true { return }
 
-            for batch in Self.batches(for: type.id, page: page, completesHistory: completesHistory) {
+            let kind = BatchKind(catalogKind: type.kind)
+            for batch in Self.batches(for: type.id, kind: kind, page: page, completesHistory: completesHistory) {
                 _ = try await store.enqueue(batch)
             }
             try await sendPending(type, deviceID: deviceID)
@@ -207,17 +218,32 @@ public actor SyncEngine {
 
     /// Teilt eine Seite in Batches (Server erlaubt höchstens 5000 Einträge je Liste).
     /// Nur der letzte Batch trägt Anker und `history_complete`.
-    static func batches(for type: String, page: SourcePage, completesHistory: Bool) -> [PendingBatch] {
-        let deleted = stride(from: 0, to: page.deletedUUIDs.count, by: 5000).map {
-            Array(page.deletedUUIDs[$0..<min($0 + 5000, page.deletedUUIDs.count)])
+    static func batches(
+        for type: String, kind: BatchKind = .samples, page: SourcePage, completesHistory: Bool
+    ) -> [PendingBatch] {
+        let size = kind.maxDeletedPerBatch
+        let deleted = stride(from: 0, to: page.deletedUUIDs.count, by: size).map {
+            Array(page.deletedUUIDs[$0..<min($0 + size, page.deletedUUIDs.count)])
         }
         let chunks = deleted.isEmpty ? [[UUID]()] : deleted
         return chunks.enumerated().map { index, uuids in
             let isLast = index == chunks.count - 1
+            let first = index == 0
             return PendingBatch(
-                dataType: type, samples: index == 0 ? page.samples : [], deletedUUIDs: uuids,
-                anchor: isLast ? page.newAnchor : nil, historyComplete: isLast && completesHistory
+                dataType: type, kind: kind,
+                samples: first ? page.samples : [], workouts: first ? page.workouts : [],
+                summaries: first ? page.summaries : [], ecgRecords: first ? page.ecgRecords : [],
+                deletedUUIDs: uuids, anchor: isLast ? page.newAnchor : nil,
+                historyComplete: isLast && completesHistory
             )
+        }
+    }
+
+    private func pageLimit(for type: CatalogType) -> Int {
+        switch BatchKind(catalogKind: type.kind) {
+        case .workouts: min(pageSize, Self.workoutsPerBatch)
+        case .ecg: min(pageSize, Self.ecgPerBatch)
+        case .samples, .activity: pageSize
         }
     }
 
@@ -225,9 +251,62 @@ public actor SyncEngine {
         for batch in await store.pendingBatches(for: type.id) {
             try Task.checkCancellation()
             // `duplicate: true` heisst: Server hatte den Batch schon. Das gilt als Erfolg.
-            _ = try await api.postBatch(batch.request(deviceID: deviceID))
+            switch batch.kind {
+            case .samples:
+                _ = try await api.postBatch(batch.request(deviceID: deviceID))
+            case .workouts:
+                try await sendWorkoutBatch(batch, deviceID: deviceID)
+            case .activity:
+                _ = try await api.postActivitySummaries(batch.activityRequest(deviceID: deviceID))
+            case .ecg:
+                _ = try await api.postEcg(batch.ecgRequest(deviceID: deviceID))
+            }
             try await store.confirm(batch)
             notify()
+        }
+    }
+
+    // MARK: Workouts und Routen
+
+    /// Workouts senden, Routen-Blöcke als Dateien sichern und hochladen. Der Anker des Batches
+    /// wird erst bestätigt (durch den Aufrufer), wenn auch alle Routen angekommen sind.
+    private func sendWorkoutBatch(_ pending: PendingBatch, deviceID: UUID) async throws {
+        var batch = pending
+        if !batch.routesPlanned {
+            _ = try await api.postWorkouts(batch.workoutRequest(deviceID: deviceID))
+            if routesSupported { try await planRoutes(for: batch) }
+            batch = try await store.markRoutesPlanned(batch)
+        }
+        do {
+            for chunk in await store.pendingRouteChunks(forBatch: batch.batchID) {
+                try Task.checkCancellation()
+                _ = try await api.postRouteChunk(workoutUUID: chunk.workoutUUID, chunk.request(deviceID: deviceID))
+                try await store.confirmRouteChunk(chunk)
+                notify()
+            }
+        } catch let error where !(error is CancellationError) {
+            try? await store.recordError(type: AdapterID.route, message: Self.message(for: error))
+            throw error
+        }
+        if routesSupported {
+            let complete = batch.historyComplete
+            let date = now()
+            try? await store.updateState(AdapterID.route) {
+                $0.historyComplete = $0.historyComplete || complete
+                $0.lastSuccess = $0.lastSuccess ?? date
+            }
+        }
+    }
+
+    /// Liest die Route jedes Workouts und legt sie in Blöcken zu 2000 Punkten ab.
+    private func planRoutes(for batch: PendingBatch) async throws {
+        for workout in batch.workouts {
+            try Task.checkCancellation()
+            let points = try await source.fetchRoutePoints(workoutUUID: workout.hkUUID)
+            let chunks = PendingRouteChunk.chunks(
+                for: points, batchID: batch.batchID, batchSequence: batch.sequence, workoutUUID: workout.hkUUID
+            )
+            for chunk in chunks { try await store.enqueueRouteChunk(chunk) }
         }
     }
 

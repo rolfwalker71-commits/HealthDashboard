@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Layout, MorePage } from "./components/Layout";
 import { Spinner } from "./components/ui";
@@ -7,6 +8,14 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { HealthDetailPage, HealthListPage } from "./pages/HealthPage";
 import { Pending } from "./pages/Placeholder";
 import { SettingsPage } from "./pages/SettingsPage";
+
+// Schwere Seiten (Karte, Analysen) werden erst bei Bedarf geladen.
+const ActivitiesPage = lazy(() => import("./pages/ActivitiesPage").then((m) => ({ default: m.ActivitiesPage })));
+const AnalysisPage = lazy(() => import("./pages/AnalysisPage").then((m) => ({ default: m.AnalysisPage })));
+const SleepPage = lazy(() => import("./pages/SleepPage").then((m) => ({ default: m.SleepPage })));
+const SleepNightPage = lazy(() => import("./pages/SleepPage").then((m) => ({ default: m.SleepNightPage })));
+const WorkoutDetailPage = lazy(() => import("./pages/WorkoutPages").then((m) => ({ default: m.WorkoutDetailPage })));
+const ComparePage = lazy(() => import("./pages/WorkoutPages").then((m) => ({ default: m.ComparePage })));
 
 function Protected({ children }: { children: React.ReactNode }) {
   const { user, ready } = useAuth();
@@ -24,9 +33,13 @@ export function App() {
       <Route element={<Protected><Layout /></Protected>}>
         <Route index element={<DashboardPage />} />
         <Route path="gesundheit" element={<HealthListPage />} />
+        <Route path="gesundheit/schlaf" element={<SleepPage />} />
+        <Route path="gesundheit/schlaf/:day" element={<SleepNightPage />} />
         <Route path="gesundheit/:type" element={<HealthDetailPage />} />
-        <Route path="aktivitaeten" element={<Pending titleKey="nav.activities" phase={4} />} />
-        <Route path="analysen" element={<Pending titleKey="nav.analysis" phase={4} />} />
+        <Route path="aktivitaeten" element={<ActivitiesPage />} />
+        <Route path="aktivitaeten/vergleich" element={<ComparePage />} />
+        <Route path="aktivitaeten/:id" element={<WorkoutDetailPage />} />
+        <Route path="analysen" element={<AnalysisPage />} />
         <Route path="assistent" element={<Pending titleKey="nav.assistant" phase={5} />} />
         <Route path="berichte" element={<Pending titleKey="nav.reports" phase={5} />} />
         <Route path="einstellungen" element={<SettingsPage />} />

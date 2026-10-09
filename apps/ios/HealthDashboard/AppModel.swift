@@ -10,7 +10,7 @@ enum Reachability {
 }
 
 enum TypeAvailability {
-    case supported, unavailableOnDevice, comingLater, staysLocal
+    case supported, unavailableOnDevice, notSupported, staysLocal
 }
 
 enum TypeSyncStatus {
@@ -206,9 +206,9 @@ final class AppModel {
 
     func availability(of type: CatalogType) -> TypeAvailability {
         switch type.sync {
-        case .adapter: .comingLater
+        case .unsupported: .notSupported
         case .localOnly: .staysLocal
-        case .sync: supportedIDs.contains(type.id) ? .supported : .unavailableOnDevice
+        case .sync, .adapter: supportedIDs.contains(type.id) ? .supported : .unavailableOnDevice
         }
     }
 
@@ -221,7 +221,7 @@ final class AppModel {
         return .notStarted
     }
 
-    var supportedTypes: [CatalogType] { catalog.syncTypes.filter { supportedIDs.contains($0.id) } }
+    var supportedTypes: [CatalogType] { catalog.importTypes.filter { supportedIDs.contains($0.id) } }
     var completedTypeCount: Int { supportedTypes.filter { snapshot.states[$0.id]?.historyComplete == true }.count }
     var failedTypeCount: Int { supportedTypes.filter { snapshot.states[$0.id]?.lastError != nil }.count }
     var currentTypeName: String? {

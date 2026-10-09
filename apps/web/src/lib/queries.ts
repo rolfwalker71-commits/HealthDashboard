@@ -33,3 +33,6 @@ export const useLatest = (types: string[]) =>
 
 export const useDashboards = () =>
   useQuery({ queryKey: ["dashboards"], queryFn: () => api<Dashboard[]>("/dashboards") });
+
+export interface AppConfig { map: { tiles: string[]; attribution: string } }
+export const useAppConfig = () => useQuery({ queryKey: ["config"], queryFn: () => api<AppConfig>("/config"), staleTime: Infinity });

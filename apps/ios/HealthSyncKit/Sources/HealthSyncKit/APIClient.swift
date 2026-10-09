@@ -62,6 +62,11 @@ public enum ServerURL {
 /// Teil der API, den die Synchronisation braucht (in Tests ersetzbar).
 public protocol SyncAPI: Sendable {
     func postBatch(_ batch: BatchRequest) async throws -> BatchResponse
+    func postWorkouts(_ batch: WorkoutBatchRequest) async throws -> BatchResponse
+    /// Ein Block einer Workout-Route (idempotent über `offset`).
+    func postRouteChunk(workoutUUID: UUID, _ chunk: RouteChunkRequest) async throws -> RouteChunkResponse
+    func postActivitySummaries(_ batch: ActivityBatchRequest) async throws -> BatchResponse
+    func postEcg(_ batch: EcgBatchRequest) async throws -> BatchResponse
     func syncState(deviceID: UUID) async throws -> [ServerSyncState]
     func reportError(deviceID: UUID?, dataType: String?, message: String) async
 }
@@ -132,6 +137,24 @@ public actor APIClient: SyncAPI {
 
     public func postBatch(_ batch: BatchRequest) async throws -> BatchResponse {
         try await authorized(path: "api/v1/sync/batches", method: "POST", body: batch)
+    }
+
+    public func postWorkouts(_ batch: WorkoutBatchRequest) async throws -> BatchResponse {
+        try await authorized(path: "api/v1/sync/workouts", method: "POST", body: batch)
+    }
+
+    public func postRouteChunk(workoutUUID: UUID, _ chunk: RouteChunkRequest) async throws -> RouteChunkResponse {
+        try await authorized(
+            path: "api/v1/sync/workouts/\(workoutUUID.uuidString.lowercased())/route", method: "POST", body: chunk
+        )
+    }
+
+    public func postActivitySummaries(_ batch: ActivityBatchRequest) async throws -> BatchResponse {
+        try await authorized(path: "api/v1/sync/activity-summaries", method: "POST", body: batch)
+    }
+
+    public func postEcg(_ batch: EcgBatchRequest) async throws -> BatchResponse {
+        try await authorized(path: "api/v1/sync/ecg", method: "POST", body: batch)
     }
 
     public func syncState(deviceID: UUID) async throws -> [ServerSyncState] {

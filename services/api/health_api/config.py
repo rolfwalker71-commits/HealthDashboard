@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     bootstrap_admin_password: str | None = None
 
     cookie_secure: bool = True
+    # Kartenkacheln für GPS-Routen. Leer = keine Kacheln (Route wird ohne Hintergrundkarte gezeichnet).
+    # Hinweis: Der Kartenanbieter sieht den sichtbaren Kartenausschnitt. Für volle Privatsphäre eigenen Tile-Server eintragen.
+    map_tile_url: str = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+    map_attribution: str = "© OpenStreetMap-Mitwirkende"
     cors_origins: list[str] = []
     environment: str = "production"
 

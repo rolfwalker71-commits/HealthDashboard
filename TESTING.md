@@ -1,6 +1,6 @@
 # Tests
 
-Stand: 09.10.2026, GitHub-Actions-Lauf #7 (Commit `3f93062`).
+Stand: 09.10.2026. Lokal ausgeführt (Python 3.13 per uv): 78 Backend-Tests, Ruff; 30 Web-Unit-Tests, 30 Web-E2E-Tests (Playwright, Desktop und iPhone-Ansicht); 93 Swift-Tests (`swift test`), Simulator-Build. In GitHub Actions läuft zusätzlich PostgreSQL und der Image-Scan.
 
 | Bereich | Wo | Status |
 |---|---|---|

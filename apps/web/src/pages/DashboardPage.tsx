@@ -6,7 +6,7 @@ import clsx from "clsx";
 import { GripVertical, Maximize2, MoveVertical, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { WidgetCard, WIDGET_KINDS, widgetTitle } from "../components/Widget";
+import { NEEDS_METRIC, WidgetCard, WIDGET_KINDS, widgetTitle } from "../components/Widget";
 import { Button, Card, Empty, ErrorBox, PageHeader, Segmented, Select, Spinner, Input } from "../components/ui";
 import { api } from "../lib/api";
 import { useAuth } from "../lib/auth";
@@ -158,19 +158,19 @@ function AddWidgetDialog({ onClose, onAdd }: { onClose: () => void; onAdd: (w: W
       <Card className="max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-b-none sm:rounded-b-2xl">
         <div className="flex items-center justify-between"><h2 className="text-lg font-semibold">{t("dashboard.addWidget")}</h2>
           <button aria-label={t("common.close")} onClick={onClose} className="min-h-11 px-2"><X className="size-5" /></button></div>
-        {withData.isPending ? <Spinner /> : options.length === 0 ? <Empty>{t("dashboard.noTypes")}</Empty> : (
+        {withData.isPending ? <Spinner /> : options.length === 0 && NEEDS_METRIC(kind) ? <Empty>{t("dashboard.noTypes")}</Empty> : (
           <>
             <Segmented label={t("dashboard.kind")} value={kind} onChange={setKind}
               options={WIDGET_KINDS.map((k) => ({ value: k, label: t(`widget.kind.${k}`) }))} />
-            <Select label={t("dashboard.metric")} value={type} onChange={(e) => setType(e.target.value)}>
+            {NEEDS_METRIC(kind) && <Select label={t("dashboard.metric")} value={type} onChange={(e) => setType(e.target.value)}>
               {options.map((o) => <option key={o.id} value={o.id}>{name(o.id)}</option>)}
-            </Select>
-            {kind !== "number" || stat !== "latest" ? (
+            </Select>}
+            {NEEDS_METRIC(kind) && (kind !== "number" || stat !== "latest") ? (
               <Select label={t("dashboard.range")} value={range} onChange={(e) => setRange(e.target.value as RangeKey)}>
                 {RANGES.map((r) => <option key={r} value={r}>{t(`range.${r}`)}</option>)}
               </Select>
             ) : null}
-            <Button className="w-full" disabled={!type} onClick={() => onAdd({ kind, config: { type, range, stat }, width: kind === "number" ? 1 : 2, height: 1 })}>{t("dashboard.add")}</Button>
+            <Button className="w-full" disabled={NEEDS_METRIC(kind) && !type} onClick={() => onAdd({ kind, config: NEEDS_METRIC(kind) ? { type, range, stat } : {}, width: kind === "number" ? 1 : 2, height: 1 })}>{t("dashboard.add")}</Button>
           </>
         )}
       </Card>

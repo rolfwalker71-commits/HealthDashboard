@@ -1,10 +1,10 @@
 import clsx from "clsx";
 import { Activity, BarChart3, Bot, FileText, HeartPulse, LayoutDashboard, MoreHorizontal, Settings, WifiOff } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router-dom";
 import { useRegisterSW } from "virtual:pwa-register/react";
-import { Button } from "./ui";
+import { Button, Spinner } from "./ui";
 
 const ITEMS = [
   { to: "/", key: "nav.dashboard", icon: LayoutDashboard, end: true },
@@ -59,7 +59,7 @@ export function Layout() {
           </div>
         )}
         <main className="safe-top min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-8 md:py-6">
-          <div className="mx-auto max-w-6xl"><Outlet /></div>
+          <div className="mx-auto max-w-6xl"><Suspense fallback={<Spinner />}><Outlet /></Suspense></div>
         </main>
 
         {/* Smartphone: Tab-Leiste mit 4 Hauptbereichen + «Mehr» */}

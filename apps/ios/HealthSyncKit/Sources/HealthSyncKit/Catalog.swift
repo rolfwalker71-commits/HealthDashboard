@@ -4,10 +4,20 @@ import Foundation
 public enum SyncMode: String, Codable, Sendable {
     /// Wird importiert (Quantity und Category).
     case sync
-    /// Folgt in Phase 4 (Workouts, Routen, EKG usw.).
+    /// Spezialadapter mit eigenem Upload (Workouts, Routen, EKG, Aktivitätsringe).
     case adapter
+    /// In Version 1 nicht unterstützt: wird weder angefragt noch übertragen.
+    case unsupported
     /// Klinische Daten: bleiben auf dem Gerät.
     case localOnly = "local_only"
+}
+
+/// Katalog-Identifier der Spezialadapter (zugleich Schlüssel für Anker und Status).
+public enum AdapterID {
+    public static let workout = "HKWorkoutType"
+    public static let route = "HKWorkoutRoute"
+    public static let ecg = "HKElectrocardiogramType"
+    public static let activitySummary = "HKActivitySummaryType"
 }
 
 public struct LocalizedName: Codable, Sendable, Hashable {
@@ -52,6 +62,9 @@ public struct Catalog: Codable, Sendable {
 
     public var syncTypes: [CatalogType] { types.filter { $0.sync == .sync } }
     public var adapterTypes: [CatalogType] { types.filter { $0.sync == .adapter } }
+    public var unsupportedTypes: [CatalogType] { types.filter { $0.sync == .unsupported } }
+    /// Alles, was die Pipeline überträgt: gewöhnliche Typen und Adapter.
+    public var importTypes: [CatalogType] { types.filter { $0.sync == .sync || $0.sync == .adapter } }
     public var localOnlyTypes: [CatalogType] { types.filter { $0.sync == .localOnly } }
 
     public func type(id: String) -> CatalogType? { types.first { $0.id == id } }

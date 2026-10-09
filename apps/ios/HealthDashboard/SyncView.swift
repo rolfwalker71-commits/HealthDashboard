@@ -53,7 +53,7 @@ struct SyncView: View {
             }
             LabeledContent("sync.totalCount") { Text(Formatting.number(snap.totalSynced)) }
             LabeledContent("sync.supportedTypes") {
-                Text(model.tr("sync.supportedTypes.value", model.supportedTypes.count, model.catalog.syncTypes.count))
+                Text(model.tr("sync.supportedTypes.value", model.supportedTypes.count, model.catalog.importTypes.count))
             }
             LabeledContent("sync.state") { Text(stateText) }
         }

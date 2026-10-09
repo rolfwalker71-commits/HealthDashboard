@@ -17,3 +17,11 @@
 | 13 | PWA cached nur statische Ressourcen, keine API-/Gesundheitsdaten im Browser-Cache; Token nicht in `localStorage` | Datenschutz; Abmeldung löscht lokale Daten |
 | 14 | Web Push in der PWA; iOS-Push nur bei Home-Bildschirm-Installation und Freigabe; App zeigt lokale Hinweise bei Sync-Problemen | Plattformvorgaben von Apple |
 | 15 | Es existierte noch keine native Analyse-Oberfläche (nur leeres Xcode-Gerüst), daher keine Verlagerung nötig | Geprüft am 09.10.2026 |
+| 16 | Routenpunkte als Float-Spalten (lat/lon) statt PostGIS-Geometrie; Entfernung, Höhenprofil und Splits werden in Python berechnet | Einfach, auf SQLite testbar; PostGIS bleibt im Image für spätere räumliche Abfragen |
+| 17 | Kartenkacheln konfigurierbar (`HEALTH_MAP_TILE_URL`, Standard OpenStreetMap, leer = ohne Kacheln) | Der Kartenanbieter sieht den Kartenausschnitt; für volle Privatsphäre eigenen Tile-Server eintragen |
+| 18 | Kumulative Tageswerte (z. B. Schritte): pro Tag eine primäre Quelle (bevorzugt «Watch», sonst grösste Summe) | Verhindert Doppelzählung von iPhone, Watch und Drittanbietern |
+| 19 | Schlaf: pro Sitzung zählt eine primäre Quelle (bevorzugt mit Phasen); Sitzungen getrennt durch Lücken > 2 h; Nacht = Tag des Aufwachens | Keine Doppelzählung überlappender Meldungen |
+| 20 | Pulszonen nach % der eingestellten maximalen Herzfrequenz (Standard 190) | Geburtsdatum wird nicht übertragen |
+| 21 | Nicht unterstützt in V1: Herzschlagserien, Audiogramme, Gemütszustand, Eigenschaften; klinische Daten bleiben lokal | Datenschutz und Aufwand; transparent ausgewiesen |
+| 22 | Bundle-ID `ch.rolfwalker.healthsync`, Team `9XZWUZ7Z26` | Muster der übrigen Apps des Betreibers |
+

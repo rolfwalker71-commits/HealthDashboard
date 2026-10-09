@@ -41,6 +41,7 @@ export function HealthListPage() {
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("health.search")} aria-label={t("health.search")}
               className="min-h-11 w-full rounded-xl border bg-[var(--surface)] pl-9 pr-3" style={{ borderColor: "var(--border)" }} />
           </label>
+          <Link to="/gesundheit/schlaf" className="surface mb-4 flex min-h-14 items-center justify-between rounded-2xl px-4"><span className="font-medium">{t("sleep.title")}</span><span className="muted text-xs">{t("sleep.linkHint")}</span></Link>
           <div className="space-y-6">
             {groups.map(([group, items]) => (
               <section key={group} aria-labelledby={`g-${group}`}>

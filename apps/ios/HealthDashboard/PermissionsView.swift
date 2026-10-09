@@ -73,10 +73,10 @@ private struct PermissionRow: View {
 
     @ViewBuilder private var label: some View {
         switch model.availability(of: item) {
-        case .supported: Text("perm.item.supported").font(.caption).foregroundStyle(.green)
-        case .unavailableOnDevice: Text("perm.item.unavailable").font(.caption).foregroundStyle(.secondary)
-        case .comingLater: Text("perm.item.later").font(.caption).foregroundStyle(.secondary)
-        case .staysLocal: Text("perm.item.local").font(.caption).foregroundStyle(.orange)
+        case .supported: Text("perm.type.supported").font(.caption).foregroundStyle(.green)
+        case .unavailableOnDevice: Text("perm.type.unavailable").font(.caption).foregroundStyle(.secondary)
+        case .notSupported: Text("perm.type.unsupported").font(.caption).foregroundStyle(.secondary)
+        case .staysLocal: Text("perm.type.local").font(.caption).foregroundStyle(.orange)
         }
     }
 }

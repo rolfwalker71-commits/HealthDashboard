@@ -1,6 +1,12 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { Rings } from "./Rings";
+import { api } from "../lib/api";
+import { formatDate, formatDay, formatDuration, formatNumber, isoDay } from "../lib/format";
+import { formatPace, sportIcon } from "../lib/sport";
+import type { Ring, SleepOverview, WorkoutSummary } from "../lib/types";
 import { MetricChart } from "./MetricChart";
 import { Card, Empty, ErrorBox, Spinner } from "./ui";
 import { defaultStat, formatValue, type Stat } from "../lib/catalog";
@@ -10,9 +16,13 @@ import { defaultBucket, rangeToDates, type Bucket, type RangeKey } from "../lib/
 import { useCatalogMap, useLatest, useSeries } from "../lib/queries";
 import type { Series, Widget } from "../lib/types";
 
-export const WIDGET_KINDS: Widget["kind"][] = ["bar", "trend", "number"];
+export const WIDGET_KINDS: Widget["kind"][] = ["bar", "trend", "number", "activity_rings", "sleep", "workouts"];
+export const NEEDS_METRIC = (k: Widget["kind"]) => k === "bar" || k === "trend" || k === "number";
 
 export function widgetTitle(w: Widget, name: (id: string) => string): string {
+  if (!w.title && w.kind === "activity_rings") return "Aktivitätsringe";
+  if (!w.title && w.kind === "sleep") return "Schlaf";
+  if (!w.title && w.kind === "workouts") return "Workouts";
   return w.title || (typeof w.config.type === "string" ? name(w.config.type) : w.kind);
 }
 
@@ -30,6 +40,8 @@ export function WidgetCard({ widget, timeZone }: { widget: Widget; timeZone: str
     <Card className="flex h-full min-h-40 flex-col gap-2">
       <div className="flex items-start justify-between gap-2">
         <h2 className="text-sm font-medium">{title}</h2>
+        {widget.kind === "workouts" && <Link to="/aktivitaeten" className="text-xs text-brand-700 underline dark:text-brand-300">{t("common.details")}</Link>}
+        {widget.kind === "sleep" && <Link to="/gesundheit/schlaf" className="text-xs text-brand-700 underline dark:text-brand-300">{t("common.details")}</Link>}
         {type && <Link to={`/gesundheit/${encodeURIComponent(type)}`} className="text-xs text-brand-700 underline dark:text-brand-300">{t("common.details")}</Link>}
       </div>
       {widget.kind === "number" && stat === "latest" ? <LatestBody type={type} timeZone={timeZone} /> : null}
@@ -37,7 +49,10 @@ export function WidgetCard({ widget, timeZone }: { widget: Widget; timeZone: str
       {(widget.kind === "trend" || widget.kind === "bar") && (
         <SeriesBody type={type} kind={widget.kind === "bar" ? "bar" : "line"} stat={stat === "latest" ? "avg" : stat} range={range} bucket={bucket} height={widget.height * 150} />
       )}
-      {!["number", "trend", "bar"].includes(widget.kind) && <Empty>{t("widget.unavailable")}</Empty>}
+      {widget.kind === "activity_rings" && <RingsBody />}
+      {widget.kind === "sleep" && <SleepBody />}
+      {widget.kind === "workouts" && <WorkoutsBody timeZone={timeZone} />}
+      {!["number", "trend", "bar", "activity_rings", "sleep", "workouts"].includes(widget.kind) && <Empty>{t("widget.unavailable")}</Empty>}
     </Card>
   );
 }
@@ -104,5 +119,53 @@ function BigNumber({ value, sub }: { value: string; sub?: string }) {
       <div className="text-3xl font-semibold tracking-tight">{value}</div>
       {sub && <div className="muted text-xs">{sub}</div>}
     </div>
+  );
+}
+
+function RingsBody() {
+  const { t } = useTranslation();
+  const q = useQuery({ queryKey: ["rings", "latest"], queryFn: () => { const d = new Date(), f = new Date(); f.setDate(d.getDate() - 6); return api<Ring[]>(`/activity/rings?from=${isoDay(f)}&to=${isoDay(d)}`); } });
+  if (q.isPending) return <Spinner />;
+  if (q.isError) return <ErrorBox error={q.error} />;
+  const r = q.data.at(-1);
+  if (!r) return <Empty>{t("common.noData")}</Empty>;
+  return (
+    <div className="flex items-center gap-4"><Rings ring={r} size={104} />
+      <div className="text-sm"><div className="font-medium">{formatDay(r.day)}</div>
+        <div className="muted">{t("rings.move")}: {r.active_energy_kcal != null ? formatNumber(r.active_energy_kcal, 0) : "–"}{r.active_energy_goal ? ` / ${formatNumber(r.active_energy_goal, 0)}` : ""} kcal</div>
+        <div className="muted">{t("rings.exercise")}: {r.exercise_min != null ? formatNumber(r.exercise_min, 0) : "–"}{r.exercise_goal ? ` / ${formatNumber(r.exercise_goal, 0)}` : ""} min</div>
+        <div className="muted">{t("rings.stand")}: {r.stand_hours != null ? formatNumber(r.stand_hours, 0) : "–"}{r.stand_goal ? ` / ${formatNumber(r.stand_goal, 0)}` : ""} h</div></div></div>
+  );
+}
+
+function SleepBody() {
+  const { t } = useTranslation();
+  const q = useQuery({ queryKey: ["sleep", "latest"], queryFn: () => { const d = new Date(), f = new Date(); f.setDate(d.getDate() - 6); return api<SleepOverview>(`/sleep/nights?from=${isoDay(f)}&to=${isoDay(d)}`); } });
+  if (q.isPending) return <Spinner />;
+  if (q.isError) return <ErrorBox error={q.error} />;
+  const n = q.data.nights.at(-1);
+  if (!n) return <Empty>{t("common.noData")}</Empty>;
+  const total = n.deep_s + n.core_s + n.rem_s + n.unspecified_s + n.awake_s || 1;
+  const seg = (v: number, c: string) => <div style={{ width: `${(v / total) * 100}%`, background: c }} />;
+  return (
+    <div className="mt-auto space-y-2">
+      <div className="text-3xl font-semibold tracking-tight">{formatDuration(n.asleep_s)}</div>
+      <div className="flex h-2 overflow-hidden rounded-full">{seg(n.deep_s, "#4338ca")}{seg(n.core_s, "#6366f1")}{seg(n.rem_s, "#a855f7")}{seg(n.unspecified_s, "#94a3b8")}{seg(n.awake_s, "#f59e0b")}</div>
+      <div className="muted text-xs">{formatDate(`${n.date}T12:00:00`)}{n.efficiency ? ` · ${t("sleep.eff", { v: formatNumber(n.efficiency * 100, 0) })}` : ""}</div>
+    </div>
+  );
+}
+
+function WorkoutsBody({ timeZone }: { timeZone: string }) {
+  const { t } = useTranslation();
+  const q = useQuery({ queryKey: ["workouts", "latest"], queryFn: () => api<WorkoutSummary[]>("/workouts?limit=5") });
+  if (q.isPending) return <Spinner />;
+  if (q.isError) return <ErrorBox error={q.error} />;
+  if (!q.data.length) return <Empty>{t("common.noData")}</Empty>;
+  return (
+    <ul className="space-y-2 text-sm">{q.data.map((w) => { const I = sportIcon(w.activity_name); return (
+      <li key={w.id}><Link to={`/aktivitaeten/${w.id}`} className="flex items-center gap-2"><I className="size-4 text-brand-600" aria-hidden />
+        <span className="flex-1 truncate">{t(`sport.${w.activity_name}`, { defaultValue: w.activity_name })}</span>
+        <span className="muted text-xs">{w.distance_m ? `${formatNumber(w.distance_m / 1000, 1)} km` : formatDuration(w.duration_s)}{w.distance_m && w.activity_name === "running" ? ` · ${formatPace(w.duration_s / (w.distance_m / 1000))}` : ""} · {formatDay(new Date(w.start_at).toLocaleDateString("sv-SE", { timeZone }))}</span></Link></li>); })}</ul>
   );
 }

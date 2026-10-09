@@ -182,3 +182,10 @@ async def test_activity_rings_and_ecg(client):
     hb, _ = await setup(client, "b@example.com")
     assert (await client.get(f"/api/v1/ecg/{lst[0]['id']}", headers=hb)).status_code == 404
     assert (await client.get("/api/v1/ecg", headers=hb)).json() == []
+
+
+async def test_public_config_requires_login_and_exposes_only_map(client):
+    assert (await client.get("/api/v1/config")).status_code == 401
+    h, _ = await setup(client)
+    c = (await client.get("/api/v1/config", headers=h)).json()
+    assert set(c) == {"map"} and c["map"]["tiles"] and "{z}" in c["map"]["tiles"][0]
