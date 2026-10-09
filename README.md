@@ -1,7 +1,9 @@
 # Health Analytics Platform
 
 Selbst gehostete Plattform zur Erfassung, Synchronisation, Visualisierung und Analyse persönlicher
-Gesundheitsdaten aus Apple HealthKit: native iOS-App, Web-Dashboard, REST-API, PostgreSQL, optionale KI.
+Gesundheitsdaten aus Apple HealthKit: schlanke native iOS-App «Health Sync» (nur HealthKit-Anbindung), vollständige Web-PWA (Dashboards, Analysen, KI, Berichte), REST-API, PostgreSQL, optionale KI.
+
+**Prinzip: Native iOS-App = HealthKit. Web-PWA = alles andere.**
 
 Status und nächste Schritte: [PROGRESS.md](PROGRESS.md). Plan: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
@@ -9,8 +11,8 @@ Status und nächste Schritte: [PROGRESS.md](PROGRESS.md). Plan: [IMPLEMENTATION_
 
 | Pfad | Inhalt |
 |---|---|
-| `apps/ios/` | Native SwiftUI-App (lokal mit Xcode gebaut, **nicht** in CI) |
-| `apps/web/` | Web-Dashboard (Phase 1: Platzhalterseite, React ab Phase 3) |
+| `apps/ios/` | Schlanke native SwiftUI-App «Health Sync» (lokal mit Xcode gebaut, **nicht** in CI) |
+| `apps/web/` | Web-PWA (Phase 1: Platzhalterseite, React/Vite/Tailwind ab Phase 3) |
 | `services/api/` | FastAPI-Backend, Alembic-Migrationen, Tests |
 | `services/worker/` | Worker-Hinweise (Code in `services/api/health_api/worker.py`) |
 | `infrastructure/` | Dockerfiles, Nginx, Backup |

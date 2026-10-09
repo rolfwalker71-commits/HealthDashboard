@@ -1,18 +1,30 @@
 # Architektur
 
+**Leitprinzip: Native iOS-App = HealthKit. Web-PWA = Dashboards, Analysen, KI, Berichte, Freigaben, Administration.**
+
 ```
-Apple Watch / iPhone → HealthKit → iOS-App → HTTPS/REST → FastAPI → PostgreSQL (PostGIS)
-                                                    ↘ Redis ↘ Worker (arq)
-Browser → Nginx Proxy Manager (HTTPS) → web (Nginx) → /api → FastAPI
+Apple Watch / iPhone → HealthKit → Health Sync App → HTTPS/REST → FastAPI → PostgreSQL (PostGIS)
+                                                              ↘ Redis ↘ Worker (arq)
+Browser / installierte PWA → Nginx Proxy Manager (HTTPS) → web (Nginx) → /api → FastAPI
 ```
 
-Die iOS-App ist die einzige Brücke zu HealthKit; HealthKit bleibt die führende Quelle.
+Die Health Sync App ist die einzige Brücke zu HealthKit; HealthKit bleibt die führende Quelle.
+Sie ist bewusst schlank: Anmeldung, Berechtigungen, Import, Synchronisation, Synchronisationsmonitor,
+Geräteverwaltung, Einstellungen und ein Knopf «Health Analytics öffnen».
+Die PWA ist die zentrale Oberfläche (React, TypeScript, Vite, Tailwind, MapLibre, Service Worker, Manifest).
+
+## Datenschutz in der PWA
+
+Der Service Worker cached nur statische Ressourcen (App-Shell). API-Antworten mit Gesundheitsdaten werden nie
+im Browser-Cache abgelegt; Token liegen nicht in `localStorage`. Bei der Abmeldung werden lokale Daten gelöscht.
+«Health Analytics öffnen» in der App öffnet die HTTPS-Adresse; die Anmeldung erfolgt regulär auf der Webseite,
+ohne Tokens in URLs.
 
 ## Komponenten (Phase 1)
 
 - **api** (`health_api`): FastAPI, SQLAlchemy 2 (async), Alembic, Argon2id, JWT-Access-Tokens (15 min), rotierende Refresh-Tokens.
 - **worker**: arq, Wartungsjob (abgelaufene Sitzungen/Einladungen/Reset-Tokens).
-- **web**: Nginx, liefert das Dashboard und leitet `/api/` an die API weiter.
+- **web**: Nginx, liefert die PWA (in Phase 1 nur Platzhalter) und leitet `/api/` an die API weiter.
 - **db**: PostgreSQL 17 + PostGIS. **redis**: Rate-Limiting, Job-Queue. Beide nur im internen Docker-Netz.
 
 ## Authentifizierung und Sitzungen

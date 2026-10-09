@@ -13,3 +13,7 @@
 | 9 | Image-Tags: `latest`, SemVer, `sha-<commit>`; Trivy (CRITICAL) vor Veröffentlichung | Vorgabe 16.5/16.6 |
 | 10 | Paketversionen als Untergrenzen in `pyproject.toml`; tatsächliche Versionen stehen im CI-Log | Kein lokaler Lauf möglich; Lockfile folgt, sobald Python 3.13 lokal verfügbar ist |
 | 11 | Web-Image in Phase 1 nur statische Seite | React-App folgt in Phase 3 |
+| 12 | Architektur-Nachtrag 09.10.2026: schlanke native «Health Sync App», Analysen vollständig in der Web-PWA | Weniger Wartung; ein UI-Code für alle Geräte. Funktionsumfang V1 bleibt, nur die Zuordnung ändert sich |
+| 13 | PWA cached nur statische Ressourcen, keine API-/Gesundheitsdaten im Browser-Cache; Token nicht in `localStorage` | Datenschutz; Abmeldung löscht lokale Daten |
+| 14 | Web Push in der PWA; iOS-Push nur bei Home-Bildschirm-Installation und Freigabe; App zeigt lokale Hinweise bei Sync-Problemen | Plattformvorgaben von Apple |
+| 15 | Es existierte noch keine native Analyse-Oberfläche (nur leeres Xcode-Gerüst), daher keine Verlagerung nötig | Geprüft am 09.10.2026 |

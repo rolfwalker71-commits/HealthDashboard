@@ -7,6 +7,7 @@
 3. `cp .env.example .env`, Geheimnisse erzeugen (`openssl rand -base64 32` / `-base64 48`), Admin-Zugang setzen.
 4. Ist das GHCR-Paket privat: `docker login ghcr.io` mit einem Token mit `read:packages`.
 5. Nginx Proxy Manager: Host auf `http://<LXC-IP>:8080`, HTTPS-Zertifikat, «Websockets» an.
+   HTTPS mit gültigem Zertifikat ist Pflicht: Die PWA-Installation, der Service Worker und Web Push auf iOS funktionieren nur darüber.
 
 ## Update
 

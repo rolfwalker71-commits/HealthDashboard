@@ -1,5 +1,7 @@
 # Fortschritt
 
+**Architektur-Nachtrag 09.10.2026 übernommen:** Native iOS-App = HealthKit (schlank), Web-PWA = alle Analysen. Siehe DECISIONS 12–15.
+
 Stand: 09.10.2026
 
 ## Phase 1 – Fundament (in Arbeit)
