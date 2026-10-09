@@ -7,7 +7,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .config import Settings, get_settings
+from .config import Settings
 from .db import get_session
 from .models import AuditEvent, Session, User
 from .ratelimit import RateLimiter
