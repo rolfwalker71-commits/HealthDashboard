@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.ipa
+*.dSYM.zip
+
+# Secrets / Umgebung
+.env
+.env.*
+!.env.example
+
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
