@@ -1,3 +1,5 @@
+import { getViewAs } from "./api";
+
 // Optionaler lokaler Offline-Speicher (Opt-in). Standardmässig wird NICHTS gespeichert.
 // Gespeichert werden nur ausdrücklich freigegebene, bereits geladene Dashboard-Zeitreihen
 // (aggregierte Werte, keine Rohdaten, keine GPS-Daten). Abmeldung löscht alles.
@@ -19,11 +21,11 @@ export function clearOfflineCache(): void {
 }
 
 export function saveOffline(key: string, value: unknown): void {
-  if (!isOfflineEnabled()) return;
+  if (!isOfflineEnabled() || getViewAs()) return; // Daten anderer Personen werden nie lokal gespeichert
   try { localStorage.setItem(PREFIX + key, JSON.stringify({ at: new Date().toISOString(), value })); } catch { /* Speicher voll */ }
 }
 
 export function loadOffline<T>(key: string): { at: string; value: T } | null {
-  if (!isOfflineEnabled()) return null;
+  if (!isOfflineEnabled() || getViewAs()) return null;
   try { const s = localStorage.getItem(PREFIX + key); return s ? JSON.parse(s) : null; } catch { return null; }
 }

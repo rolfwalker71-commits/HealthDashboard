@@ -8,6 +8,7 @@ from ..aggregate import rebuild_user
 from ..catalog import types_by_id
 from ..db import get_session
 from ..deps import current_user
+from ..sharing import Scope, category_of_type, data_scope
 from ..models import DailyAggregate, HealthSample, User
 from ..schemas import LatestOut, RawSample, SeriesOut, TypeSummary
 from ..seriesutil import BUCKETS, bucket_rows
@@ -21,23 +22,26 @@ def _spec(type_: str) -> dict:
 
 
 @router.get("/types", response_model=list[TypeSummary])
-async def types_with_data(user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
+async def types_with_data(scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)):
+    user = scope.user
     rows = await db.execute(
         select(HealthSample.type, func.count(), func.min(HealthSample.start_at), func.max(HealthSample.end_at))
         .where(HealthSample.user_id == user.id).group_by(HealthSample.type).order_by(HealthSample.type)
     )
-    return [TypeSummary(type=t, count=c, first_at=a, last_at=b) for t, c, a, b in rows]
+    return [TypeSummary(type=t, count=c, first_at=a, last_at=b) for t, c, a, b in rows if scope.allows(category_of_type(t))]
 
 
 @router.get("/series", response_model=SeriesOut)
 async def series(
     type: str = Query(), start: date | None = Query(default=None, alias="from"), end: date | None = Query(default=None, alias="to"),
-    bucket: str = Query(default="day"), user: User = Depends(current_user), db: AsyncSession = Depends(get_session),
+    bucket: str = Query(default="day"), scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session),
 ) -> SeriesOut:
     """Zeitreihe aus den Tagesaggregaten. Tage ohne Daten fehlen in der Antwort (keine Nullwerte)."""
     if bucket not in BUCKETS:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Ungültiges Intervall.")
     spec = _spec(type)
+    scope.require_type(type)
+    user = scope.user
     q = select(DailyAggregate).where(DailyAggregate.user_id == user.id, DailyAggregate.type == type)
     if start:
         q = q.where(DailyAggregate.day >= start)
@@ -51,11 +55,13 @@ async def series(
 @router.get("/latest", response_model=list[LatestOut])
 async def latest(
     types: str = Query(description="Kommagetrennte Datentypen"),
-    user: User = Depends(current_user), db: AsyncSession = Depends(get_session),
+    scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session),
 ):
+    user = scope.user
     out = []
     for t in [x for x in types.split(",") if x][:40]:
         _spec(t)
+        scope.require_type(t)
         row = await db.scalar(
             select(HealthSample).where(HealthSample.user_id == user.id, HealthSample.type == t)
             .order_by(HealthSample.end_at.desc()).limit(1)
@@ -69,10 +75,12 @@ async def latest(
 @router.get("/samples", response_model=list[RawSample])
 async def samples(
     type: str = Query(), start: datetime = Query(alias="from"), end: datetime = Query(alias="to"),
-    limit: int = Query(default=5000, le=20000), user: User = Depends(current_user),
+    limit: int = Query(default=5000, le=20000), scope: Scope = Depends(data_scope),
     db: AsyncSession = Depends(get_session),
 ):
     _spec(type)
+    scope.require_type(type)
+    user = scope.user
 
     def utc(dt: datetime) -> datetime:
         return dt.astimezone(UTC) if dt.tzinfo else dt.replace(tzinfo=UTC)

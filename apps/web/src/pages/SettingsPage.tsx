@@ -11,14 +11,15 @@ import { useCatalogMap } from "../lib/queries";
 import type { Device, SessionInfo, SyncStatus } from "../lib/types";
 import { setLanguage } from "../i18n";
 import { AdminPanel } from "./AdminPage";
+import { SharingPanel } from "./SharingPanel";
 
-type Tab = "profile" | "devices" | "sync" | "security" | "privacy" | "admin";
+type Tab = "profile" | "devices" | "sync" | "security" | "privacy" | "sharing" | "admin";
 
 export function SettingsPage() {
   const { t } = useTranslation();
   const { user, logout } = useAuth();
   const [tab, setTab] = useState<Tab>("profile");
-  const tabs: Tab[] = ["profile", "devices", "sync", "security", "privacy", ...(user?.role === "admin" ? (["admin"] as Tab[]) : [])];
+  const tabs: Tab[] = ["profile", "devices", "sync", "security", "privacy", "sharing", ...(user?.role === "admin" ? (["admin"] as Tab[]) : [])];
   return (
     <div className="space-y-4">
       <PageHeader title={t("nav.settings")} actions={<Button variant="secondary" onClick={() => void logout()}>{t("auth.logout")}</Button>} />
@@ -30,6 +31,7 @@ export function SettingsPage() {
       {tab === "sync" && <Sync />}
       {tab === "security" && <Security />}
       {tab === "privacy" && <Privacy />}
+      {tab === "sharing" && <SharingPanel />}
       {tab === "admin" && <AdminPanel />}
     </div>
   );

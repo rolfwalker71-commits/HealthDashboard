@@ -52,3 +52,28 @@ describe("API-Client", () => {
     await expect(api("/x", { body: {}, auth: false })).rejects.toThrow(/12 Zeichen/);
   });
 });
+
+import { getViewAs, setViewAs, withOwner } from "./api";
+
+describe("Ansicht freigegebener Daten", () => {
+  afterEach(() => setViewAs(null));
+  it("hängt owner nur an lesende Datenpfade und nur bei aktiver Fremdansicht", () => {
+    expect(withOwner("/data/types")).toBe("/data/types");
+    setViewAs("abc");
+    expect(getViewAs()).toBe("abc");
+    expect(withOwner("/data/series?type=x")).toBe("/data/series?type=x&owner=abc");
+    expect(withOwner("/workouts?limit=5")).toBe("/workouts?limit=5&owner=abc");
+    expect(withOwner("/sleep/nights?from=a")).toBe("/sleep/nights?from=a&owner=abc");
+    expect(withOwner("/analysis/export?types=x")).toBe("/analysis/export?types=x&owner=abc");
+    for (const own of ["/me", "/me/devices", "/dashboards", "/sync/status", "/me/preferences", "/sharing/grants", "/data/rebuild"]) expect(withOwner(own)).toBe(own);
+  });
+  it("sendet owner bei GET, aber nie bei POST", async () => {
+    const calls: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (u: string) => { calls.push(u); return new Response("{}", { status: 200 }); }));
+    setViewAs("abc");
+    await api("/data/types");
+    await api("/data/rebuild", { method: "POST" });
+    expect(calls).toEqual(["/api/v1/data/types?owner=abc", "/api/v1/data/rebuild"]);
+    vi.unstubAllGlobals();
+  });
+});

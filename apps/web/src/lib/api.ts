@@ -14,6 +14,18 @@ export const hasToken = () => accessToken !== null;
 export const getToken = () => accessToken;
 export const clearToken = () => { accessToken = null; };
 
+// «Daten von …»: Anzeige freigegebener Daten eines Familienmitglieds. Nur lesend; der Server prüft jede Anfrage.
+let viewAs: string | null = null;
+const OWNER_PATHS = [/^\/data\/(types|series|latest|samples)/, /^\/workouts/, /^\/sleep\//, /^\/activity\/rings/, /^\/analysis\/(series|stats|correlation|export)/];
+export const getViewAs = () => viewAs;
+const viewListeners = new Set<() => void>();
+export const setViewAs = (id: string | null) => { viewAs = id; viewListeners.forEach((l) => l()); };
+export const subscribeViewAs = (l: () => void) => { viewListeners.add(l); return () => { viewListeners.delete(l); }; };
+export function withOwner(path: string): string {
+  if (!viewAs || !OWNER_PATHS.some((r) => r.test(path))) return path;
+  return `${path}${path.includes("?") ? "&" : "?"}owner=${viewAs}`;
+}
+
 export function refreshAccess(): Promise<string | null> {
   if (!refreshing) {
     refreshing = (async () => {
@@ -38,7 +50,8 @@ async function detail(r: Response): Promise<string> {
 }
 
 export async function api<T = unknown>(path: string, init: { method?: string; body?: unknown; auth?: boolean } = {}): Promise<T> {
-  const doFetch = () => fetch(`/api/v1${path}`, {
+  const url = (init.method ?? (init.body !== undefined ? "POST" : "GET")) === "GET" ? withOwner(path) : path;
+  const doFetch = () => fetch(`/api/v1${url}`, {
     method: init.method ?? (init.body !== undefined ? "POST" : "GET"),
     credentials: "same-origin",
     headers: {

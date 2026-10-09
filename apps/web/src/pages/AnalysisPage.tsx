@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Chart } from "../components/Chart";
 import { Button, Card, Empty, ErrorBox, PageHeader, Segmented, Select, Spinner } from "../components/ui";
-import { api, getToken, refreshAccess } from "../lib/api";
+import { api, getToken, refreshAccess, withOwner } from "../lib/api";
 import { currentLang } from "../i18n";
 import { formatDay, formatNumber } from "../lib/format";
 import { BUCKETS, RANGES, defaultBucket, rangeToDates, type Bucket, type RangeKey } from "../lib/range";
@@ -56,7 +56,7 @@ export function AnalysisPage() {
   }, [q.data, units, opts, t]);
 
   const download = async (format: "csv" | "json") => {
-    const r = await fetch(`/api/v1/analysis/export?types=${sel.join(",")}${range_}&format=${format}`, { headers: await authHeader() });
+    const r = await fetch(`/api/v1${withOwner(`/analysis/export?types=${sel.join(",")}${range_}&format=${format}`)}`, { headers: await authHeader() });
     const blob = await r.blob();
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = `health-export.${format}`; a.click(); URL.revokeObjectURL(a.href);

@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db import get_session
 from ..deps import current_user
+from ..sharing import Scope, data_scope
 from ..models import ActivitySummary, EcgRecord, User
 import uuid
 
@@ -14,7 +15,9 @@ router = APIRouter(tags=["special"])
 
 @router.get("/activity/rings")
 async def rings(start: date = Query(alias="from"), end: date = Query(alias="to"),
-                user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
+                scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)):
+    scope.require("activity")
+    user = scope.user
     rows = await db.scalars(select(ActivitySummary).where(
         ActivitySummary.user_id == user.id, ActivitySummary.day >= start, ActivitySummary.day <= end).order_by(ActivitySummary.day))
     return [dict(day=r.day, active_energy_kcal=r.active_energy_kcal, active_energy_goal=r.active_energy_goal,

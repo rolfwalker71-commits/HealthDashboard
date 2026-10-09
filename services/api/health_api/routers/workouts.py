@@ -9,6 +9,7 @@ import uuid
 from ..aggregate import user_tz
 from ..db import get_session
 from ..deps import current_user
+from ..sharing import GPS, WORKOUT, Scope, data_scope
 from ..geo import Pt, process_route
 from ..models import HealthSample, RoutePoint, User, UserPreference, Workout, WorkoutRoute, WorkoutStatistic, as_utc
 from ..schemas import PreferencesIn, WorkoutDetail, WorkoutStatOut, WorkoutSummary, ZoneOut
@@ -59,8 +60,10 @@ async def list_workouts(
     start: date | None = Query(default=None, alias="from"), end: date | None = Query(default=None, alias="to"),
     activity: str | None = None, min_distance_km: float | None = Query(default=None, ge=0),
     limit: int = Query(default=100, le=500), offset: int = Query(default=0, ge=0),
-    user: User = Depends(current_user), db: AsyncSession = Depends(get_session),
+    scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session),
 ):
+    scope.require(WORKOUT)
+    user = scope.user
     tz = user_tz(user)
     q = select(Workout).where(Workout.user_id == user.id)
     if start:
@@ -78,9 +81,11 @@ async def list_workouts(
 async def workouts_summary(
     start: date | None = Query(default=None, alias="from"), end: date | None = Query(default=None, alias="to"),
     group: str = Query(default="month", pattern="^(week|month|year|none)$"),
-    user: User = Depends(current_user), db: AsyncSession = Depends(get_session),
+    scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session),
 ):
     """Summen je Sportart (und Zeitraum): z. B. «Wie viele Kilometer bin ich dieses Jahr Rad gefahren?»"""
+    scope.require(WORKOUT)
+    user = scope.user
     tz = user_tz(user)
     q = select(Workout).where(Workout.user_id == user.id)
     if start:
@@ -108,7 +113,9 @@ async def workouts_summary(
 
 @router.get("/workouts/compare")
 async def compare(ids: str = Query(description="2 bis 5 Workout-IDs, kommagetrennt"),
-                  user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
+                  scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)):
+    scope.require(WORKOUT)
+    user = scope.user
     try:
         wanted = [uuid.UUID(x) for x in ids.split(",") if x]
     except ValueError:
@@ -122,8 +129,9 @@ async def compare(ids: str = Query(description="2 bis 5 Workout-IDs, kommagetren
         hr = await _hr_samples(db, user, w)
         splits = []
         if w.has_route:
-            route = await _route(db, user, w, hr)
-            splits = route["splits"]
+            if scope.allows(GPS):  # Splits stammen aus der Route
+                route = await _route(db, user, w, hr)
+                splits = route["splits"]
         out.append(dict(workout=WorkoutSummary.model_validate(w), zones=zones_for(hr, max_hr, w.end_at), splits=splits,
                         pace_s_per_km=(w.duration_s / (w.distance_m / 1000)) if w.distance_m else None,
                         avg_speed_kmh=(w.distance_m / w.duration_s * 3.6) if w.distance_m and w.duration_s else None))
@@ -131,7 +139,9 @@ async def compare(ids: str = Query(description="2 bis 5 Workout-IDs, kommagetren
 
 
 @router.get("/workouts/{workout_id}", response_model=WorkoutDetail)
-async def workout_detail(workout_id: uuid.UUID, user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
+async def workout_detail(workout_id: uuid.UUID, scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)):
+    scope.require(WORKOUT)
+    user = scope.user
     w = await _workout(db, user, workout_id)
     stats = list(await db.scalars(select(WorkoutStatistic).where(WorkoutStatistic.workout_id == w.id)))
     max_hr = await _max_hr(db, user)
@@ -152,8 +162,11 @@ async def _route(db: AsyncSession, user: User, w: Workout, hr: list[tuple[dateti
 
 @router.get("/workouts/{workout_id}/route")
 async def workout_route(workout_id: uuid.UUID, max_points: int = Query(default=1500, ge=50, le=5000),
-                        user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
+                        scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)):
     """Route mit Höhenprofil, Geschwindigkeits- und Pulsverlauf (Puls nur wenn zeitlich zuordenbar), Splits pro km."""
+    scope.require(WORKOUT)
+    scope.require(GPS)  # GPS-Routen sind eine eigene Freigabekategorie
+    user = scope.user
     w = await _workout(db, user, workout_id)
     hr = await _hr_samples(db, user, w)
     r = await _route(db, user, w, hr, max_points)

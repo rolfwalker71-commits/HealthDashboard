@@ -6,7 +6,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..aggregate import user_tz
 from ..db import get_session
-from ..deps import current_user
+from ..deps import current_user  # noqa: F401
+from ..sharing import Scope, data_scope
 from ..models import HealthSample, User, as_utc
 from ..sleep import Iv, analyze_nights, regularity
 
@@ -59,7 +60,9 @@ def _brief(n: dict, vitals: dict | None = None, with_segments: bool = False) -> 
 
 @router.get("/nights")
 async def nights(start: date = Query(alias="from"), end: date = Query(alias="to"),
-                 user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
+                 scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)):
+    scope.require("sleep")
+    user = scope.user
     if (end - start).days > 400:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Zeitraum zu gross (max. 400 Tage).")
     ns = await load_nights(db, user, start, end)
@@ -74,7 +77,9 @@ async def nights(start: date = Query(alias="from"), end: date = Query(alias="to"
 
 
 @router.get("/nights/{day}")
-async def night_detail(day: date, user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
+async def night_detail(day: date, scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)):
+    scope.require("sleep")
+    user = scope.user
     ns = await load_nights(db, user, day, day)
     if not ns:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Keine Schlafdaten für diesen Tag.")

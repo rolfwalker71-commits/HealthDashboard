@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ..catalog import types_by_id
 from ..db import get_session
 from ..deps import current_user
+from ..sharing import Scope, data_scope
 from ..models import DailyAggregate, User, Workout, as_utc
 from ..aggregate import user_tz
 from ..routers.sleep import load_nights
@@ -100,9 +101,12 @@ async def series(
     types: str = Query(description="Bis zu 8 Reihen, kommagetrennt (HealthKit-Typen oder virtual:*)"),
     stats: str | None = Query(default=None, description="Optional je Reihe: avg|sum|min|max, kommagetrennt"),
     start: date | None = Query(default=None, alias="from"), end: date | None = Query(default=None, alias="to"),
-    bucket: str = "day", user: User = Depends(current_user), db: AsyncSession = Depends(get_session),
+    bucket: str = "day", scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session),
 ):
+    user = scope.user
     ids = [t for t in types.split(",") if t][:8]
+    for t in ids:
+        scope.require_type(t)
     if not ids:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Keine Messreihe gewählt.")
     wanted = (stats or "").split(",") if stats else []
@@ -120,7 +124,9 @@ async def series(
 @router.get("/stats")
 async def stats(type: str, stat: str | None = None, start: date | None = Query(default=None, alias="from"),
                 end: date | None = Query(default=None, alias="to"), bucket: str = "day",
-                user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
+                scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)):
+    scope.require_type(type)
+    user = scope.user
     st = _stat_for(type, stat)
     d = await load_series(db, user, type, start, end, bucket, st)
     keys = sorted(d)
@@ -140,9 +146,12 @@ async def stats(type: str, stat: str | None = None, start: date | None = Query(d
 @router.get("/correlation")
 async def correlation(a: str, b: str, start: date | None = Query(default=None, alias="from"),
                       end: date | None = Query(default=None, alias="to"), bucket: str = "day", lag: int = Query(default=0, ge=0, le=14),
-                      user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
+                      scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)):
     """Zusammenhang zweier Reihen über gemeinsame Intervalle. `lag` verschiebt B um n Intervalle nach hinten
     (z. B. Schlaf der Nacht vs. HRV am Folgetag). Eine Korrelation beweist KEINE Ursache."""
+    scope.require_type(a)
+    scope.require_type(b)
+    user = scope.user
     da = await load_series(db, user, a, start, end, bucket, _stat_for(a, None))
     db_ = await load_series(db, user, b, start, end, bucket, _stat_for(b, None))
     from datetime import timedelta
@@ -163,9 +172,9 @@ async def correlation(a: str, b: str, start: date | None = Query(default=None, a
 async def export(types: str, format: str = Query(default="csv", pattern="^(csv|json)$"),
                  start: date | None = Query(default=None, alias="from"), end: date | None = Query(default=None, alias="to"),
                  bucket: str = "day", date_format: str = Query(default="ch", pattern="^(ch|iso)$"),
-                 user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
+                 scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)):
     """Export der gewählten Reihen. CSV: Semikolon, UTF-8 mit BOM (Excel), Datum dd.MM.yyyy (ch) oder ISO."""
-    result = await series(types=types, stats=None, start=start, end=end, bucket=bucket, user=user, db=db)
+    result = await series(types=types, stats=None, start=start, end=end, bucket=bucket, scope=scope, db=db)
     def fmt(d: date) -> str:
         return d.strftime("%d.%m.%Y") if date_format == "ch" else d.isoformat()
 

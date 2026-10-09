@@ -1,0 +1,27 @@
+{
+  "sharing": {
+    "viewAs": "Daten von",
+    "myData": "Meine Daten",
+    "banner": "Du siehst die freigegebenen Daten von {{name}} ({{categories}}). Nur Ansicht; es werden keine Daten verändert.",
+    "gps": "GPS-Routen",
+    "intro": "Standardmässig sind alle deine Gesundheitsdaten privat. Du kannst einzelne Kategorien für Mitglieder deiner Familie freigeben und jederzeit widerrufen. Administratoren erhalten dadurch keinen Zugriff.",
+    "mine": "Meine Freigaben",
+    "noFamily": "Du bist in keiner Familie oder niemand sonst gehört zu deiner Familie. Die Administration kann Personen einladen und einer Familie zuordnen.",
+    "withMe": "Mit mir geteilt",
+    "nobody": "Niemand teilt aktuell Daten mit dir.",
+    "view": "Daten ansehen",
+    "sharedCount": "{{count}} Kategorien freigegeben",
+    "nothing": "Nichts freigegeben",
+    "categories": "Freigegebene Kategorien für {{name}}",
+    "sensitive": "sensibel",
+    "gpsWarning": "GPS-Routen zeigen, wo du dich aufhältst. Gib sie nur Personen frei, denen du das wirklich anvertraust. Workouts ohne Route sind eine eigene Kategorie.",
+    "save": "Freigaben speichern",
+    "revokeAll": "Alle widerrufen",
+    "confirmRevoke": "Alle Freigaben für {{name}} widerrufen?"
+  },
+  "settings": {
+    "tab": {
+      "sharing": "Freigaben"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "sharing": {
+    "viewAs": "Data of",
+    "myData": "My data",
+    "banner": "You are viewing the shared data of {{name}} ({{categories}}). View only; nothing is changed.",
+    "gps": "GPS routes",
+    "intro": "By default all your health data is private. You can share individual categories with members of your family and revoke them at any time. Administrators do not get access this way.",
+    "mine": "My shares",
+    "noFamily": "You are not in a family or nobody else belongs to your family. The administrator can invite people and assign them to a family.",
+    "withMe": "Shared with me",
+    "nobody": "Nobody is sharing data with you right now.",
+    "view": "View data",
+    "sharedCount": "{{count}} categories shared",
+    "nothing": "Nothing shared",
+    "categories": "Shared categories for {{name}}",
+    "sensitive": "sensitive",
+    "gpsWarning": "GPS routes show where you are. Only share them with people you really trust. Workouts without a route are a separate category.",
+    "save": "Save shares",
+    "revokeAll": "Revoke all",
+    "confirmRevoke": "Revoke all shares for {{name}}?"
+  },
+  "settings": {
+    "tab": {
+      "sharing": "Sharing"
+    }
+  }
+}

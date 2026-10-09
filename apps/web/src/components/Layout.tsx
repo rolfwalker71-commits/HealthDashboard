@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router-dom";
 import { useRegisterSW } from "virtual:pwa-register/react";
 import { Button, Spinner } from "./ui";
+import { ViewAsBar } from "./ViewAsBar";
 
 const ITEMS = [
   { to: "/", key: "nav.dashboard", icon: LayoutDashboard, end: true },
@@ -59,7 +60,7 @@ export function Layout() {
           </div>
         )}
         <main className="safe-top min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-8 md:py-6">
-          <div className="mx-auto max-w-6xl"><Suspense fallback={<Spinner />}><Outlet /></Suspense></div>
+          <div className="mx-auto max-w-6xl"><ViewAsBar /><Suspense fallback={<Spinner />}><Outlet /></Suspense></div>
         </main>
 
         {/* Smartphone: Tab-Leiste mit 4 Hauptbereichen + «Mehr» */}
