@@ -15,8 +15,8 @@ from .texts import nt
 
 log = logging.getLogger("health_api.notify")
 
-KINDS = ("sync_problem", "import_error", "report_ready", "goal_progress", "goal_achieved", "trend", "admin_message")
-PUSH_URL = {"report_ready": "/berichte", "goal_progress": "/ziele", "goal_achieved": "/ziele"}
+KINDS = ("sync_problem", "import_error", "report_ready", "goal_progress", "goal_achieved", "trend", "admin_message", "weekly_summary")
+PUSH_URL = {"weekly_summary": "/", "report_ready": "/berichte", "goal_progress": "/ziele", "goal_achieved": "/ziele"}
 
 
 async def load_settings(db: AsyncSession, user_id) -> dict[str, dict[str, bool]]:

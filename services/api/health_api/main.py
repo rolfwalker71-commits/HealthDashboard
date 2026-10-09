@@ -14,7 +14,7 @@ from .db import get_engine, session_maker
 from .ratelimit import RedisRateLimiter
 from .routers import admin, analysis, auth, dashboards, data, config as config_router, me, sleep, special_read, sync, sync_special, workouts
 
-OPTIONAL_ROUTERS = ("account", "ai", "admin_ai", "reports", "notifications", "goals", "push", "sharing")
+OPTIONAL_ROUTERS = ("account", "ai", "admin_ai", "reports", "notifications", "goals", "push", "sharing", "insights", "annotations")
 
 
 def create_app(limiter=None) -> FastAPI:

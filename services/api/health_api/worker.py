@@ -47,12 +47,17 @@ async def check_trends(ctx: dict) -> int:
     return await notify_jobs.run_trend_check()
 
 
+async def weekly_summaries(ctx: dict) -> int:
+    """Wochenrückblick montags ab 07:00 (je Zeitzone des Benutzers); idempotent je Woche."""
+    return await notify_jobs.run_weekly_summary()
+
+
 async def cleanup_notifications(ctx: dict) -> dict[str, int]:
     return await notify_jobs.run_notification_cleanup()
 
 
 class WorkerSettings:
-    functions = [cleanup_expired, scheduled_reports, evaluate_goals, check_sync_problems, check_trends, cleanup_notifications]
+    functions = [cleanup_expired, scheduled_reports, evaluate_goals, check_sync_problems, check_trends, cleanup_notifications, weekly_summaries]
     cron_jobs = [
         cron(cleanup_expired, hour={3}, minute={15}),
         cron(cleanup_notifications, hour={3}, minute={30}),
@@ -60,5 +65,6 @@ class WorkerSettings:
         cron(evaluate_goals, minute={0, 15, 30, 45}),
         cron(check_sync_problems, minute={20}),
         cron(check_trends, hour={5}, minute={40}),
+        cron(weekly_summaries, minute={25}),
     ]
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)

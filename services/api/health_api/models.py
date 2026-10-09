@@ -386,5 +386,5 @@ def as_utc(dt: datetime) -> datetime:
 
 
 # Weitere Tabellen liegen in eigenen Modulen; Import hier, damit Base.metadata (Alembic, Tests) alle Tabellen kennt.
-from . import models_ai, models_notify, models_reports, models_share  # noqa: E402,F401
+from . import models_ai, models_insights, models_notify, models_reports, models_share  # noqa: E402,F401
 
