@@ -107,8 +107,8 @@ function Sync() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <Card><div className="muted text-xs">{t("sync.total")}</div><div className="stat-value text-4xl text-[var(--accent)]">{formatNumber(s.total_samples, 0)}</div></Card>
-        <Card><div className="muted text-xs">{t("sync.types")}</div><div className="stat-value text-4xl text-[var(--accent)]">{s.types_with_data}</div></Card>
+        <Card className="panel-tone"><div className="muted text-xs">{t("sync.total")}</div><div className="stat-value text-4xl text-[var(--tone,var(--accent))]">{formatNumber(s.total_samples, 0)}</div></Card>
+        <Card className="panel-tone"><div className="muted text-xs">{t("sync.types")}</div><div className="stat-value text-4xl text-[var(--tone,var(--accent))]">{s.types_with_data}</div></Card>
         <Card className="col-span-2 sm:col-span-1"><div className="muted text-xs">{t("sync.last")}</div><div className="text-lg font-semibold">{s.last_synced_at ? formatDateTime(s.last_synced_at, user?.timezone) : "–"}</div></Card>
       </div>
       {s.last_error && <Card className="border-red-300"><div className="text-sm font-medium text-red-700 dark:text-red-300">{t("sync.lastError")}</div>

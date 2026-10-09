@@ -9,7 +9,7 @@ export function Card({ className, children, ...rest }: { className?: string; chi
 
 export function Button({ variant = "primary", className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "danger" | "ghost" }) {
   const styles = {
-    primary: "bg-brand-600 text-white hover:bg-brand-500 dark:bg-brand-600 dark:hover:bg-brand-500",
+    primary: "btn-grad",
     secondary: "surface hover-bg",
     danger: "bg-red-600 text-white hover:bg-red-700",
     ghost: "hover-bg",
@@ -80,7 +80,7 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
     <div role="group" aria-label={label} className="inline-flex w-max max-w-none rounded-md border p-0.5" style={{ borderColor: "var(--border)" }}>
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}
-          className={clsx("min-h-9 whitespace-nowrap rounded px-3 text-sm md:min-h-8", o.value === value ? "bg-brand-600 text-white" : "hover-bg")}>
+          className={clsx("min-h-9 whitespace-nowrap rounded px-3 text-sm md:min-h-8", o.value === value ? "btn-grad" : "hover-bg")}>
           {o.label}
         </button>
       ))}

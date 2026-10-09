@@ -7,16 +7,17 @@ import { useRegisterSW } from "virtual:pwa-register/react";
 import { Button, Spinner } from "./ui";
 import { NotificationBell } from "./notifications/NotificationBell";
 import { ViewAsBar } from "./ViewAsBar";
+import { toneColor, toneForPath } from "../lib/colors";
 
 const ITEMS = [
-  { to: "/", key: "nav.dashboard", icon: LayoutDashboard, end: true },
-  { to: "/gesundheit", key: "nav.health", icon: HeartPulse },
-  { to: "/aktivitaeten", key: "nav.activities", icon: Activity },
-  { to: "/analysen", key: "nav.analysis", icon: BarChart3 },
-  { to: "/assistent", key: "nav.assistant", icon: Bot },
-  { to: "/berichte", key: "nav.reports", icon: FileText },
-  { to: "/ziele", key: "nav.goals", icon: Target },
-  { to: "/einstellungen", key: "nav.settings", icon: Settings },
+  { to: "/", key: "nav.dashboard", icon: LayoutDashboard, tone: "accent", end: true },
+  { to: "/gesundheit", key: "nav.health", icon: HeartPulse, tone: "heart" },
+  { to: "/aktivitaeten", key: "nav.activities", icon: Activity, tone: "activity" },
+  { to: "/analysen", key: "nav.analysis", icon: BarChart3, tone: "analysis" },
+  { to: "/assistent", key: "nav.assistant", icon: Bot, tone: "assistant" },
+  { to: "/berichte", key: "nav.reports", icon: FileText, tone: "reports" },
+  { to: "/ziele", key: "nav.goals", icon: Target, tone: "goals" },
+  { to: "/einstellungen", key: "nav.settings", icon: Settings, tone: "settings" },
 ] as const;
 
 function useOnline() {
@@ -37,7 +38,7 @@ export function Layout() {
   const current = ITEMS.find((i) => (i.to === "/" ? pathname === "/" : pathname.startsWith(i.to)));
   const linkCls = ({ isActive }: { isActive: boolean }) =>
     clsx("relative flex min-h-9 items-center gap-3 rounded-md px-3 text-[13px] font-medium transition-colors",
-      isActive ? "bg-[var(--hover)] text-[var(--text)] before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-full before:bg-[var(--accent)]"
+      isActive ? "bg-[color-mix(in_srgb,var(--tone)_14%,transparent)] text-[var(--text)] before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-full before:bg-[var(--tone)]"
         : "text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--text)]");
 
   return (
@@ -49,8 +50,8 @@ export function Layout() {
           <span className="leading-tight"><span className="block text-[15px] font-semibold">Health</span><span className="muted block text-[11px]">Analytics</span></span>
         </div>
         <nav aria-label={t("nav.main")} className="flex flex-col gap-0.5">
-          {ITEMS.map(({ to, key, icon: Icon, ...rest }) => (
-            <NavLink key={to} to={to} className={linkCls} {...("end" in rest ? { end: true } : {})}><Icon className="size-5" aria-hidden />{t(key)}</NavLink>
+          {ITEMS.map(({ to, key, icon: Icon, tone, ...rest }) => (
+            <NavLink key={to} to={to} className={linkCls} style={{ "--tone": toneColor(tone) } as React.CSSProperties} {...("end" in rest ? { end: true } : {})}><Icon className="size-5" style={{ color: toneColor(tone) }} aria-hidden />{t(key)}</NavLink>
           ))}
         </nav>
       </aside>
@@ -68,10 +69,10 @@ export function Layout() {
           </div>
         )}
         <header className="surface hidden h-12 shrink-0 items-center justify-between border-x-0 border-t-0 px-6 md:flex">
-          <div className="flex items-center gap-2 text-[13px]"><span className="muted">Health</span><span className="muted">/</span><span className="font-medium">{current ? t(current.key) : ""}</span></div>
+          <div className="flex items-center gap-2 text-[13px]"><span className="muted">Health</span><span className="muted">/</span><span className="font-medium" style={{ color: toneColor(current?.tone) }}>{current ? t(current.key) : ""}</span></div>
           <NotificationBell />
         </header>
-        <main className="safe-top min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-6 md:py-5">
+        <main className="tone-glow safe-top min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-6 md:py-5" style={{ "--tone": toneColor(toneForPath(pathname)) } as React.CSSProperties}>
           <div className="mb-1 flex justify-end md:hidden"><NotificationBell /></div>
           <div className="mx-auto max-w-[1500px]"><ViewAsBar /><Suspense fallback={<Spinner />}><Outlet /></Suspense></div>
         </main>
@@ -80,11 +81,11 @@ export function Layout() {
         <nav aria-label={t("nav.main")} className="surface safe-bottom grid grid-cols-5 border-x-0 border-b-0 md:hidden">
           {[...ITEMS.slice(0, 4)].map(({ to, key, icon: Icon, ...rest }) => (
             <NavLink key={to} to={to} {...("end" in rest ? { end: true } : {})}
-              className={({ isActive }) => clsx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]", isActive ? "text-[var(--accent)]" : "muted")}>
+              className={({ isActive }) => clsx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]", isActive ? "text-[var(--tone,var(--accent))]" : "muted")}>
               <Icon className="size-6" aria-hidden />{t(key)}
             </NavLink>
           ))}
-          <NavLink to="/mehr" className={({ isActive }) => clsx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]", isActive ? "text-[var(--accent)]" : "muted")}>
+          <NavLink to="/mehr" className={({ isActive }) => clsx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]", isActive ? "text-[var(--tone,var(--accent))]" : "muted")}>
             <MoreHorizontal className="size-6" aria-hidden />{t("nav.more")}
           </NavLink>
         </nav>
@@ -98,8 +99,8 @@ export function MorePage() {
   return (
     <div className="space-y-2">
       <h1 className="mb-4 text-2xl font-semibold">{t("nav.more")}</h1>
-      {ITEMS.slice(4).map(({ to, key, icon: Icon }) => (
-        <NavLink key={to} to={to} className="panel flex min-h-14 items-center gap-3 px-4"><Icon className="size-5 text-[var(--accent)]" aria-hidden />{t(key)}</NavLink>
+      {ITEMS.slice(4).map(({ to, key, icon: Icon, tone }) => (
+        <NavLink key={to} to={to} className="panel flex min-h-14 items-center gap-3 px-4"><Icon className="size-5" style={{ color: toneColor(tone) }} aria-hidden />{t(key)}</NavLink>
       ))}
     </div>
   );

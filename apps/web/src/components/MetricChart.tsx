@@ -1,17 +1,18 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Chart, seriesColors } from "./Chart";
+import { Chart } from "./Chart";
+import { toneColor } from "../lib/colors";
 import { displayValue, formatValue, pointValue, type Stat } from "../lib/catalog";
 import { formatDay, formatNumber } from "../lib/format";
 import type { CatalogType, Series } from "../lib/types";
 
 /** Linien-/Balkendiagramm einer Zeitreihe. Fehlende Tage bleiben Lücken (keine Nullwerte). */
-export function MetricChart({ series, type, stat, kind, height }: {
-  series: Series; type: CatalogType | undefined; stat: Stat; kind: "line" | "bar"; height?: number;
+export function MetricChart({ series, type, stat, kind, height, color: colorProp }: {
+  series: Series; type: CatalogType | undefined; stat: Stat; kind: "line" | "bar"; height?: number; color?: string;
 }) {
   const { t } = useTranslation();
   const option = useMemo(() => {
-    const color = seriesColors()[0];
+    const color = colorProp ?? toneColor(type?.group);
     const data = series.points.map((p) => {
       const v = pointValue(p, stat);
       return [p.bucket, v === null ? null : displayValue(type, series.type, v).value] as [string, number | null];
@@ -32,14 +33,14 @@ export function MetricChart({ series, type, stat, kind, height }: {
       xAxis: { type: "time", splitNumber: 6, axisLabel: { hideOverlap: true, showMinLabel: false, showMaxLabel: false,  formatter: (v: number) => formatDay(new Date(v).toISOString().slice(0, 10)).slice(0, 5) } },
       yAxis: { type: "value", scale: kind === "line", name: unit, nameGap: 10, nameTextStyle: { align: "left", fontSize: 11, padding: [0, 0, 0, 0] } },
       series: [{
-        type: kind, data, showSymbol: false, symbolSize: 7, smooth: false, connectNulls: false,
+        type: kind, data, showSymbol: false, symbolSize: 7, smooth: kind === "line" ? 0.35 : false, smoothMonotone: "x", connectNulls: false,
         ...(kind === "bar"
           ? { barMaxWidth: 16, itemStyle: { color, borderRadius: [3, 3, 0, 0] }, emphasis: { itemStyle: { color } } }
           : { lineStyle: { width: 1.75, color }, itemStyle: { color, borderColor: "transparent" },
               areaStyle: { color: { type: "linear", x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: `${color}55` }, { offset: 1, color: `${color}00` }] } } }),
       }],
     };
-  }, [series, type, stat, kind]);
+  }, [series, type, stat, kind, colorProp]);
   return <Chart option={option} height={height} ariaLabel={t("health.chartLabel", { name: type?.name.de ?? series.type, count: series.points.length })} />;
 }
 

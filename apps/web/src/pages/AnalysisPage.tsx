@@ -130,10 +130,10 @@ function CorrelationPanel({ opts, range_, initial }: { opts: ReturnType<typeof u
       {!A || !B || A === B ? <p className="muted text-sm">{t("corr.pick")}</p> : q.isPending ? <Spinner /> : q.isError ? <ErrorBox error={q.error} /> : !q.data.enough_data ? <Empty>{t("corr.notEnough", { n: q.data.n })}</Empty> : (
         <>
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-sm">
-            <div><dt className="muted text-xs">{t("corr.pearson")}</dt><dd className="stat-value text-3xl text-[var(--accent)]">{formatNumber(q.data.pearson ?? 0, 2)}</dd><dd className="muted text-xs">{strength(q.data.pearson ?? 0)}</dd></div>
-            <div><dt className="muted text-xs">{t("corr.spearman")}</dt><dd className="stat-value text-3xl text-[var(--accent)]">{formatNumber(q.data.spearman ?? 0, 2)}</dd></div>
-            <div><dt className="muted text-xs">{t("corr.p")}</dt><dd className="stat-value text-3xl text-[var(--accent)]">{q.data.p_value == null ? "–" : q.data.p_value < 0.001 ? "< 0.001" : formatNumber(q.data.p_value, 3)}</dd></div>
-            <div><dt className="muted text-xs">{t("corr.n")}</dt><dd className="stat-value text-3xl text-[var(--accent)]">{q.data.n}</dd></div>
+            <div><dt className="muted text-xs">{t("corr.pearson")}</dt><dd className="stat-value text-3xl text-[var(--tone,var(--accent))]">{formatNumber(q.data.pearson ?? 0, 2)}</dd><dd className="muted text-xs">{strength(q.data.pearson ?? 0)}</dd></div>
+            <div><dt className="muted text-xs">{t("corr.spearman")}</dt><dd className="stat-value text-3xl text-[var(--tone,var(--accent))]">{formatNumber(q.data.spearman ?? 0, 2)}</dd></div>
+            <div><dt className="muted text-xs">{t("corr.p")}</dt><dd className="stat-value text-3xl text-[var(--tone,var(--accent))]">{q.data.p_value == null ? "–" : q.data.p_value < 0.001 ? "< 0.001" : formatNumber(q.data.p_value, 3)}</dd></div>
+            <div><dt className="muted text-xs">{t("corr.n")}</dt><dd className="stat-value text-3xl text-[var(--tone,var(--accent))]">{q.data.n}</dd></div>
           </dl>
           {scatter && <Chart option={scatter} height={260} ariaLabel={t("corr.title")} />}
         </>

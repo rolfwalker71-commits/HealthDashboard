@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { MetricChart, summarize } from "../components/MetricChart";
+import { toneColor } from "../lib/colors";
 import { Card, Empty, ErrorBox, PageHeader, Segmented, Select, Spinner } from "../components/ui";
 import { GROUP_ORDER, defaultStat, type Stat } from "../lib/catalog";
 import { useAuth } from "../lib/auth";
@@ -41,15 +42,15 @@ export function HealthListPage() {
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("health.search")} aria-label={t("health.search")}
               className="min-h-11 w-full rounded-md border bg-[var(--surface)] pl-9 pr-3" style={{ borderColor: "var(--border)" }} />
           </label>
-          <Link to="/gesundheit/schlaf" className="surface mb-4 flex min-h-14 items-center justify-between rounded-lg px-4"><span className="font-medium">{t("sleep.title")}</span><span className="muted text-xs">{t("sleep.linkHint")}</span></Link>
+          <Link to="/gesundheit/schlaf" className="surface hover-bg mb-4 flex min-h-14 items-center justify-between rounded-lg border-l-[3px] px-4" style={{ borderLeftColor: toneColor("sleep") }}><span className="font-medium">{t("sleep.title")}</span><span className="muted text-xs">{t("sleep.linkHint")}</span></Link>
           <div className="space-y-6">
             {groups.map(([group, items]) => (
               <section key={group} aria-labelledby={`g-${group}`}>
-                <h2 id={`g-${group}`} className="muted mb-2 text-sm font-medium uppercase tracking-wide">{t(`group.${group}`)}</h2>
+                <h2 id={`g-${group}`} className="mb-2 text-sm font-semibold uppercase tracking-wide" style={{ color: toneColor(group) }}>{t(`group.${group}`)}</h2>
                 <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {items.sort((a, b) => name(a.spec.id).localeCompare(name(b.spec.id))).map(({ spec, count }) => (
                     <li key={spec.id}>
-                      <Link to={`/gesundheit/${encodeURIComponent(spec.id)}`} className="surface flex min-h-14 items-center justify-between rounded-lg px-4">
+                      <Link to={`/gesundheit/${encodeURIComponent(spec.id)}`} className="surface hover-bg flex min-h-14 items-center justify-between rounded-lg border-l-[3px] px-4" style={{ borderLeftColor: toneColor(group) }}>
                         <span>{name(spec.id)}</span><span className="muted text-xs">{t("health.samples", { count: formatNumber(count, 0) })}</span>
                       </Link>
                     </li>
@@ -84,7 +85,7 @@ export function HealthDetailPage() {
   const isCategory = spec?.kind === "category";
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" style={{ "--tone": toneColor(spec?.group) } as React.CSSProperties}>
       <Link to="/gesundheit" className="muted inline-flex min-h-9 items-center gap-1 text-sm"><ArrowLeft className="size-4" aria-hidden />{t("nav.health")}</Link>
       <PageHeader title={name(type)} />
       <div className="flex flex-wrap items-center gap-3">
@@ -107,7 +108,7 @@ export function HealthDetailPage() {
       {sums && sums.n > 0 && (
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {([["min", sums.min], ["max", sums.max], ["avg", sums.avg], ["last", sums.last]] as const).map(([k, v]) => (
-            <Card key={k}><dt className="muted text-xs">{t(`health.${k}`)}</dt><dd className="stat-value mt-1 text-4xl text-[var(--accent)]">{v}</dd></Card>
+            <Card key={k} className="panel-tone"><dt className="muted text-xs">{t(`health.${k}`)}</dt><dd className="stat-value mt-1 text-4xl text-[var(--tone,var(--accent))]">{v}</dd></Card>
           ))}
         </dl>
       )}

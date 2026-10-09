@@ -20,6 +20,7 @@
   --grid: #e7eaf0; --hover: rgba(31, 36, 48, 0.05);
 }
 .dark {
+  --tone-mix: 11%;
   color-scheme: dark;
   --bg: #111217; --surface: #181b1f; --surface-2: #1d2025; --border: #2a2e36; --border-strong: #3a3f4a;
   --text: #d4d7e0; --muted: #8b92a1; --accent: #6e9fff;
@@ -49,3 +50,13 @@ button, a, select, input { touch-action: manipulation; }
 .hover-bg:hover { background: var(--hover); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; border: 2px solid var(--bg); }
+
+/* Bereichsfarbe (--tone) wird pro Seite oder Panel gesetzt */
+.panel-tone {
+  border-top: 2px solid var(--tone, var(--accent));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone, var(--accent)) var(--tone-mix, 6%), var(--surface)), var(--surface) 70%);
+}
+.tone-glow { background-image: radial-gradient(1100px 380px at 12% -8%, color-mix(in srgb, var(--tone, var(--accent)) 15%, transparent), transparent 70%); }
+.btn-grad { background-image: linear-gradient(135deg, #3b82f6, #7c5cf0); color: #fff; }
+.btn-grad:hover { filter: brightness(1.08); }
+.tone-text { color: var(--tone, var(--accent)); }

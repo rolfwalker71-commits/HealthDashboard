@@ -78,7 +78,7 @@ export function DashboardPage() {
         {list.data.map((d) => (
           <button key={d.id} role="tab" aria-selected={d.id === active.id} disabled={editing}
             onClick={() => setActiveId(d.id)}
-            className={clsx("min-h-9 rounded-md px-3.5 text-[13px] font-medium", d.id === active.id ? "bg-brand-600 text-white" : "surface hover-bg")}>{d.name}</button>
+            className={clsx("min-h-9 rounded-md px-3.5 text-[13px] font-medium", d.id === active.id ? "btn-grad" : "surface hover-bg")}>{d.name}</button>
         ))}
         {!editing && <Button variant="ghost" className="min-h-9" onClick={() => create.mutate()}><Plus className="size-4" aria-hidden />{t("dashboard.new")}</Button>}
       </div>
