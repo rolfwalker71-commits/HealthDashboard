@@ -47,3 +47,6 @@ target-version = "py313"
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "B", "UP"]
 ignore = ["B008"]  # FastAPI Depends() in Argumentvorgaben
+
+[tool.ruff.lint.per-file-ignores]
+"tests/conftest.py" = ["E402"]  # Umgebungsvariablen müssen vor den Imports gesetzt werden
