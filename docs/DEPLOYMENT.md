@@ -11,7 +11,7 @@ Auf dem Server wird **nichts gebaut**. Die Images `health-api`, `health-worker` 
 
    | Variable | Bedeutung |
    |---|---|
-   | `GHCR_OWNER`, `IMAGE_TAG` | Besitzer der Images; `latest`, `v1.0.0` oder `sha-<commit>` (produktiv besser `sha-…` oder `v…`) |
+   | `GHCR_OWNER`, `IMAGE_TAG` | Besitzer der Images; `latest`, `1.0.0` (Image-Tags ohne «v»; das Git-Tag heisst `v1.0.0`) oder `sha-<commit>` (produktiv besser `sha-…` oder `1.0.0`) |
    | `POSTGRES_PASSWORD` | `openssl rand -base64 24` |
    | `HEALTH_APP_DB_PASSWORD` | Passwort der eingeschränkten API-Rolle: `openssl rand -hex 24` |
    | `HEALTH_SECRET_KEY` | `openssl rand -base64 48`. **Nicht ändern** und separat sichern: davon hängen verschlüsselte Werte ab |
@@ -29,7 +29,7 @@ Im Stack laufen: `db` (PostgreSQL 17 + PostGIS, Volume `pgdata`), `redis`, `api`
 
 ```bash
 git pull
-scripts/deploy.sh            # oder: scripts/deploy.sh v1.0.0
+scripts/deploy.sh            # oder: scripts/deploy.sh 1.0.0
 ```
 
 `deploy.sh`: Konfiguration prüfen (keine `build:`-Anweisungen) → Images aus GHCR laden → Datenbank starten → **Sicherung `pre-deploy`** → Migrationen ausführen → Container aktualisieren → Healthchecks auswerten → Status anzeigen. Nichts wird automatisch ausgerollt; ein erfolgreicher Build ändert den Server nicht.
