@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Chart } from "../components/Chart";
@@ -13,6 +13,15 @@ import { formatDateTime, formatDuration, formatNumber } from "../lib/format";
 import { formatPace } from "../lib/sport";
 import type { CompareData, RouteData, WorkoutDetail } from "../lib/types";
 import { sportLabel } from "./ActivitiesPage";
+
+/** Kartenhöhe: rund 60 % der Fensterhöhe, zwischen 420 und 760 Pixeln. */
+function useMapHeight() {
+  const calc = () => Math.round(Math.min(760, Math.max(420, window.innerHeight * 0.6)));
+  const [h, setH] = useState(calc);
+  useEffect(() => { const on = () => setH(calc()); addEventListener("resize", on); return () => removeEventListener("resize", on); }, []);
+  return h;
+}
+
 
 const ZONE_COLORS = ["#94a3b8", "#22c55e", "#eab308", "#f97316", "#ef4444"];
 
@@ -33,6 +42,7 @@ export function ZoneBars({ zones, ariaLabel }: { zones: WorkoutDetail["zones"]; 
 
 export function WorkoutDetailPage() {
   const { t } = useTranslation();
+  const mapHeight = useMapHeight();
   const { id = "" } = useParams();
   const { user } = useAuth();
   const qc = useQueryClient();
@@ -68,7 +78,7 @@ export function WorkoutDetailPage() {
           <h2 className="font-medium">{t("workouts.routeTitle")}</h2>
           {route.isPending ? <Spinner /> : route.isError ? <ErrorBox error={route.error} /> : (
             <>
-              <RouteMap route={route.data} cursor={cursor} />
+              <RouteMap route={route.data} cursor={cursor} height={mapHeight} />
               <RouteChart route={route.data} metric="alt" onHover={setCursor} />
               <RouteChart route={route.data} metric="speed" onHover={setCursor} />
               {route.data.profile.some((p) => p.hr != null) ? <RouteChart route={route.data} metric="hr" onHover={setCursor} /> : <p className="muted text-sm">{t("workouts.noHrAlong")}</p>}
