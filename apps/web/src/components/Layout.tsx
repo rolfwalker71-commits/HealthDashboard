@@ -1,10 +1,11 @@
 import clsx from "clsx";
-import { Activity, BarChart3, Bot, FileText, HeartPulse, LayoutDashboard, MoreHorizontal, Settings, WifiOff } from "lucide-react";
+import { Activity, BarChart3, Bot, FileText, HeartPulse, LayoutDashboard, MoreHorizontal, Settings, Target, WifiOff } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router-dom";
 import { useRegisterSW } from "virtual:pwa-register/react";
 import { Button, Spinner } from "./ui";
+import { NotificationBell } from "./notifications/NotificationBell";
 import { ViewAsBar } from "./ViewAsBar";
 
 const ITEMS = [
@@ -14,6 +15,7 @@ const ITEMS = [
   { to: "/analysen", key: "nav.analysis", icon: BarChart3 },
   { to: "/assistent", key: "nav.assistant", icon: Bot },
   { to: "/berichte", key: "nav.reports", icon: FileText },
+  { to: "/ziele", key: "nav.goals", icon: Target },
   { to: "/einstellungen", key: "nav.settings", icon: Settings },
 ] as const;
 
@@ -39,7 +41,7 @@ export function Layout() {
     <div className="flex h-full flex-col md:flex-row">
       {/* Desktop/Tablet: Seitenleiste */}
       <aside className="surface safe-top hidden w-60 shrink-0 flex-col gap-1 border-y-0 border-l-0 p-3 md:flex">
-        <div className="mb-3 flex items-center gap-2 px-2 text-lg font-semibold"><HeartPulse className="size-6 text-brand-600" aria-hidden /> Health</div>
+        <div className="mb-3 flex items-center gap-2 px-2 text-lg font-semibold"><HeartPulse className="size-6 text-brand-600" aria-hidden /> <span className="flex-1">Health</span><NotificationBell /></div>
         <nav aria-label={t("nav.main")} className="flex flex-col gap-1">
           {ITEMS.map(({ to, key, icon: Icon, ...rest }) => (
             <NavLink key={to} to={to} className={linkCls} {...("end" in rest ? { end: true } : {})}><Icon className="size-5" aria-hidden />{t(key)}</NavLink>
@@ -60,6 +62,7 @@ export function Layout() {
           </div>
         )}
         <main className="safe-top min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-8 md:py-6">
+          <div className="mb-1 flex justify-end md:hidden"><NotificationBell /></div>
           <div className="mx-auto max-w-6xl"><ViewAsBar /><Suspense fallback={<Spinner />}><Outlet /></Suspense></div>
         </main>
 

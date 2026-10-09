@@ -1,0 +1,97 @@
+# KI-Assistent (optional)
+
+Die KI ist **optional und standardmässig aus**. Ohne eingerichteten Anbieter und aktives Modell läuft die ganze Anwendung
+unverändert, `GET /api/v1/ai/status` meldet `enabled: false`, und es werden keine Daten an KI-Dienste gesendet.
+
+## Funktionsweise
+
+1. Die Administration richtet einen **Anbieter** (OpenAI, Anthropic oder Ollama, auch OpenAI-kompatible Adressen) und mindestens
+   ein **Modell** ein.
+2. Jede Person muss vor der ersten Nutzung **zustimmen** (Einstellungen → KI oder beim ersten Öffnen des Assistenten). Ohne
+   Zustimmung antworten alle KI-Endpunkte mit 403. Die Zustimmung ist jederzeit widerrufbar (`DELETE /ai/consent`); danach ist der
+   Assistent wieder gesperrt. Eine zweite, **getrennte Zustimmung «sensible Daten»** (Zyklus/Fortpflanzung, Symptome,
+   Achtsamkeit, EKG, GPS-Routen) ist standardmässig aus; ohne sie liefern die Werkzeuge solche Daten nie («nicht freigegeben»).
+   Erhöht die Administration die `consent_text_version`, müssen alle Personen neu zustimmen.
+3. Der **Agent** (`health_api/ai/agent.py`) sendet Systemprompt, begrenzten Verlauf (20 Nachrichten / 12’000 Zeichen) und die
+   Werkzeugliste an das Modell. Das Modell darf bis zu **6 Runden** Werkzeuge aufrufen; danach folgt eine letzte Anfrage ohne
+   Werkzeuge. Die Antwort kommt **nicht streamend** komplett zurück (Einschränkung, die Oberfläche zeigt «wertet aus …»).
+4. Der **Systemprompt** verlangt: keine Diagnosen/Notfallüberwachung, Unsicherheit nennen, Korrelation ist keine Kausalität,
+   fehlende Daten sind fehlend (nicht 0), Zahlen nur aus Werkzeugen, Antwort in der Sprache der Frage (de-CH, immer «ss» statt Eszett,
+   Datum dd.MM.yyyy); er nennt aktuelle Zeit und Zeitzone des Benutzers.
+
+## Datenschutz
+
+- An den Anbieter gehen nur die Frage, der Verlauf der Konversation und **aggregierte Werkzeugergebnisse** (Reihen je Tag/Woche/
+  Monat/Jahr, Statistik, Summen, höchstens 400 Punkte bzw. 50 Workouts je Aufruf). Keine Rohdaten-Dumps, keine Namen/E-Mail-Adressen.
+- **Klinische Daten (`local_only`)** existieren serverseitig nicht und werden nie übertragen.
+- Die Werkzeuge sind serverseitig **fest an den angemeldeten Benutzer gebunden**; es gibt kein freies SQL und keinen Parameter
+  `user_id`. Unbekannte Argumente (also auch eine vom Modell «versuchte» fremde ID) werden als Fehler zurückgegeben.
+- API-Schlüssel liegen **verschlüsselt** (Fernet, Schlüssel per HKDF-SHA256 aus `HEALTH_SECRET_KEY`) in `ai_providers`. API und
+  Oberfläche zeigen nur «gesetzt ja/nein» und die letzten 4 Zeichen. Wird `HEALTH_SECRET_KEY` geändert, sind die Schlüssel nicht mehr
+  lesbar und müssen neu eingetragen werden.
+- Technische Logs enthalten weder Gesundheitswerte noch Prompts oder Antworten, nur Anbieterart und HTTP-Status.
+- **Administratoren** sehen keine Gesundheitsdaten und keine Konversationen anderer Personen, nur Nutzungszähler.
+- Konversationen, Nachrichten, Nutzung und Zustimmung eines Benutzers werden mit dem Konto gelöscht (`ON DELETE CASCADE`).
+  Das Werkzeugprotokoll an Antworten enthält Werkzeugnamen und Argumente, keine Messwerte.
+- Bei externen Anbietern verlassen die genannten Auszüge den eigenen Server; es gelten deren Bedingungen. Wer das nicht möchte,
+  betreibt Ollama lokal.
+
+## Einrichtung durch die Administration
+
+Einstellungen → Administration → KI:
+
+1. **Anbieter hinzufügen**: Art, Bezeichnung, optional Adresse (Standard: `https://api.openai.com`, `https://api.anthropic.com`,
+   `http://localhost:11434`) und API-Schlüssel (bei Ollama meist leer; eigene OpenAI-kompatible Endpunkte brauchen evtl. keinen).
+   Eine Adresse darf mit `/v1` enden. Aus Docker heraus braucht Ollama die Adresse des Hosts, z. B. `http://ollama:11434`.
+2. **Verbindung testen** und **Modelle laden** (OpenAI/Anthropic `GET /v1/models`, Ollama `GET /api/tags`); gewünschte Modelle
+   übernehmen oder die Modell-ID von Hand eintragen. Modelle müssen Werkzeugaufrufe (Function Calling) unterstützen.
+3. Optional **Preise je 1 Mio. Tokens** (Eingabe/Ausgabe) pro Modell pflegen und ein **Standardmodell** wählen.
+4. **Nutzung** (nach Tag, Benutzer oder Modell): Aufrufe, Tokens (soweit vom Anbieter geliefert) und geschätzte Kosten.
+   Es gibt bewusst **keine festen Limits**. Aufrufe ohne Preis oder Tokenangabe sind in den Kosten nicht enthalten und werden
+   ausgewiesen. Ein «Aufruf» ist eine Anfrage an den Anbieter (eine Frage mit zwei Werkzeug-Runden zählt 3).
+
+## Werkzeuge (`health_api/ai/tools.py`)
+
+| Werkzeug | Zweck |
+|---|---|
+| `list_available_metrics` | Messwerte mit Daten (Name, Einheit, erster/letzter Tag), abgeleitete Reihen, Workouts, Ringe |
+| `get_latest` | Letzter Wert für bis zu 10 Messwerte |
+| `get_series` | Zeitreihe je Intervall (Tag/Woche/Monat/Jahr) und Statistik (avg/sum/min/max), ≤ 400 Punkte |
+| `get_stats` | n, min, max, Mittel, Median, Streuung, linearer Trend, Vergleich der Hälften, Datenabdeckung |
+| `get_correlation` | Pearson/Spearman, p-Wert, optional Verschiebung (Lag) – mit Hinweis «keine Kausalität» |
+| `compare_periods` | Zwei Zeiträume vergleichen (Mittel pro Tag mit Daten, Summe, Veränderung) |
+| `get_workouts_summary` | Summen je Sportart, optional je Woche/Monat/Jahr |
+| `list_workouts` | Einzelne Workouts, neueste zuerst, ≤ 50 |
+| `get_sleep_summary` | Durchschnitt Schlaf/Tief/REM/Kern/Effizienz, Regelmässigkeit, letzte ≤ 60 Nächte |
+| `get_activity_rings` | Ringe je Tag mit Zielen und Anzahl geschlossener Tage |
+
+Validierung: Datumsbereich höchstens 5 Jahre, `YYYY-MM-DD`, Aufzählungen (Intervall, Statistik, Gruppierung), Ganzzahlgrenzen,
+Pflichtargumente, keine unbekannten Argumente. Ergebnisse über 40’000 Zeichen werden abgelehnt. Fehler (auch unerwartete) werden als
+Werkzeugergebnis `{"error": …, "message": …}` zurückgegeben, nie als Absturz.
+
+## Weitere Funktionen für andere Bereiche
+
+- `POST /api/v1/ai/explain` {metric, from?, to?, interval?, model_id?, lang?}: kurze Erklärung der statistischen Entwicklung
+  (4–6 Sätze, Unsicherheiten). Der Server berechnet die Statistik selbst und sendet nur diese an das Modell. Ohne Daten im
+  Zeitraum gibt es eine feste Meldung ohne Modellaufruf.
+- `health_api.ai.report_comment.generate_report_comment(db, user, data, lang) -> str | None`: Kommentar zu bereits berechneten
+  Berichtsdaten (5–8 Sätze). Gibt `None` zurück, wenn KI aus ist, keine Zustimmung vorliegt, der Anbieter fehlschlägt oder die Antwort
+  leer ist; wirft nie. Ohne Zustimmung für sensible Daten werden sensible Schlüssel (Zyklus, Symptome, EKG, Routen …) aus `data` entfernt;
+  die Eingabe wird auf 12’000 Zeichen begrenzt. **Hinweis:** Die Nutzung wird mit `db.commit()` auf der übergebenen Sitzung gespeichert.
+
+## Endpunkte
+
+Benutzer (`/api/v1/ai`): `GET /status`, `POST|DELETE /consent`, `GET|POST /conversations`, `GET|DELETE /conversations/{id}`,
+`POST /conversations/{id}/messages`, `POST /explain`. Administration (`/api/v1/admin/ai`, nur Rolle `admin`): `providers`
+(+ `/{id}/test`, `/{id}/remote-models`, `/{id}/models/import`), `models`, `settings`, `usage?from&to&group=user|model|day`.
+
+## Grenzen
+
+- Nicht streamend: lange Antworten erscheinen erst, wenn sie komplett sind (Zeitlimit des Anbieters 180 s).
+- Die Qualität hängt vom Modell ab; kleine lokale Modelle rufen Werkzeuge teils unzuverlässig auf.
+- Das Protokoll der Werkzeugaufrufe kommt vom Server, nicht vom Modell; die Antwort selbst kann trotzdem fehlerhaft sein.
+- Keine Diagnosen, keine medizinische Beratung, keine Notfallüberwachung.
+- Anbieter-Preise und Kosten sind Schätzungen aus den vom Administrator gepflegten Werten.
+- Die Tests laufen ohne echte Anbieter (simulierter HTTP-Verkehr); echte APIs und Modelle sind nicht automatisch geprüft.
+- Zeilensicherheit (RLS, falls aktiviert): Die Nutzungsauswertung der Administration liest über alle Benutzer und braucht dafür die
+  Besitzerrolle der Datenbank bzw. eine Richtlinie, die dieser Abfrage Zugriff erlaubt.

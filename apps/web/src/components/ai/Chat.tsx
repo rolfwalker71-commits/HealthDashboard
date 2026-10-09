@@ -1,0 +1,126 @@
+import { Loader2, Send } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
+import { Button, ErrorBox, Select } from "../ui";
+import { currentLang } from "../../i18n";
+import { ApiError } from "../../lib/api";
+import { useAuth } from "../../lib/auth";
+import { formatDateTime } from "../../lib/format";
+import { aiKeys, useConversation, useSendMessage, type AiMessage, type AiStatus } from "./api";
+import { EXAMPLE_KEYS } from "./logic";
+import { Markdown } from "./Markdown";
+import { ToolTrace } from "./ToolTrace";
+
+function Bubble({ m, tz }: { m: AiMessage; tz?: string }) {
+  const { t } = useTranslation();
+  const mine = m.role === "user";
+  return (
+    <li className={`flex ${mine ? "justify-end" : "justify-start"}`}>
+      <div className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 sm:max-w-[80%] ${mine ? "bg-brand-700 text-white dark:bg-brand-600" : "surface"}`}>
+        <span className="sr-only">{mine ? t("ai.chat.you") : t("ai.chat.assistant")}: </span>
+        {mine ? <p className="whitespace-pre-line break-words text-sm">{m.content}</p> : <Markdown text={m.content} />}
+        {!mine && m.tool_calls && <ToolTrace calls={m.tool_calls} />}
+        {m.created_at && <p className={`mt-1 text-[11px] ${mine ? "text-white/75" : "muted"}`}>{formatDateTime(m.created_at, tz)}</p>}
+      </div>
+    </li>
+  );
+}
+
+export function Chat({ status, conversationId, onSelect }: { status: AiStatus; conversationId: string | null; onSelect: (id: string) => void }) {
+  const { t } = useTranslation();
+  const { user } = useAuth();
+  const qc = useQueryClient();
+  const detail = useConversation(conversationId);
+  const send = useSendMessage();
+  const [text, setText] = useState("");
+  const [modelId, setModelId] = useState<string>(status.default_model_id ?? status.models[0]?.id ?? "");
+  const [pending, setPending] = useState<string | null>(null);
+  const end = useRef<HTMLDivElement>(null);
+  const messages = detail.data?.messages ?? [];
+
+  useEffect(() => { end.current?.scrollIntoView?.({ block: "end" }); }, [messages.length, pending]);
+  useEffect(() => { // Konversation merkt sich ihr Modell
+    const m = detail.data?.model_id;
+    if (m && status.models.some((x) => x.id === m)) setModelId(m);
+  }, [detail.data?.model_id, status.models]);
+
+  function submit(content: string) {
+    const c = content.trim();
+    if (!c || send.isPending) return;
+    setPending(c);
+    setText("");
+    send.mutate({ conversationId, content: c, modelId: modelId || null, lang: currentLang() }, {
+      onSuccess: (r) => { setPending(null); if (!conversationId) onSelect(r.conversationId); },
+      onError: (e) => {
+        setPending(null);
+        setText(c); // Eingabe nicht verlieren
+        if (e instanceof ApiError && (e.status === 403 || e.status === 409)) void qc.invalidateQueries({ queryKey: aiKeys.status });
+      },
+    });
+  }
+  const onSubmit = (e: FormEvent) => { e.preventDefault(); submit(text); };
+  const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit(text); }
+  };
+  const empty = !messages.length && !pending;
+
+  return (
+    <div className="flex min-h-[60vh] flex-col gap-3">
+      <p className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+        <strong>{t("ai.noDiagnosis")}</strong> {t("ai.disclaimer")}
+      </p>
+      <div className="min-h-0 flex-1 space-y-3" >
+        {detail.isError && <ErrorBox error={detail.error} />}
+        {empty && !(conversationId && detail.isPending) && (
+          <div className="space-y-3">
+            <p className="muted text-sm">{t("ai.chat.examplesIntro")}</p>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {EXAMPLE_KEYS.map((k) => (
+                <li key={k}>
+                  <button type="button" disabled={send.isPending} onClick={() => submit(t(`ai.examples.${k}`))}
+                    className="surface min-h-11 w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-black/5 dark:hover:bg-white/5">
+                    {t(`ai.examples.${k}`)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <ol role="log" aria-live="polite" aria-label={t("ai.chat.log")} className="space-y-3">
+          {messages.map((m) => <Bubble key={m.id} m={m} tz={user?.timezone} />)}
+          {pending && <Bubble m={{ id: "pending", role: "user", content: pending, tool_calls: null, created_at: "" }} />}
+        </ol>
+        {send.isPending && (
+          <div role="status" className="muted flex items-center gap-2 text-sm">
+            <Loader2 className="size-4 animate-spin" aria-hidden />{t("ai.chat.thinking")}
+          </div>
+        )}
+        {send.isError && (
+          <div className="space-y-1">
+            <ErrorBox error={send.error} />
+            <p className="muted text-xs">{t("ai.chat.errorHint")}</p>
+          </div>
+        )}
+        <div ref={end} />
+      </div>
+      <form onSubmit={onSubmit} className="surface sticky bottom-0 space-y-2 rounded-2xl p-3">
+        <label className="block text-sm">
+          <span className="sr-only">{t("ai.chat.inputLabel")}</span>
+          <textarea value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} rows={2} maxLength={4000}
+            placeholder={t("ai.chat.placeholder")} aria-label={t("ai.chat.inputLabel")} disabled={send.isPending}
+            className="min-h-11 w-full resize-y rounded-xl border bg-[var(--surface)] px-3 py-2 text-base" style={{ borderColor: "var(--border)" }} />
+        </label>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {status.models.length > 1 ? (
+            <div className="min-w-40"><Select label={t("ai.chat.model")} value={modelId} onChange={(e) => setModelId(e.target.value)}>
+              {status.models.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+            </Select></div>
+          ) : <span className="muted text-xs">{t("ai.chat.modelFixed", { name: status.models[0]?.name ?? "" })}</span>}
+          <Button type="submit" disabled={!text.trim() || send.isPending}><Send className="size-4" aria-hidden />{t("ai.chat.send")}</Button>
+        </div>
+        <p className="muted text-xs">{t("ai.chat.hint")}</p>
+      </form>
+    </div>
+  );
+}

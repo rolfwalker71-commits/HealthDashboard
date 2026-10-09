@@ -7,6 +7,7 @@ import { GripVertical, Maximize2, MoveVertical, Pencil, Plus, Trash2, X } from "
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NEEDS_METRIC, WidgetCard, WIDGET_KINDS, widgetTitle } from "../components/Widget";
+import { GoalSelect } from "../components/reports/GoalWidget";
 import { Button, Card, Empty, ErrorBox, PageHeader, Segmented, Select, Spinner, Input } from "../components/ui";
 import { api } from "../lib/api";
 import { useAuth } from "../lib/auth";
@@ -144,6 +145,7 @@ function AddWidgetDialog({ onClose, onAdd }: { onClose: () => void; onAdd: (w: W
   const [kind, setKind] = useState<Widget["kind"]>("trend");
   const [type, setType] = useState("");
   const [range, setRange] = useState<RangeKey>("30d");
+  const [goalId, setGoalId] = useState("");
   const options = useMemo(() => {
     const ids = (withData.data ?? []).map((x) => x.type);
     return ids.map((id) => map.get(id)).filter((x): x is NonNullable<typeof x> => !!x)
@@ -160,17 +162,18 @@ function AddWidgetDialog({ onClose, onAdd }: { onClose: () => void; onAdd: (w: W
           <button aria-label={t("common.close")} onClick={onClose} className="min-h-11 px-2"><X className="size-5" /></button></div>
         {withData.isPending ? <Spinner /> : options.length === 0 && NEEDS_METRIC(kind) ? <Empty>{t("dashboard.noTypes")}</Empty> : (
           <>
-            <Segmented label={t("dashboard.kind")} value={kind} onChange={setKind}
-              options={WIDGET_KINDS.map((k) => ({ value: k, label: t(`widget.kind.${k}`) }))} />
+            <div className="-mx-1 overflow-x-auto px-1"><Segmented label={t("dashboard.kind")} value={kind} onChange={setKind}
+              options={WIDGET_KINDS.map((k) => ({ value: k, label: t(`widget.kind.${k}`) }))} /></div>
             {NEEDS_METRIC(kind) && <Select label={t("dashboard.metric")} value={type} onChange={(e) => setType(e.target.value)}>
               {options.map((o) => <option key={o.id} value={o.id}>{name(o.id)}</option>)}
             </Select>}
+            {kind === "goal" && <GoalSelect value={goalId} onChange={setGoalId} />}
             {NEEDS_METRIC(kind) && (kind !== "number" || stat !== "latest") ? (
               <Select label={t("dashboard.range")} value={range} onChange={(e) => setRange(e.target.value as RangeKey)}>
                 {RANGES.map((r) => <option key={r} value={r}>{t(`range.${r}`)}</option>)}
               </Select>
             ) : null}
-            <Button className="w-full" disabled={NEEDS_METRIC(kind) && !type} onClick={() => onAdd({ kind, config: NEEDS_METRIC(kind) ? { type, range, stat } : {}, width: kind === "number" ? 1 : 2, height: 1 })}>{t("dashboard.add")}</Button>
+            <Button className="w-full" disabled={(NEEDS_METRIC(kind) && !type) || (kind === "goal" && !goalId)} onClick={() => onAdd({ kind, config: NEEDS_METRIC(kind) ? { type, range, stat } : kind === "goal" ? { goal_id: goalId } : {}, width: kind === "number" || kind === "goal" ? 1 : 2, height: 1 })}>{t("dashboard.add")}</Button>
           </>
         )}
       </Card>
