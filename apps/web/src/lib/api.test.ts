@@ -1,0 +1,54 @@
+import { ApiError, api, clearToken, refreshAccess, setSessionLostHandler, webLogin } from "./api";
+
+type Call = { url: string; init?: RequestInit };
+function mockFetch(handler: (url: string, init?: RequestInit) => Response | Promise<Response>) {
+  const calls: Call[] = [];
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => { calls.push({ url, init }); return handler(url, init); }));
+  return calls;
+}
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+
+afterEach(() => { vi.unstubAllGlobals(); clearToken(); setSessionLostHandler(null); });
+
+describe("API-Client", () => {
+  it("sendet den CSRF-Header und legt nie Tokens im localStorage ab", async () => {
+    const calls = mockFetch((u) => (u.endsWith("/auth/web/login") ? json({ access_token: "AT", expires_in: 900 }) : json({ ok: 1 })));
+    await webLogin("a@example.com", "pw");
+    await api("/me");
+    expect((calls[0].init!.headers as Record<string, string>)["X-Requested-With"]).toBe("health-web");
+    expect((calls[1].init!.headers as Record<string, string>).Authorization).toBe("Bearer AT");
+    expect(JSON.stringify({ ...localStorage })).not.toContain("AT");
+    expect(localStorage.length).toBe(0);
+  });
+
+  it("erneuert das Token bei 401 genau einmal und wiederholt die Anfrage", async () => {
+    let first = true;
+    const calls = mockFetch((u) => {
+      if (u.endsWith("/auth/web/refresh")) return json({ access_token: "NEW" });
+      if (first) { first = false; return json({ detail: "x" }, 401); }
+      return json({ id: 1 });
+    });
+    expect(await api("/me")).toEqual({ id: 1 });
+    expect(calls.map((c) => c.url)).toEqual(["/api/v1/me", "/api/v1/auth/web/refresh", "/api/v1/me"]);
+  });
+
+  it("fasst parallele Erneuerungen zu einer Anfrage zusammen", async () => {
+    const calls = mockFetch(async () => { await new Promise((r) => setTimeout(r, 10)); return json({ access_token: "T" }); });
+    await Promise.all([refreshAccess(), refreshAccess(), refreshAccess()]);
+    expect(calls.length).toBe(1);
+  });
+
+  it("meldet Sitzungsende, wenn die Erneuerung scheitert", async () => {
+    const lost = vi.fn();
+    setSessionLostHandler(lost);
+    mockFetch((u) => (u.endsWith("/refresh") ? json({ detail: "no" }, 401) : json({ detail: "Nicht angemeldet." }, 401)));
+    await expect(api("/me")).rejects.toMatchObject({ status: 401 });
+    expect(lost).toHaveBeenCalledOnce();
+  });
+
+  it("liefert verständliche Fehlermeldungen des Servers", async () => {
+    mockFetch(() => json({ detail: "Das Passwort muss mindestens 12 Zeichen lang sein." }, 422));
+    await expect(api("/x", { body: {}, auth: false })).rejects.toThrow(ApiError);
+    await expect(api("/x", { body: {}, auth: false })).rejects.toThrow(/12 Zeichen/);
+  });
+});

@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --color-brand-50: #f0fdfa; --color-brand-100: #ccfbf1; --color-brand-300: #5eead4; --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488; --color-brand-700: #0f766e; --color-brand-800: #115e59;
+}
+
+:root { color-scheme: light; --bg: #f4f6f8; --surface: #ffffff; --border: #e3e8ee; --text: #0f172a; --muted: #5b6b7f; --accent: #0f766e; }
+.dark { color-scheme: dark; --bg: #0b1220; --surface: #121a2b; --border: #243049; --text: #e6edf6; --muted: #93a3b8; --accent: #2dd4bf; }
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent;
+}
+.surface { background: var(--surface); border: 1px solid var(--border); }
+.muted { color: var(--muted); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-top { padding-top: env(safe-area-inset-top); }
+button, a, select, input { touch-action: manipulation; }
+*:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

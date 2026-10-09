@@ -1,0 +1,65 @@
+{
+  "nav": { "main": "Main navigation", "dashboard": "Dashboard", "health": "Health", "activities": "Activities", "analysis": "Analysis", "assistant": "AI assistant", "reports": "Reports", "settings": "Settings", "more": "More" },
+  "common": {
+    "loading": "Loading …", "noData": "No data in the selected period.", "details": "Details", "cancel": "Cancel", "done": "Done",
+    "save": "Save", "close": "Close", "add": "Add", "delete": "Delete",
+    "offlineBanner": "No connection. New analyses are available again once you are online.",
+    "offlineError": "No connection to the server. Please check your connection.",
+    "updateAvailable": "A new version is available.", "updateNow": "Update now",
+    "comingInPhase": "This area will be built in phase {{phase}}."
+  },
+  "auth": {
+    "tagline": "Your health data, on your own server.", "loginTitle": "Sign in", "email": "Email", "password": "Password",
+    "login": "Sign in", "logout": "Sign out", "inviteOnly": "You can only get an account through an invitation from the administrator.",
+    "inviteTitle": "Accept invitation", "displayName": "Name", "newPassword": "New password", "createAccount": "Create account",
+    "passwordHint": "At least 12 characters.", "resetTitle": "Reset password", "setPassword": "Set password"
+  },
+  "dashboard": {
+    "edit": "Edit", "list": "Dashboards", "new": "New dashboard", "newName": "New dashboard", "name": "Dashboard name",
+    "addWidget": "Add widget", "delete": "Delete dashboard", "confirmDelete": "Really delete this dashboard?",
+    "empty": "This dashboard is empty. Add a widget.", "move": "Move {{name}}", "dragHint": "Drag",
+    "wider": "Wider or narrower", "taller": "Taller or shorter", "remove": "Remove", "kind": "Display",
+    "metric": "Metric", "range": "Period", "add": "Add", "noTypes": "There is no health data yet. Sync with the Health Sync app first."
+  },
+  "widget": {
+    "unavailable": "This widget type is not available in this version.",
+    "offlineStand": "Offline snapshot: {{date}}",
+    "kind": { "bar": "Bars", "trend": "Trend", "number": "Number" }
+  },
+  "range": { "7d": "7 days", "30d": "30 days", "90d": "90 days", "1y": "1 year", "all": "All" },
+  "bucket": { "day": "Day", "week": "Week", "month": "Month", "year": "Year" },
+  "stat": { "avg": "Average", "sum": "Sum", "min": "Minimum", "max": "Maximum", "latest": "Latest value" },
+  "group": {
+    "heart": "Heart and circulation", "activity": "Activity", "sleep": "Sleep", "body": "Body", "mobility": "Mobility", "respiratory": "Respiratory",
+    "nutrition": "Nutrition", "audio": "Hearing", "mindfulness": "Mindfulness", "reproductive": "Cycle and reproductive", "symptoms": "Symptoms", "other": "Other", "workout": "Workouts", "clinical": "Clinical data", "profile": "Profile"
+  },
+  "health": {
+    "noData": "No data yet. Install the Health Sync app on your iPhone and start syncing.",
+    "search": "Search metric", "noMatch": "No matching metrics.", "samples": "{{count}} samples",
+    "interval": "Interval", "statistic": "Statistic", "min": "Minimum", "max": "Maximum", "avg": "Average", "last": "Latest value",
+    "coverage": "{{count}} samples from {{from}} to {{to}}.",
+    "missingNote": "Days without a measurement stay empty and are not counted as zero.",
+    "chartLabel": "Chart {{name}} with {{count}} values"
+  },
+  "settings": {
+    "tab": { "profile": "Profile", "devices": "Devices", "sync": "Sync", "security": "Security", "privacy": "Privacy", "admin": "Administration" },
+    "language": "Language", "system": "System default", "timezone": "Time zone", "theme": "Appearance", "light": "Light", "dark": "Dark",
+    "formats": "Date dd.MM.yyyy, time HH:mm (24 hours). Language: {{lang}}.",
+    "devicesHelp": "Devices where the Health Sync app is signed in. A revoked device can no longer send data.",
+    "noDevices": "No devices registered.", "lastSeen": "Last seen", "revoke": "Revoke", "confirmRevoke": "Really revoke device “{{name}}”?",
+    "changePassword": "Change password", "currentPassword": "Current password", "passwordChanged": "Password changed. All sessions were ended; please sign in again.",
+    "sessions": "Active sessions", "endSession": "End",
+    "offlineTitle": "Offline storage", "offlineHelp": "By default this browser stores no health data. If you enable it, only already loaded dashboard series (aggregated values) are saved locally so they stay visible offline.",
+    "offlineToggle": "Keep dashboard data available offline", "privacyNote": "Signing out deletes the local storage completely. Raw data and GPS routes are never stored locally."
+  },
+  "sync": {
+    "total": "Total samples", "types": "Data types", "last": "Last sync", "lastError": "Last error", "devices": "Devices", "perType": "Per data type",
+    "complete": "Import complete", "importing": "Import in progress"
+  },
+  "admin": {
+    "privacyNote": "Administrators manage accounts but cannot see other people's health data.", "invite": "Invite a person", "role": "Role", "member": "Family member", "admin": "Administrator",
+    "family": "Family", "createInvite": "Create invitation", "inviteLink": "Invitation link (single use, share it securely):", "families": "Families", "familyName": "Family name",
+    "users": "Users", "you": "you", "active": "active", "inactive": "deactivated", "deactivate": "Deactivate", "activate": "Activate", "makeAdmin": "Make administrator", "makeMember": "Make member",
+    "resetPassword": "Reset password", "resetLink": "Reset link (valid 60 minutes, single use):", "openInvites": "Open invitations", "expires": "valid until"
+  }
+}

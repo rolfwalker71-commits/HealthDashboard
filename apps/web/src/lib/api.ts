@@ -1,0 +1,66 @@
+// Zugriff auf die REST-API. Das Access-Token lebt nur im Arbeitsspeicher; das Refresh-Token liegt als
+// HttpOnly-Cookie (für JavaScript unsichtbar). Es gibt keinerlei Token im localStorage.
+const XHR = { "X-Requested-With": "health-web" };
+let accessToken: string | null = null;
+let refreshing: Promise<string | null> | null = null;
+let onSessionLost: (() => void) | null = null;
+
+export class ApiError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+
+export const setSessionLostHandler = (fn: (() => void) | null) => { onSessionLost = fn; };
+export const hasToken = () => accessToken !== null;
+export const clearToken = () => { accessToken = null; };
+
+export function refreshAccess(): Promise<string | null> {
+  if (!refreshing) {
+    refreshing = (async () => {
+      try {
+        const r = await fetch("/api/v1/auth/web/refresh", { method: "POST", headers: XHR, credentials: "same-origin" });
+        if (!r.ok) { accessToken = null; return null; }
+        accessToken = (await r.json()).access_token as string;
+        return accessToken;
+      } catch { return null; }
+    })().finally(() => { refreshing = null; });
+  }
+  return refreshing;
+}
+
+async function detail(r: Response): Promise<string> {
+  try {
+    const j = await r.json();
+    if (typeof j.detail === "string") return j.detail;
+    if (Array.isArray(j.detail)) return j.detail.map((d: { msg?: string }) => d.msg).join("; ");
+  } catch { /* kein JSON */ }
+  return r.statusText || `HTTP ${r.status}`;
+}
+
+export async function api<T = unknown>(path: string, init: { method?: string; body?: unknown; auth?: boolean } = {}): Promise<T> {
+  const doFetch = () => fetch(`/api/v1${path}`, {
+    method: init.method ?? (init.body !== undefined ? "POST" : "GET"),
+    credentials: "same-origin",
+    headers: {
+      ...XHR,
+      ...(init.body !== undefined ? { "Content-Type": "application/json" } : {}),
+      ...(init.auth !== false && accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    },
+    body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
+  });
+  let r = await doFetch();
+  if (r.status === 401 && init.auth !== false) {
+    if (await refreshAccess()) r = await doFetch();
+    else { onSessionLost?.(); throw new ApiError(401, await detail(r)); }
+  }
+  if (!r.ok) throw new ApiError(r.status, await detail(r));
+  return r.status === 204 ? (undefined as T) : ((await r.json()) as T);
+}
+
+export async function webLogin(email: string, password: string): Promise<void> {
+  const r = await api<{ access_token: string }>("/auth/web/login", { body: { email, password }, auth: false });
+  accessToken = r.access_token;
+}
+
+export async function webLogout(): Promise<void> {
+  try { await api("/auth/web/logout", { method: "POST", auth: false }); } finally { accessToken = null; }
+}
