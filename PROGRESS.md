@@ -4,6 +4,17 @@
 
 Stand: 09.10.2026
 
+## Phase 2 – Health Sync App (iOS) und Sync-Backend (abgeschlossen)
+
+Verifiziert am 09.10.2026:
+- Backend: Sync-API (idempotente Batches, Dedup über HealthKit-UUID, Löschungen, Anker pro Gerät und Typ, Fehlerberichte), versionierter Datenkatalog mit 193 Typen (`packages/health-catalog`) – Tests in CI grün.
+- iOS: Paket `HealthSyncKit` (`swift test`: 50 von 50 bestanden), App-Build für den Simulator ohne Fehler und Warnungen (Swift 6, iOS 17).
+- Die App zeigt nur Synchronisation, Berechtigungen, Geräte und Einstellungen (keine Analysen).
+
+**Nicht getestet:** echtes iPhone, echte HealthKit-Daten, Background Delivery und BGTasks, Berechtigungsdialog, Anmeldung gegen einen echten Server. Adapter-Typen (Workouts, Routen, EKG usw.) folgen in Phase 4; klinische Daten bleiben bewusst lokal.
+
+Bekannte Einschränkung: Jede Neuanmeldung registriert ein neues Gerät; nach Neuinstallation läuft der Import erneut, der Server dedupliziert.
+
 ## Phase 1 – Infrastruktur (abgeschlossen bis auf Deployment-Test)
 
 Erledigt und in CI verifiziert (Lauf #7, 09.10.2026):
