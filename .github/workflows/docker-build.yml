@@ -20,8 +20,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: docker-build-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  # Jeder Commit bekommt seinen eigenen Lauf; wartende Läufe werden nicht mehr verworfen («Cancelled»).
+  group: docker-build-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   test-api:

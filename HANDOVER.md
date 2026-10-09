@@ -32,6 +32,11 @@ Zwei Hintergrund-Agenten arbeiteten parallel (sie enden mit dieser Sitzung; ihre
 5. **CI prüfen** (https://github.com/rolfwalker71-commits/HealthDashboard/actions): Neue Jobs `test-backup` (Skripte laufen in `postgres:17-alpine`/BusyBox, lokal nur auf macOS getestet) und `smoke-deploy` (startet den ganzen Stack aus den GHCR-Images mit `scripts/deploy.sh`; noch **nie gelaufen**). Fehler beheben.
 6. Phase 6 abschliessen: `PROGRESS.md`, `DECISIONS.md` (RLS, Freigaben, Karten, Backup, Löschprotokoll), `TESTING.md` (aktuelle Zahlen), `ARCHITECTURE.md` und `IMPLEMENTATION_PLAN.md` auf den Endstand bringen. Versions-Tag `v1.0.0` erst setzen, wenn CI komplett grün ist.
 
+## CI-Hinweise
+
+- «Cancelled»-Läufe stammten von der Concurrency-Einstellung (wartende Läufe wurden verworfen); seit 09.10.2026 20:30 hat jeder Commit einen eigenen Lauf.
+- Ein Lauf scheiterte nur an einem vorübergehenden Docker-Hub-Fehler (`502 Bad Gateway` beim Abruf des Basisimages), nicht an unserem Code: bei Wiederholung grün. Bei Bedarf Wiederholungslogik für den Build-Schritt ergänzen.
+
 ## Nicht getestet (ehrlich festhalten)
 
 Echtes iPhone und echte HealthKit-Daten, Background Delivery/BGTasks, Deployment auf dem echten Proxmox-LXC (Compose, GHCR-Zugriff, `deploy.sh`, `restore.sh`), Apple-Karten mit echtem MapKit-Schlüssel (Nutzer muss `.p8`, Key ID, Maps ID im Developer-Konto erzeugen, siehe `docs/MAPS.md`), echte KI-Anbieter, Web Push auf iOS, Lastverhalten mit mehreren Benutzern, unabhängiges Sicherheits-Audit.

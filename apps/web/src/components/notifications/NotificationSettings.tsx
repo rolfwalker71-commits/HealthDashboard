@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, ErrorBox, Spinner } from "../ui";
 import { Check } from "../reports/Check";
@@ -11,12 +12,19 @@ export function NotificationSettings() {
   const { t } = useTranslation();
   const qc = useQueryClient();
   const q = useNotificationSettings();
+  const [local, setLocal] = useState<KindSetting[] | null>(null); // sofortige Anzeige, bis der Server bestätigt hat
   const save = useMutation({
     mutationFn: (kinds: KindSetting[]) => api<Settings>("/notifications/settings", { method: "PUT", body: { kinds } }),
     onSuccess: (data) => qc.setQueryData(["notifications", "settings"], data),
+    onSettled: () => setLocal(null),
+    onError: () => void qc.invalidateQueries({ queryKey: ["notifications", "settings"] }),
   });
-  const patch = (kind: KindSetting["kind"], p: Partial<KindSetting>) =>
-    save.mutate((q.data?.kinds ?? []).map((k) => (k.kind === kind ? { ...k, ...p } : k)));
+  const kinds = local ?? q.data?.kinds ?? [];
+  const patch = (kind: KindSetting["kind"], p: Partial<KindSetting>) => {
+    const next = kinds.map((k) => (k.kind === kind ? { ...k, ...p } : k));
+    setLocal(next);
+    save.mutate(next);
+  };
 
   return (
     <div className="space-y-4">
@@ -26,7 +34,7 @@ export function NotificationSettings() {
         <p className="muted text-sm">{t("notifications.settings.intro")}</p>
         {q.isPending ? <Spinner /> : q.isError ? <ErrorBox error={q.error} /> : (
           <ul className="divide-y" style={{ borderColor: "var(--border)" }}>
-            {q.data.kinds.map((k) => (
+            {kinds.map((k) => (
               <li key={k.kind} className="py-2">
                 <fieldset className="space-y-0.5">
                   <legend className="text-sm font-medium">{t(`notifications.kind.${k.kind}`)}</legend>

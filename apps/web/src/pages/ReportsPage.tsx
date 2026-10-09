@@ -85,15 +85,19 @@ function Schedules() {
   const { t } = useTranslation();
   const qc = useQueryClient();
   const q = useSchedules();
+  const [local, setLocal] = useState<Schedule[] | null>(null); // sofortige Anzeige, bis der Server bestätigt hat
   const save = useMutation({
     mutationFn: (schedules: Schedule[]) => api("/reports/schedules", { method: "PUT", body: { schedules } }),
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ["reports", "schedules"] }),
+    onSettled: () => { setLocal(null); void qc.invalidateQueries({ queryKey: ["reports", "schedules"] }); },
   });
   if (q.isPending) return <Spinner />;
   if (q.isError) return <ErrorBox error={q.error} />;
-  const items = q.data.schedules;
-  const change = (kind: Schedule["kind"], patch: Partial<Schedule>) =>
-    save.mutate(items.map((s) => ({ kind: s.kind, enabled: s.enabled, include_ai: s.include_ai, ...(s.kind === kind ? patch : {}) })));
+  const items = local ?? q.data.schedules;
+  const change = (kind: Schedule["kind"], patch: Partial<Schedule>) => {
+    const next = items.map((s) => ({ kind: s.kind, enabled: s.enabled, include_ai: s.include_ai, ...(s.kind === kind ? patch : {}) }));
+    setLocal(next);
+    save.mutate(next);
+  };
   return (
     <section aria-labelledby="rp-sched" className="space-y-3">
       <h2 id="rp-sched" className="text-lg font-semibold">{t("reports.schedules.title")}</h2>

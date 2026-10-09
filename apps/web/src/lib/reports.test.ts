@@ -14,7 +14,7 @@ describe("Berichte: Hilfen", () => {
 
   it("formatiert Veränderungen mit Vorzeichen im Schweizer Format", () => {
     expect(formatChange(25)).toBe("+25 %");
-    expect(formatChange(-3.25)).toBe("-3.3 %".replace("3.3", "3.3"));
+    expect(formatChange(-3.25)).toBe("-3.3 %");
     expect(formatChange(1234.5)).toBe("+1’234.5 %");
     expect(formatChange(0)).toBe("±0 %");
     expect(formatChange(null)).toBe("–");
