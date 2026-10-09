@@ -33,3 +33,10 @@ Danach `scripts/deploy.sh`. Die API stellt dann kurzlebige Tokens (30 Minuten) a
 - Schlägt das Laden von MapKit JS oder das Token fehl, zeigt die Seite automatisch die OpenStreetMap-Karte.
 - Der Rückfall und die Anbindung sind automatisiert getestet (MapKit JS durch einen Platzhalter ersetzt). **Nicht getestet** ist die Darstellung mit echten Apple-Kacheln, weil dafür ein echter Schlüssel nötig ist.
 - Die Content-Security-Policy erlaubt das Skript von `https://cdn.apple-mapkit.com` (`infrastructure/nginx/web.conf`).
+
+## OpenStreetMap-Kacheln zeigen «Access blocked» (403)
+
+Die öffentlichen OSM-Server verlangen einen `Referer` und blockieren Anfragen ohne. Der Web-Container sendet deshalb
+`Referrer-Policy: strict-origin-when-cross-origin` (nur die eigene Domain, kein Pfad). Wird ein anderer Proxy davor gesetzt, darf er
+`no-referrer` nicht erzwingen. Für dauerhaften Betrieb mit vielen Aufrufen gilt die OSM-Nutzungsrichtlinie: eigenen Tile-Server oder
+einen Anbieter eintragen (`HEALTH_MAP_TILE_URL`), oder Apple Karten verwenden.
