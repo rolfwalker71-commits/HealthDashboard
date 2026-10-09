@@ -31,11 +31,15 @@ export function isoDay(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-const nf = new Map<string, Intl.NumberFormat>();
+/** Schweizer Zahlenformat: Tausendertrenner ’ (U+2019), Dezimalpunkt. Unabhängig von der ICU-Version des Systems. */
 export function formatNumber(v: number, digits = 1): string {
-  const key = String(digits);
-  if (!nf.has(key)) nf.set(key, new Intl.NumberFormat("de-CH", { maximumFractionDigits: digits }));
-  return nf.get(key)!.format(v);
+  if (!Number.isFinite(v)) return "–";
+  const fixed = Math.abs(v).toFixed(digits);
+  const [int, frac] = fixed.split(".");
+  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, "\u2019");
+  const trimmed = frac ? frac.replace(/0+$/, "") : "";
+  const sign = v < 0 && Number(fixed) !== 0 ? "-" : "";
+  return `${sign}${grouped}${trimmed ? `.${trimmed}` : ""}`;
 }
 
 export function formatDuration(seconds: number): string {

@@ -169,7 +169,7 @@ async def test_catalog_available(client):
     ids = {x["id"] for x in cat["types"]}
     assert STEPS in ids and "HKCategoryTypeIdentifierSleepAnalysis" in ids and cat["version"] >= 1
     assert len(ids) == len(cat["types"])
-    assert all(x["sync"] in ("sync", "adapter", "local_only") for x in cat["types"])
+    assert all(x["sync"] in ("sync", "adapter", "local_only", "unsupported") for x in cat["types"])
     clinical = [x for x in cat["types"] if x["kind"] == "clinical"]
     assert clinical and all(x["sync"] == "local_only" for x in clinical)
 

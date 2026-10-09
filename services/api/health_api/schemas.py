@@ -262,3 +262,140 @@ class DashboardOut(BaseModel):
     name: str
     position: int
     widgets: list[WidgetOut]
+
+
+# ---------- Workouts, Routen, Aktivitätsringe, EKG ----------
+class WorkoutStatIn(BaseModel):
+    type: str = Field(max_length=96)
+    sum: float | None = None
+    avg: float | None = None
+    min: float | None = None
+    max: float | None = None
+    unit: str | None = Field(default=None, max_length=32)
+
+
+class WorkoutIn(BaseModel):
+    hk_uuid: uuid.UUID
+    activity_type: int
+    activity_name: str = Field(max_length=64)
+    start: datetime
+    end: datetime
+    duration_s: float = Field(ge=0)
+    distance_m: float | None = Field(default=None, ge=0)
+    energy_kcal: float | None = Field(default=None, ge=0)
+    elevation_gain_m: float | None = None
+    avg_hr: float | None = None
+    max_hr: float | None = None
+    indoor: bool | None = None
+    source_name: str | None = Field(default=None, max_length=120)
+    source_device: str | None = Field(default=None, max_length=120)
+    metadata: dict[str, str | int | float | bool] | None = None
+    statistics: list[WorkoutStatIn] = Field(default_factory=list, max_length=60)
+
+
+class WorkoutBatchIn(BaseModel):
+    batch_id: uuid.UUID
+    device_id: uuid.UUID
+    workouts: list[WorkoutIn] = Field(default_factory=list, max_length=200)
+    deleted_uuids: list[uuid.UUID] = Field(default_factory=list, max_length=5000)
+    anchor: str | None = Field(default=None, max_length=100_000)
+    history_complete: bool = False
+
+
+class RoutePointIn(BaseModel):
+    t: datetime
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+    alt: float | None = None
+    h_acc: float | None = None
+    v_acc: float | None = None
+    speed: float | None = None
+    course: float | None = None
+
+
+class RouteChunkIn(BaseModel):
+    device_id: uuid.UUID
+    offset: int = Field(ge=0)
+    points: list[RoutePointIn] = Field(max_length=5000)
+
+
+class ActivitySummaryIn(BaseModel):
+    day: date
+    active_energy_kcal: float | None = None
+    active_energy_goal: float | None = None
+    exercise_min: float | None = None
+    exercise_goal: float | None = None
+    stand_hours: float | None = None
+    stand_goal: float | None = None
+
+
+class ActivityBatchIn(BaseModel):
+    batch_id: uuid.UUID
+    device_id: uuid.UUID
+    summaries: list[ActivitySummaryIn] = Field(default_factory=list, max_length=2000)
+    anchor: str | None = Field(default=None, max_length=100_000)
+    history_complete: bool = False
+
+
+class EcgIn(BaseModel):
+    hk_uuid: uuid.UUID
+    start: datetime
+    sampling_frequency: float | None = None
+    classification: str | None = Field(default=None, max_length=64)
+    average_hr: float | None = None
+    symptoms: list[str] = Field(default_factory=list, max_length=20)
+    voltages_uv: list[float] | None = Field(default=None, max_length=40_000)
+
+
+class EcgBatchIn(BaseModel):
+    batch_id: uuid.UUID
+    device_id: uuid.UUID
+    records: list[EcgIn] = Field(default_factory=list, max_length=50)
+    deleted_uuids: list[uuid.UUID] = Field(default_factory=list, max_length=500)
+    anchor: str | None = Field(default=None, max_length=100_000)
+    history_complete: bool = False
+
+
+# ---------- Auswertungen ----------
+class WorkoutSummary(ORM):
+    id: uuid.UUID
+    activity_type: int
+    activity_name: str
+    start_at: datetime
+    end_at: datetime
+    duration_s: float
+    distance_m: float | None
+    energy_kcal: float | None
+    elevation_gain_m: float | None
+    avg_hr: float | None
+    max_hr: float | None
+    indoor: bool | None
+    source_name: str | None
+    has_route: bool
+
+
+class ZoneOut(BaseModel):
+    zone: int
+    label: str
+    from_bpm: int
+    to_bpm: int | None
+    seconds: float
+
+
+class WorkoutStatOut(ORM):
+    stat_type: str
+    sum: float | None
+    avg: float | None
+    min: float | None
+    max: float | None
+    unit: str | None
+
+
+class WorkoutDetail(WorkoutSummary):
+    statistics: list[WorkoutStatOut]
+    zones: list[ZoneOut]
+    max_hr_setting: int
+
+
+class PreferencesIn(BaseModel):
+    max_hr: int | None = Field(default=None, ge=100, le=240)

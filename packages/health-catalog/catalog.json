@@ -2303,7 +2303,7 @@
     "de": "Workouts",
     "en": "Workouts"
    },
-   "note": "Workout-Adapter (Phase 4)"
+   "note": "Workout-Adapter: Workouts mit Statistiken"
   },
   {
    "id": "HKWorkoutRoute",
@@ -2317,7 +2317,7 @@
     "de": "GPS-Routen",
     "en": "GPS routes"
    },
-   "note": "Routen-Adapter (Phase 4); besonders sensibel"
+   "note": "Routen-Adapter; besonders sensibel, nie automatisch freigegeben"
   },
   {
    "id": "HKElectrocardiogramType",
@@ -2331,35 +2331,7 @@
     "de": "EKG",
     "en": "Electrocardiograms"
    },
-   "note": "Spezial-Adapter (Phase 4)"
-  },
-  {
-   "id": "HKDataTypeIdentifierHeartbeatSeries",
-   "kind": "series",
-   "group": "heart",
-   "unit": null,
-   "aggregation": "none",
-   "sync": "adapter",
-   "sensitive": false,
-   "name": {
-    "de": "Herzschlagserien",
-    "en": "Heartbeat series"
-   },
-   "note": "Spezial-Adapter (Phase 4)"
-  },
-  {
-   "id": "HKAudiogramSampleType",
-   "kind": "audiogram",
-   "group": "audio",
-   "unit": null,
-   "aggregation": "none",
-   "sync": "adapter",
-   "sensitive": false,
-   "name": {
-    "de": "Audiogramme",
-    "en": "Audiograms"
-   },
-   "note": "Spezial-Adapter (Phase 4)"
+   "note": "EKG-Adapter inkl. Spannungsverlauf; sensibel, keine Diagnose"
   },
   {
    "id": "HKActivitySummaryType",
@@ -2373,7 +2345,35 @@
     "de": "Aktivitätsringe (Tageszusammenfassung)",
     "en": "Activity summaries"
    },
-   "note": "Wird als Tageszusammenfassung übertragen (Phase 4)"
+   "note": "Tageszusammenfassung der Ringe"
+  },
+  {
+   "id": "HKDataTypeIdentifierHeartbeatSeries",
+   "kind": "series",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "unsupported",
+   "sensitive": false,
+   "name": {
+    "de": "Herzschlagserien",
+    "en": "Heartbeat series"
+   },
+   "note": "In Version 1 nicht unterstützt; bleibt in Apple Health"
+  },
+  {
+   "id": "HKAudiogramSampleType",
+   "kind": "audiogram",
+   "group": "audio",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "unsupported",
+   "sensitive": false,
+   "name": {
+    "de": "Audiogramme",
+    "en": "Audiograms"
+   },
+   "note": "In Version 1 nicht unterstützt; bleibt in Apple Health"
   },
   {
    "id": "HKStateOfMindType",
@@ -2381,13 +2381,13 @@
    "group": "mindfulness",
    "unit": null,
    "aggregation": "none",
-   "sync": "adapter",
+   "sync": "unsupported",
    "sensitive": true,
    "name": {
     "de": "Gemütszustand",
     "en": "State of mind"
    },
-   "note": "Spezial-Adapter (Phase 4); sensibel"
+   "note": "In Version 1 nicht unterstützt; sensibel, bleibt in Apple Health"
   },
   {
    "id": "HKClinicalTypeIdentifierAllergyRecord",
@@ -2493,13 +2493,13 @@
    "group": "profile",
    "unit": null,
    "aggregation": "none",
-   "sync": "adapter",
+   "sync": "unsupported",
    "sensitive": false,
    "name": {
     "de": "Geburtsdatum",
     "en": "Date of birth"
    },
-   "note": "Eigenschaft; nicht per Anchored Query abfragbar (Phase 4)"
+   "note": "Eigenschaft; wird nicht übertragen"
   },
   {
    "id": "HKCharacteristicTypeIdentifierBiologicalSex",
@@ -2507,13 +2507,13 @@
    "group": "profile",
    "unit": null,
    "aggregation": "none",
-   "sync": "adapter",
+   "sync": "unsupported",
    "sensitive": false,
    "name": {
     "de": "Biologisches Geschlecht",
     "en": "Biological sex"
    },
-   "note": "Eigenschaft (Phase 4)"
+   "note": "Eigenschaft; wird nicht übertragen"
   },
   {
    "id": "HKCharacteristicTypeIdentifierBloodType",
@@ -2521,13 +2521,13 @@
    "group": "profile",
    "unit": null,
    "aggregation": "none",
-   "sync": "adapter",
+   "sync": "unsupported",
    "sensitive": false,
    "name": {
     "de": "Blutgruppe",
     "en": "Blood type"
    },
-   "note": "Eigenschaft (Phase 4)"
+   "note": "Eigenschaft; wird nicht übertragen"
   },
   {
    "id": "HKCharacteristicTypeIdentifierFitzpatrickSkinType",
@@ -2535,13 +2535,13 @@
    "group": "profile",
    "unit": null,
    "aggregation": "none",
-   "sync": "adapter",
+   "sync": "unsupported",
    "sensitive": false,
    "name": {
     "de": "Hauttyp",
     "en": "Skin type"
    },
-   "note": "Eigenschaft (Phase 4)"
+   "note": "Eigenschaft; wird nicht übertragen"
   },
   {
    "id": "HKCharacteristicTypeIdentifierWheelchairUse",
@@ -2549,13 +2549,13 @@
    "group": "profile",
    "unit": null,
    "aggregation": "none",
-   "sync": "adapter",
+   "sync": "unsupported",
    "sensitive": false,
    "name": {
     "de": "Rollstuhlnutzung",
     "en": "Wheelchair use"
    },
-   "note": "Eigenschaft (Phase 4)"
+   "note": "Eigenschaft; wird nicht übertragen"
   }
  ]
 }

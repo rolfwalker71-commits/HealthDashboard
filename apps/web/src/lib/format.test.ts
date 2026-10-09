@@ -21,6 +21,10 @@ describe("Formatierung (Schweiz)", () => {
   it("formatiert Zahlen nach Schweizer Konvention", () => {
     expect(formatNumber(1234567.891, 1)).toBe("1’234’567.9");
     expect(formatNumber(0.5, 2)).toBe("0.5");
+    expect(formatNumber(1000, 0)).toBe("1\u2019000");
+    expect(formatNumber(-1234.56, 1)).toBe("-1\u2019234.6");
+    expect(formatNumber(12, 2)).toBe("12");
+    expect(formatNumber(-0.001, 1)).toBe("0");
   });
   it("formatiert Dauern", () => {
     expect(formatDuration(45 * 60)).toBe("45 min");

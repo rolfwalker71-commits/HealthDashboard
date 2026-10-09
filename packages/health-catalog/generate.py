@@ -187,13 +187,13 @@ SYMPTOMS = [
 ]
 # Spezialtypen: (Identifikator, Art, Gruppe, Richtlinie, Name de, Name en, Hinweis)
 SPECIAL = [
-    ("HKWorkoutType", "workout", "workout", "adapter", "Workouts", "Workouts", "Workout-Adapter (Phase 4)"),
-    ("HKWorkoutRoute", "route", "workout", "adapter", "GPS-Routen", "GPS routes", "Routen-Adapter (Phase 4); besonders sensibel"),
-    ("HKElectrocardiogramType", "ecg", "heart", "adapter", "EKG", "Electrocardiograms", "Spezial-Adapter (Phase 4)"),
-    ("HKDataTypeIdentifierHeartbeatSeries", "series", "heart", "adapter", "Herzschlagserien", "Heartbeat series", "Spezial-Adapter (Phase 4)"),
-    ("HKAudiogramSampleType", "audiogram", "audio", "adapter", "Audiogramme", "Audiograms", "Spezial-Adapter (Phase 4)"),
-    ("HKActivitySummaryType", "activity_summary", "activity", "adapter", "Aktivitätsringe (Tageszusammenfassung)", "Activity summaries", "Wird als Tageszusammenfassung übertragen (Phase 4)"),
-    ("HKStateOfMindType", "state_of_mind", "mindfulness", "adapter", "Gemütszustand", "State of mind", "Spezial-Adapter (Phase 4); sensibel"),
+    ("HKWorkoutType", "workout", "workout", "adapter", "Workouts", "Workouts", "Workout-Adapter: Workouts mit Statistiken"),
+    ("HKWorkoutRoute", "route", "workout", "adapter", "GPS-Routen", "GPS routes", "Routen-Adapter; besonders sensibel, nie automatisch freigegeben"),
+    ("HKElectrocardiogramType", "ecg", "heart", "adapter", "EKG", "Electrocardiograms", "EKG-Adapter inkl. Spannungsverlauf; sensibel, keine Diagnose"),
+    ("HKActivitySummaryType", "activity_summary", "activity", "adapter", "Aktivitätsringe (Tageszusammenfassung)", "Activity summaries", "Tageszusammenfassung der Ringe"),
+    ("HKDataTypeIdentifierHeartbeatSeries", "series", "heart", "unsupported", "Herzschlagserien", "Heartbeat series", "In Version 1 nicht unterstützt; bleibt in Apple Health"),
+    ("HKAudiogramSampleType", "audiogram", "audio", "unsupported", "Audiogramme", "Audiograms", "In Version 1 nicht unterstützt; bleibt in Apple Health"),
+    ("HKStateOfMindType", "state_of_mind", "mindfulness", "unsupported", "Gemütszustand", "State of mind", "In Version 1 nicht unterstützt; sensibel, bleibt in Apple Health"),
     ("HKClinicalTypeIdentifierAllergyRecord", "clinical", "clinical", "local_only", "Klinische Daten: Allergien", "Clinical: allergies", "Bleibt lokal; Übertragung nur nach rechtlicher Prüfung"),
     ("HKClinicalTypeIdentifierConditionRecord", "clinical", "clinical", "local_only", "Klinische Daten: Diagnosen", "Clinical: conditions", "Bleibt lokal"),
     ("HKClinicalTypeIdentifierImmunizationRecord", "clinical", "clinical", "local_only", "Klinische Daten: Impfungen", "Clinical: immunizations", "Bleibt lokal"),
@@ -201,11 +201,11 @@ SPECIAL = [
     ("HKClinicalTypeIdentifierMedicationRecord", "clinical", "clinical", "local_only", "Klinische Daten: Medikamente", "Clinical: medications", "Bleibt lokal"),
     ("HKClinicalTypeIdentifierProcedureRecord", "clinical", "clinical", "local_only", "Klinische Daten: Eingriffe", "Clinical: procedures", "Bleibt lokal"),
     ("HKClinicalTypeIdentifierVitalSignRecord", "clinical", "clinical", "local_only", "Klinische Daten: Vitalwerte", "Clinical: vital signs", "Bleibt lokal"),
-    ("HKCharacteristicTypeIdentifierDateOfBirth", "characteristic", "profile", "adapter", "Geburtsdatum", "Date of birth", "Eigenschaft; nicht per Anchored Query abfragbar (Phase 4)"),
-    ("HKCharacteristicTypeIdentifierBiologicalSex", "characteristic", "profile", "adapter", "Biologisches Geschlecht", "Biological sex", "Eigenschaft (Phase 4)"),
-    ("HKCharacteristicTypeIdentifierBloodType", "characteristic", "profile", "adapter", "Blutgruppe", "Blood type", "Eigenschaft (Phase 4)"),
-    ("HKCharacteristicTypeIdentifierFitzpatrickSkinType", "characteristic", "profile", "adapter", "Hauttyp", "Skin type", "Eigenschaft (Phase 4)"),
-    ("HKCharacteristicTypeIdentifierWheelchairUse", "characteristic", "profile", "adapter", "Rollstuhlnutzung", "Wheelchair use", "Eigenschaft (Phase 4)"),
+    ("HKCharacteristicTypeIdentifierDateOfBirth", "characteristic", "profile", "unsupported", "Geburtsdatum", "Date of birth", "Eigenschaft; wird nicht übertragen"),
+    ("HKCharacteristicTypeIdentifierBiologicalSex", "characteristic", "profile", "unsupported", "Biologisches Geschlecht", "Biological sex", "Eigenschaft; wird nicht übertragen"),
+    ("HKCharacteristicTypeIdentifierBloodType", "characteristic", "profile", "unsupported", "Blutgruppe", "Blood type", "Eigenschaft; wird nicht übertragen"),
+    ("HKCharacteristicTypeIdentifierFitzpatrickSkinType", "characteristic", "profile", "unsupported", "Hauttyp", "Skin type", "Eigenschaft; wird nicht übertragen"),
+    ("HKCharacteristicTypeIdentifierWheelchairUse", "characteristic", "profile", "unsupported", "Rollstuhlnutzung", "Wheelchair use", "Eigenschaft; wird nicht übertragen"),
 ]
 SENSITIVE_GROUPS = {"reproductive", "symptoms", "clinical", "mindfulness"}
 

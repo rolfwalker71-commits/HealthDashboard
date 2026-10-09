@@ -281,6 +281,105 @@ class DashboardWidget(Base):
     __table_args__ = (Index("ix_dashboard_widgets_dashboard_id", "dashboard_id"),)
 
 
+class Workout(Base):
+    __tablename__ = "workouts"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    hk_uuid: Mapped[uuid.UUID] = mapped_column(Uuid)
+    activity_type: Mapped[int] = mapped_column(Integer)
+    activity_name: Mapped[str] = mapped_column(String(64))
+    start_at: Mapped[datetime] = _ts()
+    end_at: Mapped[datetime] = _ts()
+    duration_s: Mapped[float] = mapped_column(Float)
+    distance_m: Mapped[float | None] = mapped_column(Float, nullable=True)
+    energy_kcal: Mapped[float | None] = mapped_column(Float, nullable=True)
+    elevation_gain_m: Mapped[float | None] = mapped_column(Float, nullable=True)
+    avg_hr: Mapped[float | None] = mapped_column(Float, nullable=True)
+    max_hr: Mapped[float | None] = mapped_column(Float, nullable=True)
+    indoor: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    source_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    source_device: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    workout_metadata: Mapped[dict[str, Any] | None] = mapped_column("metadata", JSON, nullable=True)
+    has_route: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = _ts(default=utcnow)
+    __table_args__ = (
+        UniqueConstraint("user_id", "hk_uuid", name="uq_workouts_user_hk"),
+        Index("ix_workouts_user_start", "user_id", "start_at"),
+    )
+
+
+class WorkoutStatistic(Base):
+    __tablename__ = "workout_statistics"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    workout_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workouts.id", ondelete="CASCADE"))
+    stat_type: Mapped[str] = mapped_column(String(96))
+    sum: Mapped[float | None] = mapped_column(Float, nullable=True)
+    avg: Mapped[float | None] = mapped_column(Float, nullable=True)
+    min: Mapped[float | None] = mapped_column(Float, nullable=True)
+    max: Mapped[float | None] = mapped_column(Float, nullable=True)
+    unit: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    __table_args__ = (Index("ix_workout_statistics_workout_id", "workout_id"),)
+
+
+class WorkoutRoute(Base):
+    """GPS-Route eines Workouts. Besonders sensibel: nie automatisch freigegeben."""
+
+    __tablename__ = "workout_routes"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    workout_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workouts.id", ondelete="CASCADE"), unique=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    point_count: Mapped[int] = mapped_column(Integer, default=0)
+    __table_args__ = (Index("ix_workout_routes_user_id", "user_id"),)
+
+
+class RoutePoint(Base):
+    __tablename__ = "route_points"
+    route_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workout_routes.id", ondelete="CASCADE"), primary_key=True)
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True)
+    t: Mapped[datetime] = _ts()
+    lat: Mapped[float] = mapped_column(Float)
+    lon: Mapped[float] = mapped_column(Float)
+    alt: Mapped[float | None] = mapped_column(Float, nullable=True)
+    h_acc: Mapped[float | None] = mapped_column(Float, nullable=True)
+    v_acc: Mapped[float | None] = mapped_column(Float, nullable=True)
+    speed: Mapped[float | None] = mapped_column(Float, nullable=True)
+    course: Mapped[float | None] = mapped_column(Float, nullable=True)
+
+
+class ActivitySummary(Base):
+    __tablename__ = "activity_summaries"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    day: Mapped[date] = mapped_column(Date)
+    active_energy_kcal: Mapped[float | None] = mapped_column(Float, nullable=True)
+    active_energy_goal: Mapped[float | None] = mapped_column(Float, nullable=True)
+    exercise_min: Mapped[float | None] = mapped_column(Float, nullable=True)
+    exercise_goal: Mapped[float | None] = mapped_column(Float, nullable=True)
+    stand_hours: Mapped[float | None] = mapped_column(Float, nullable=True)
+    stand_goal: Mapped[float | None] = mapped_column(Float, nullable=True)
+    __table_args__ = (UniqueConstraint("user_id", "day", name="uq_activity_summaries_user_day"),)
+
+
+class EcgRecord(Base):
+    __tablename__ = "ecg_records"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    hk_uuid: Mapped[uuid.UUID] = mapped_column(Uuid)
+    start_at: Mapped[datetime] = _ts()
+    sampling_frequency: Mapped[float | None] = mapped_column(Float, nullable=True)
+    classification: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    average_hr: Mapped[float | None] = mapped_column(Float, nullable=True)
+    symptoms: Mapped[list[Any] | None] = mapped_column(JSON, nullable=True)
+    voltages_uv: Mapped[list[Any] | None] = mapped_column(JSON, nullable=True)
+    __table_args__ = (UniqueConstraint("user_id", "hk_uuid", name="uq_ecg_records_user_hk"),)
+
+
+class UserPreference(Base):
+    __tablename__ = "user_preferences"
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    data: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+
 def as_utc(dt: datetime) -> datetime:
     """SQLite liefert naive Zeitstempel; intern ist alles UTC."""
     return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
