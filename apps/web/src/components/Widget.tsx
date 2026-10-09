@@ -8,6 +8,7 @@ import { formatDate, formatDay, formatDuration, formatNumber, isoDay } from "../
 import { formatPace, sportIcon } from "../lib/sport";
 import type { Ring, SleepOverview, WorkoutSummary } from "../lib/types";
 import { MetricChart } from "./MetricChart";
+import { GoalWidget } from "./reports/GoalWidget";
 import { Card, Empty, ErrorBox, Spinner } from "./ui";
 import { defaultStat, formatValue, type Stat } from "../lib/catalog";
 import { formatDateTime } from "../lib/format";
@@ -16,13 +17,14 @@ import { defaultBucket, rangeToDates, type Bucket, type RangeKey } from "../lib/
 import { useCatalogMap, useLatest, useSeries } from "../lib/queries";
 import type { Series, Widget } from "../lib/types";
 
-export const WIDGET_KINDS: Widget["kind"][] = ["bar", "trend", "number", "activity_rings", "sleep", "workouts"];
+export const WIDGET_KINDS: Widget["kind"][] = ["bar", "trend", "number", "activity_rings", "sleep", "workouts", "goal"];
 export const NEEDS_METRIC = (k: Widget["kind"]) => k === "bar" || k === "trend" || k === "number";
 
 export function widgetTitle(w: Widget, name: (id: string) => string): string {
   if (!w.title && w.kind === "activity_rings") return "Aktivitätsringe";
   if (!w.title && w.kind === "sleep") return "Schlaf";
   if (!w.title && w.kind === "workouts") return "Workouts";
+  if (!w.title && w.kind === "goal") return "Ziel";
   return w.title || (typeof w.config.type === "string" ? name(w.config.type) : w.kind);
 }
 
@@ -34,7 +36,7 @@ export function WidgetCard({ widget, timeZone }: { widget: Widget; timeZone: str
   const stat = (widget.config.stat as Stat | undefined) ?? defaultStat(spec);
   const range = (widget.config.range as RangeKey | undefined) ?? "30d";
   const bucket = (widget.config.bucket as Bucket | undefined) ?? defaultBucket(range);
-  const title = widgetTitle(widget, name);
+  const title = widget.kind === "goal" && !widget.title ? t("widget.kind.goal") : widgetTitle(widget, name);
 
   return (
     <Card className="flex h-full min-h-40 flex-col gap-2">
@@ -52,7 +54,8 @@ export function WidgetCard({ widget, timeZone }: { widget: Widget; timeZone: str
       {widget.kind === "activity_rings" && <RingsBody />}
       {widget.kind === "sleep" && <SleepBody />}
       {widget.kind === "workouts" && <WorkoutsBody timeZone={timeZone} />}
-      {!["number", "trend", "bar", "activity_rings", "sleep", "workouts"].includes(widget.kind) && <Empty>{t("widget.unavailable")}</Empty>}
+      {widget.kind === "goal" && <GoalWidget goalId={String(widget.config.goal_id ?? "")} />}
+      {!["number", "trend", "bar", "activity_rings", "sleep", "workouts", "goal"].includes(widget.kind) && <Empty>{t("widget.unavailable")}</Empty>}
     </Card>
   );
 }
