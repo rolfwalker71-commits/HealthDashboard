@@ -2,7 +2,7 @@
 
 Der Export ist generisch: Er folgt den Fremdschlüsseln von `users` aus und enthält damit auch Tabellen späterer
 Phasen automatisch. Geheimnisse (Passwort-Hashes, Token-Hashes, API-Schlüssel, Push-Schlüssel) werden nie exportiert."""
-import io
+import asyncio
 import json
 import logging
 import tempfile
@@ -72,15 +72,18 @@ async def build_export(db: AsyncSession, user: User) -> tuple[Path, dict[str, in
         for t in exportable_tables():
             cond = _owned_filter(t, user.id, tables)
             cols = [c for c in t.c if c.name not in SECRET_COLUMNS]
-            buf = io.StringIO()
+            names = [c.name for c in cols]
             n = 0
+            out = None  # Datei im ZIP wird erst beim ersten Datensatz angelegt (keine leeren Tabellen)
             result = await db.stream(select(*cols).where(cond).execution_options(yield_per=2000))
-            async for row in result:
-                buf.write(json.dumps(dict(zip([c.name for c in cols], row, strict=True)), default=_json_default, ensure_ascii=False))
-                buf.write("\n")
-                n += 1
-            if n:
-                z.writestr(f"{t.name}.jsonl", buf.getvalue())
+            async for chunk in result.partitions(2000):
+                if out is None:
+                    out = z.open(f"{t.name}.jsonl", "w", force_zip64=True)
+                out.write("".join(json.dumps(dict(zip(names, row, strict=True)), default=_json_default, ensure_ascii=False) + "\n" for row in chunk).encode())
+                n += len(chunk)
+                await asyncio.sleep(0)  # andere Anfragen nicht blockieren
+            if out is not None:
+                out.close()
                 counts[t.name] = n
         manifest = {"exported_at": datetime.now(UTC).isoformat(), "user_id": str(user.id), "app_version": __version__, "tables": counts}
         z.writestr("manifest.json", json.dumps(manifest, indent=2, ensure_ascii=False))
