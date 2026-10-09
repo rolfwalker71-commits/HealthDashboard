@@ -27,7 +27,7 @@ def client_ip(request: Request) -> str | None:
 def validate_password(password: str, settings: Settings) -> None:
     if len(password) < settings.password_min_length:
         raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
             f"Das Passwort muss mindestens {settings.password_min_length} Zeichen lang sein.",
         )
 
