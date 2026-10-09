@@ -2,7 +2,7 @@
 
 **Architektur-Nachtrag 09.10.2026 übernommen:** Native iOS-App = HealthKit (schlank), Web-PWA = alle Analysen. Siehe DECISIONS 12–15.
 
-Stand: 09.10.2026 (Phase 5 abgeschlossen, Phase 6 in Arbeit)
+Stand: 09.10.2026 (Phase 5 und 6 abgeschlossen, CI komplett grün (Lauf #24))
 
 ## Phase 5 – KI, Berichte, Benachrichtigungen, Ziele, Freigaben (abgeschlossen)
 
@@ -50,4 +50,4 @@ Erledigt und in CI verifiziert (Lauf #7, 09.10.2026):
 Offen: Lockfile für Python-Abhängigkeiten, Backup-Skript (Phase 6), Web-Image ist nur Platzhalter bis Phase 3.
 
 ## Nächster Schritt
-Phase 6: CI-Läufe (`test-backup`, `smoke-deploy`) grün bekommen, danach Tag `v1.0.0`. Danach Deployment auf dem echten Proxmox-LXC und Test mit einem echten iPhone.
+Tag `v1.0.0` gesetzt. Jetzt Deployment auf dem echten Proxmox-LXC und Test mit einem echten iPhone.
