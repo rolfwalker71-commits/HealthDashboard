@@ -14,6 +14,8 @@ public enum SyncOutcome: Sendable, Equatable {
     case notAuthenticated
     case offline
     case cancelled
+    /// Die Health-Datenbank ist gesperrt (iPhone gesperrt): kein Fehler, der nächste Auslöser versucht es erneut.
+    case deferred
 }
 
 /// Momentaufnahme für die Oberfläche.
@@ -136,6 +138,8 @@ public actor SyncEngine {
                     throw error
                 } catch is CancellationError {
                     throw CancellationError()
+                } catch where Self.isDatabaseLocked(error) {
+                    throw DatabaseLocked()
                 } catch {
                     failures += 1
                     let message = Self.message(for: error)
@@ -145,6 +149,8 @@ public actor SyncEngine {
             }
         } catch is CancellationError {
             outcome = .cancelled
+        } catch is DatabaseLocked {
+            outcome = .deferred
         } catch APIError.unauthorized {
             try? await store.recordError(type: nil, message: "unauthorized")
             outcome = .notAuthenticated
@@ -174,7 +180,7 @@ public actor SyncEngine {
                 let seconds = min(60.0 * pow(2.0, Double(min($0.consecutiveFailures - 1, 6))), 3600)
                 $0.backoffUntil = date.addingTimeInterval(seconds)
             }
-        case .cancelled, .notAuthenticated, .skippedBackoff:
+        case .cancelled, .notAuthenticated, .skippedBackoff, .deferred:
             break
         }
     }
@@ -311,6 +317,14 @@ public actor SyncEngine {
     }
 
     /// Technische Meldung ohne Nutzdaten.
+    private struct DatabaseLocked: Error {}
+
+    /// `HKError.errorDatabaseInaccessible` (6): Health ist bei gesperrtem Gerät nicht lesbar.
+    static func isDatabaseLocked(_ error: Error) -> Bool {
+        let ns = error as NSError
+        return ns.domain == "com.apple.healthkit" && ns.code == 6
+    }
+
     private static func message(for error: Error) -> String {
         if let api = error as? APIError { return "upload: \(api.technicalMessage)" }
         let ns = error as NSError

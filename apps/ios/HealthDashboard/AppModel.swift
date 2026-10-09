@@ -97,6 +97,10 @@ final class AppModel {
             supportedIDs = Set(await healthKit.supportedTypes(in: catalog).map(\.id))
             await refreshRequestState()
         }
+        // Nach dem Entsperren ist die Health-Datenbank wieder lesbar: ein zurückgestellter Sync läuft dann nach.
+        NotificationCenter.default.addObserver(forName: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil, queue: .main) { _ in
+            Task { @MainActor in await AppModel.shared.sync(.foreground) }
+        }
         guard credentials != nil else { return }
         configureSession()
         startObserving()
@@ -168,7 +172,7 @@ final class AppModel {
         case .completed, .completedWithErrors: reachability = .reachable
         case .offline: reachability = .unreachable
         case .notAuthenticated: authLost()
-        case .cancelled, .skippedBackoff: break
+        case .cancelled, .skippedBackoff, .deferred: break
         }
         await refreshSnapshot()
         await evaluateAlerts()

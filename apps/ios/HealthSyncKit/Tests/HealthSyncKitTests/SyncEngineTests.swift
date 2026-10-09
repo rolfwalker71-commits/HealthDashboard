@@ -143,6 +143,17 @@ struct SyncEngineTests {
         #expect(await engine.run(trigger: .manual) == .completed)
     }
 
+    @Test func lockedHealthDatabaseDefersWithoutErrorOrBackoff() async throws {
+        let (engine, store, _, source, _) = try make(samples: 1, pageSize: 5)
+        await source.setFailNext(NSError(domain: "com.apple.healthkit", code: 6))
+        #expect(await engine.run(trigger: .launch) == .deferred)
+        let meta = await store.meta()
+        #expect(meta.backoffUntil == nil)
+        #expect(meta.consecutiveFailures == 0)
+        #expect(meta.lastError == nil)
+        #expect(await engine.run(trigger: .foreground) == .completed)
+    }
+
     @Test func unauthorizedStopsRun() async throws {
         let (engine, _, api, _, _) = try make(samples: 1, pageSize: 5)
         await api.queueFailures([.unauthorized])
