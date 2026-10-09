@@ -1,6 +1,6 @@
 # Tests
 
-Stand: 09.10.2026. Lokal ausgeführt (Python 3.13 per uv): 209 Backend-Tests bestanden, 4 übersprungen (SQLite; die PostgreSQL-Tests laufen mit `TEST_DATABASE_URL` ebenfalls grün, inklusive RLS), Ruff; 68 Web-Unit-Tests, 70 Web-E2E-Läufe (35 Tests je Desktop und iPhone-Ansicht, Playwright, mit stabil laufendem Vorschau-Server); 93 Swift-Tests (`swift test`), Simulator-Build. In GitHub Actions läuft zusätzlich PostgreSQL und der Image-Scan.
+Stand: 09.10.2026. Lokal ausgeführt (Python 3.13 per uv): 219 Backend-Tests bestanden, 5 übersprungen (SQLite; PostgreSQL 17 mit RLS: 224 bestanden), Ruff; 78 Web-Unit-Tests, 86 Web-E2E-Läufe (43 Tests je Desktop und iPhone-Ansicht, Playwright, mit stabil laufendem Vorschau-Server); 99 Swift-Tests (`swift test`), Simulator-Build.
 
 | Bereich | Wo | Status |
 |---|---|---|

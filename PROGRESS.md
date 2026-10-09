@@ -10,6 +10,13 @@ Verifiziert lokal am 09.10.2026: KI-Gateway (OpenAI, Anthropic, Ollama) mit Agen
 
 Nicht getestet: echte KI-Anbieter, Web Push auf einem echten iPhone, Apple Karten mit echtem Schlüssel.
 
+## Ausbau nach v1.0.0 (09.10.2026)
+
+- **Design:** Grafana-artige Oberfläche, Farbkonzept je Gesundheitsbereich (`apps/web/src/lib/colors.ts`), Zahlen in Dosis ExtraBold (lokal eingebunden), weiche monotone Kurven, Skelett-Lader, Kartenhöhe 60 % des Fensters.
+- **Neue Funktionen:** Tagesform (0–100 gegen den eigenen 28-Tage-Schnitt), Wochenrückblick (Karte und Mitteilung montags ab 07:00), Vergleich mit der Vorperiode und globaler Zeitraum im Dashboard, Dashboard-Vorlagen, Kalender-Heatmap, Richtwertbänder und Ausreisser-Markierung, Notizen/Ereignisse in Diagrammen, Trainingsbelastung (Schätzung), automatisch gefundene Zusammenhänge, Familienübersicht, KI-Schnellfragen, CSV-Export je Messgrösse. Doku: `docs/INSIGHTS.md`.
+- **iOS:** Onboarding in drei Schritten, Home-Bildschirm-Widget (nur Status, keine Gesundheitswerte), korrigierte Mitteilung bei ausbleibendem Sync (48 h), Sync erst nach der Health-Freigabe, gesperrte Health-Datenbank (HKError 6) wird zurückgestellt.
+- **Nicht umgesetzt:** Apple-Watch-Komplikation (braucht eigenes watchOS-Target und eigene App-ID, ohne Gerät nicht prüfbar), Teilen-Link für Berichte (sicherheitsrelevant), 2FA/Passkeys und Offsite-Backup (vom Nutzer zurückgestellt).
+
 ## Phase 3 – Web-PWA (abgeschlossen)
 
 Verifiziert am 09.10.2026: React/Vite/Tailwind-PWA mit Anmeldung (Refresh-Token als HttpOnly-Cookie, Access-Token nur im Arbeitsspeicher), konfigurierbarem Dashboard (Widgets hinzufügen, entfernen, per Ziehen sortieren, Grösse ändern, mehrere Dashboards), Gesundheitsdaten (Liste, Detail, Statistik), Einstellungen (Profil, Geräte, Synchronisation, Sicherheit, Datenschutz, Administration), Dark/Light, de-CH/en, mobiler Tab-Leiste und Desktop-Seitenleiste, Offline-Hinweis, Update-Erkennung und optionalem Offline-Speicher (Opt-in, bei Abmeldung gelöscht). Service Worker cached nur statische Dateien, nie `/api`.

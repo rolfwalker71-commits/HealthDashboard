@@ -32,3 +32,9 @@
 | 28 | KI standardmässig aus; Zustimmung widerrufbar, sensible Daten mit eigener Zustimmung; Werkzeuge fest an den angemeldeten Benutzer gebunden | Datenschutz |
 | 29 | Berichte und Benachrichtigungen ohne E-Mail; Web Push mit VAPID, Schlüssel verschlüsselt in `system_settings` | Kein SMTP in V1 (siehe 6) |
 | 30 | Alembic-Zweige 0005/0006/0007 parallel entwickelt und mit Merge-Revision 0008 vereint | Parallele Arbeit ohne Konflikte |
+| 31 | Tagesform = Mittel der Abweichungen (z-Wert, begrenzt auf ±2) von Ruhepuls, HRV, Schlaf und Schritten gegenüber dem eigenen 28-Tage-Schnitt; Gewichte 30/30/25/15 %, mindestens zwei Werte | Orientierung am eigenen Normalbereich; keine medizinische Aussage, daher immer mit Hinweis |
+| 32 | Trainingsbelastung als grobe Schätzung: Minuten × (Ø-Puls/190)² × 2, ohne Puls Faktor 0,65; Verhältnis 7 Tage / Ø 4 Wochen mit Zonen 0,8 / 1,3 / 1,5 | Kein Zugriff auf individuelle Maximalpuls-Werte; transparent als Schätzung ausgewiesen |
+| 33 | Zusammenhänge nur bei |r| ≥ 0,4, p ≤ 0,05 und mindestens 20 gemeinsamen Tagen; Hinweis «keine Ursache» immer sichtbar | Zufallstreffer vermeiden, Fehlschlüsse vorbeugen |
+| 34 | Notizen/Ereignisse sind nur für die eigene Person sichtbar (keine Freigabe), mit Row-Level-Security | Privatsphäre; Notizen können sensible Hinweise enthalten |
+| 35 | Zahlenschrift Dosis wird lokal mitgeliefert (`@fontsource-variable/dosis`), nicht von Google Fonts geladen | CSP bleibt streng, Offline-Betrieb, keine Datenweitergabe |
+| 36 | iOS-Widget zeigt nur Status (Zeit, Anzahl, Zustand, Fortschritt), geteilt über die App Group `group.ch.rolfwalker.healthsync` | Keine Gesundheitswerte ausserhalb der App |
