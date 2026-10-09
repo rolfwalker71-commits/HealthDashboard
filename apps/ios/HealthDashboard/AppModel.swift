@@ -158,6 +158,11 @@ final class AppModel {
     @discardableResult
     func sync(_ trigger: SyncTrigger) async -> SyncOutcome? {
         guard let engine, isSignedIn, isAllowed(trigger) else { return nil }
+        // Ohne Freigabe in Health scheitert jede Abfrage mit HKError 5 (authorization not determined).
+        if trigger != .manual {
+            if requestState == .unknown { await refreshRequestState() }
+            if requestState == .shouldRequest { return nil }
+        }
         let outcome = await engine.run(trigger: trigger)
         switch outcome {
         case .completed, .completedWithErrors: reachability = .reachable

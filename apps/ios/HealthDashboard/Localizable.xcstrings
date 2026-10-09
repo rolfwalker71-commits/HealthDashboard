@@ -2567,6 +2567,40 @@
           }
         }
       }
+    },
+    "sync.needsAuth": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health access has not been granted yet. Nothing is synchronised until you allow it."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zugriff auf Health wurde noch nicht erteilt. Solange du ihn nicht erlaubst, wird nichts synchronisiert."
+          }
+        }
+      }
+    },
+    "sync.needsAuth.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow access to Health"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff auf Health erlauben"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

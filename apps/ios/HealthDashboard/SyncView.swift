@@ -8,6 +8,7 @@ struct SyncView: View {
     var body: some View {
         NavigationStack {
             List {
+                authorizationSection
                 analyticsSection
                 statusSection
                 importSection
@@ -22,6 +23,16 @@ struct SyncView: View {
     }
 
     // MARK: Abschnitte
+
+    @ViewBuilder private var authorizationSection: some View {
+        if model.requestState == .shouldRequest, model.healthDataAvailable {
+            Section {
+                Text("sync.needsAuth").font(.callout)
+                Button("sync.needsAuth.button") { Task { await model.requestHealthAuthorization() } }
+                    .buttonStyle(.borderedProminent)
+            }
+        }
+    }
 
     private var analyticsSection: some View {
         Section {
