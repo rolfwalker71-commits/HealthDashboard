@@ -10,6 +10,7 @@ on:
       - "apps/web/**"
       - "packages/**"
       - "infrastructure/docker/**"
+      - "infrastructure/backup/**"
       - "infrastructure/nginx/**"
       - "docker-compose.yml"
       - ".github/workflows/docker-build.yml"
@@ -79,8 +80,28 @@ jobs:
       - name: Abhängigkeiten auf bekannte Schwachstellen prüfen
         run: npm audit --omit=dev --audit-level=high
 
+  test-backup:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U test" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Backup- und Restore-Selbsttest (in demselben Image wie in Produktion)
+        run: |
+          docker run --rm --network host \
+            -e PGHOST=localhost -e PGPORT=5432 -e PGUSER=test -e PGPASSWORD=test \
+            -v "$PWD/infrastructure/backup:/scripts:ro" postgres:17-alpine sh /scripts/selftest.sh
+
   build:
-    needs: [test-api, test-web]
+    needs: [test-api, test-web, test-backup]
     runs-on: ubuntu-latest
     permissions:
       contents: read

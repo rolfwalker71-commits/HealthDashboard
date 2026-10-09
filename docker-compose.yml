@@ -17,7 +17,7 @@ x-app-env: &app-env
   HEALTH_MAPKIT_KEY_ID: ${HEALTH_MAPKIT_KEY_ID:-}
   HEALTH_MAPKIT_PRIVATE_KEY: ${HEALTH_MAPKIT_PRIVATE_KEY:-}
   HEALTH_MAPKIT_ORIGIN: ${HEALTH_MAPKIT_ORIGIN:-}
-  HEALTH_DELETION_LEDGER: /backups/deletions.log
+  HEALTH_DELETION_LEDGER: /ledger/deletions.log
   TZ: Europe/Zurich
 
 services:
@@ -65,6 +65,7 @@ services:
     image: ghcr.io/${GHCR_OWNER}/health-api:${IMAGE_TAG:-latest}
     platform: linux/amd64
     environment: *app-env
+    volumes: ["./backups/ledger:/ledger"]  # Löschprotokoll liegt ausserhalb der Datenbank (siehe docs/BACKUP.md)
     networks: [backend]
     depends_on:
       db: { condition: service_healthy }
@@ -79,6 +80,27 @@ services:
     depends_on:
       db: { condition: service_healthy }
       redis: { condition: service_healthy }
+
+  # Tägliche lokale Sicherung (02:30), 90 Tage Aufbewahrung, wöchentlicher Restore-Test. Kein Offsite-Backup.
+  backup:
+    <<: *common
+    image: postgres:17-alpine
+    platform: linux/amd64
+    command: ["sh", "/scripts/backup-loop.sh"]
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      BACKUP_DIR: /backups
+      RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-90}
+      BACKUP_TIME: ${BACKUP_TIME:-0230}
+      TZ: Europe/Zurich
+    volumes:
+      - ./backups:/backups
+      - ./infrastructure/backup:/scripts:ro
+    networks: [backend]
+    depends_on: { db: { condition: service_healthy } }
 
   web:
     <<: *common

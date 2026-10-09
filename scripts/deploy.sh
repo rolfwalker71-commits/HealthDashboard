@@ -10,6 +10,11 @@ C="docker compose"
 STATE=.deploy-state
 mkdir -p "$STATE"
 
+echo "==> Verzeichnisse für Sicherungen vorbereiten"
+mkdir -p backups/dumps backups/ledger
+chmod 700 backups/dumps
+chown 10001:10001 backups/ledger 2>/dev/null || chmod 777 backups/ledger  # API-Benutzer (uid 10001) schreibt das Löschprotokoll
+
 echo "==> Konfiguration prüfen"
 $C config --quiet
 if grep -qE '^\s+build:' docker-compose.yml; then echo "FEHLER: build: in docker-compose.yml"; exit 1; fi
@@ -29,9 +34,10 @@ for i in $(seq 1 30); do
   [ "$i" = 30 ] && { echo "FEHLER: Datenbank wird nicht healthy"; exit 1; }
 done
 
-if [ -z "${SKIP_BACKUP:-}" ] && [ -x infrastructure/backup/backup.sh ]; then
+if [ -z "${SKIP_BACKUP:-}" ]; then
   echo "==> Sicherung vor der Migration"
-  infrastructure/backup/backup.sh pre-deploy
+  $C up -d backup
+  $C exec -T backup sh /scripts/backup.sh pre-deploy
 fi
 
 echo "==> Migrationen ausführen"

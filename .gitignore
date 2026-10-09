@@ -24,3 +24,6 @@ dist/
 # Web
 apps/web/test-results/
 apps/web/playwright-report/
+
+# Lokale Sicherungen (enthalten Gesundheitsdaten!)
+backups/
