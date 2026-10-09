@@ -88,6 +88,7 @@ function Schedules() {
   const [local, setLocal] = useState<Schedule[] | null>(null); // sofortige Anzeige, bis der Server bestätigt hat
   const save = useMutation({
     mutationFn: (schedules: Schedule[]) => api("/reports/schedules", { method: "PUT", body: { schedules } }),
+    onSuccess: (_, schedules) => qc.setQueryData(["reports", "schedules"], { schedules }),
     onSettled: () => { setLocal(null); void qc.invalidateQueries({ queryKey: ["reports", "schedules"] }); },
   });
   if (q.isPending) return <Spinner />;

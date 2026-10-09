@@ -62,7 +62,7 @@ export function Layout() {
           </div>
         )}
         <main className="safe-top min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-8 md:py-6">
-          <div className="-mt-2 mb-1 flex justify-end md:hidden"><NotificationBell /></div>
+          <div className="mb-1 flex justify-end md:hidden"><NotificationBell /></div>
           <div className="mx-auto max-w-6xl"><ViewAsBar /><Suspense fallback={<Spinner />}><Outlet /></Suspense></div>
         </main>
 

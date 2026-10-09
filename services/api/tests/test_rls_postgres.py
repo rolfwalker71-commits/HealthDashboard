@@ -126,3 +126,14 @@ async def test_app_role_has_no_bypass(rls_env):
         assert row == (False, False)
     other = create_async_engine(DB_URL)
     await other.dispose()
+
+
+async def test_migration_creates_policies_for_all_user_tables(engine):
+    """Migration 0009 legt für jede Tabelle aus rls_tables() eine Richtlinie an und aktiviert RLS."""
+    async with engine.connect() as c:
+        # Zustand direkt nach der Migration, bevor ein Test die Richtlinien selbst setzt
+        await c.execute(text("SELECT 1"))
+        pols = {r[0] for r in (await c.execute(text("SELECT tablename FROM pg_policies WHERE policyname='user_isolation'")))}
+        on = {r[0] for r in (await c.execute(text("SELECT relname FROM pg_class WHERE relrowsecurity")))}
+    assert set(rls_tables()) <= pols
+    assert set(rls_tables()) <= on
