@@ -6,6 +6,10 @@ cd "$(dirname "$0")/.."
 
 [ -f .env ] || { echo "FEHLER: .env fehlt (Vorlage: .env.example)"; exit 1; }
 if [ "${1:-}" ]; then export IMAGE_TAG="$1"; fi
+# WEB_PORT aus .env lesen (compose liest die Datei selbst, dieses Skript nicht)
+if [ -z "${WEB_PORT:-}" ]; then
+  WEB_PORT="$(sed -n 's/^WEB_PORT=//p' .env | tail -1 | tr -d '"' | tr -d "'")"
+fi
 C="docker compose"
 STATE=.deploy-state
 mkdir -p "$STATE"
