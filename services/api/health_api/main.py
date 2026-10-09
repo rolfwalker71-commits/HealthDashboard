@@ -1,3 +1,4 @@
+import importlib
 import logging
 from contextlib import asynccontextmanager
 
@@ -12,6 +13,8 @@ from .config import get_settings
 from .db import get_engine, session_maker
 from .ratelimit import RedisRateLimiter
 from .routers import admin, analysis, auth, dashboards, data, config as config_router, me, sleep, special_read, sync, sync_special, workouts
+
+OPTIONAL_ROUTERS = ("ai", "admin_ai", "reports", "notifications", "goals", "push", "sharing")
 
 
 def create_app(limiter=None) -> FastAPI:
@@ -49,6 +52,14 @@ def create_app(limiter=None) -> FastAPI:
             await db.execute(text("SELECT 1"))
         return {"status": "ok", "version": __version__}
 
+    for name in OPTIONAL_ROUTERS:  # Module der Phase 5; fehlt ein Modul, wird es übersprungen
+        try:
+            mod = importlib.import_module(f"health_api.routers.{name}")
+        except ModuleNotFoundError as e:
+            if e.name != f"health_api.routers.{name}":
+                raise
+            continue
+        app.include_router(mod.router, prefix="/api/v1")
     for r in (auth.router, me.router, admin.router, sync.router, sync_special.router, data.router, dashboards.router,
               workouts.router, sleep.router, analysis.router, special_read.router, config_router.router):
         app.include_router(r, prefix="/api/v1")

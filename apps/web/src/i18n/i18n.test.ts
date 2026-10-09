@@ -1,7 +1,9 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import de from "./de.json";
-import en from "./en.json";
+import { loadResources } from "./resources";
+
+const de = loadResources("de");
+const en = loadResources("en");
 
 function flat(o: Record<string, unknown>, p = ""): string[] {
   return Object.entries(o).flatMap(([k, v]) => (typeof v === "object" && v ? flat(v as Record<string, unknown>, `${p}${k}.`) : [`${p}${k}`]));

@@ -39,7 +39,7 @@ async def engine(db_url):
         await conn.run_sync(Base.metadata.drop_all)
         await conn.execute(text("DROP TABLE IF EXISTS alembic_version"))
     import asyncio
-    await asyncio.to_thread(command.upgrade, alembic_config(db_url), "head")
+    await asyncio.to_thread(command.upgrade, alembic_config(db_url), "heads")
     yield eng
     await eng.dispose()
 

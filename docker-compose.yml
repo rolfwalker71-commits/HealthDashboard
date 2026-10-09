@@ -50,7 +50,7 @@ services:
     image: ghcr.io/${GHCR_OWNER}/health-api:${IMAGE_TAG:-latest}
     platform: linux/amd64
     profiles: ["tools"]
-    command: ["alembic", "upgrade", "head"]
+    command: ["alembic", "upgrade", "heads"]
     environment: *app-env
     networks: [backend]
     depends_on: { db: { condition: service_healthy } }

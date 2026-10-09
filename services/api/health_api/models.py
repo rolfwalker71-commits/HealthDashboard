@@ -383,3 +383,8 @@ class UserPreference(Base):
 def as_utc(dt: datetime) -> datetime:
     """SQLite liefert naive Zeitstempel; intern ist alles UTC."""
     return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
+
+
+# Weitere Tabellen liegen in eigenen Modulen; Import hier, damit Base.metadata (Alembic, Tests) alle Tabellen kennt.
+from . import models_ai, models_notify, models_reports, models_share  # noqa: E402,F401
+
