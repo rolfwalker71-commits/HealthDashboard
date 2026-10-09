@@ -1,13 +1,23 @@
 # Tests
 
+Stand: 09.10.2026, GitHub-Actions-Lauf #7 (Commit `3f93062`).
+
 | Bereich | Wo | Status |
 |---|---|---|
-| API: Auth, Einladungen, Sitzungen, Geräte, Rollen, Rate-Limit, Passwort | `services/api/tests/test_auth.py` | Geschrieben, **noch nicht ausgeführt** (läuft in CI) |
-| Migration entspricht Modell | `services/api/tests/test_migrations.py` | Geschrieben, noch nicht ausgeführt |
-| Docker-Build, GHCR-Publishing | `.github/workflows/docker-build.yml` | Noch nicht ausgeführt |
-| Compose-Deployment | manuell auf Proxmox | Offen |
+| API: Auth, Einladungen, Sitzungen, Geräte, Rollen, Rate-Limit, Passwort (25 Tests) | `services/api/tests/test_auth.py` | **Bestanden** in CI auf SQLite und PostgreSQL 17 (PostGIS) |
+| Migration entspricht Modell | `services/api/tests/test_migrations.py` | **Bestanden** (SQLite und PostgreSQL) |
+| Linting (Ruff) | CI | **Bestanden** |
+| Abhängigkeits-Audit (`pip-audit`) | CI | **Bestanden** |
+| Image-Scan (Trivy, CRITICAL) für api, worker, web | CI | **Bestanden** (Web-Image brauchte `apk upgrade` wegen OpenSSL-CVE) |
+| Docker-Build `linux/amd64` und Veröffentlichung nach GHCR | CI | **Bestanden** (`latest` und `sha-<commit>`) |
+| Compose-Deployment auf Proxmox, `scripts/deploy.sh` | manuell | **Noch nicht getestet** |
+| Image startet mit echter Konfiguration (Healthchecks) | manuell auf Proxmox | **Noch nicht getestet** |
 | iOS Health Sync: Unit-Tests (Sync-Logik, Warteschlange, Anker) | lokal mit Xcode | Ab Phase 2 |
 | Web-PWA: Komponenten-, E2E- und PWA-Tests (Manifest, Offline, kein Cache von API-Daten) | CI (Playwright) | Ab Phase 3 |
+| Backup/Restore, Löschung, Mandantentrennung bei Gesundheitsdaten, KI-Tool-Calling | CI/manuell | Ab Phase 2–6 |
 
 Alle Tests verwenden synthetische Daten. `TEST_DATABASE_URL` wählt PostgreSQL, sonst SQLite.
-Wichtig: Einträge hier werden erst auf «bestanden» gesetzt, nachdem sie tatsächlich gelaufen sind.
+Einträge werden erst auf «Bestanden» gesetzt, nachdem sie tatsächlich gelaufen sind.
+
+Lehren aus dem ersten CI-Lauf: Das PostGIS-Image enthält eigene Tabellen; der Migrationstest vergleicht deshalb
+nur Tabellen aus unserem Modell.
