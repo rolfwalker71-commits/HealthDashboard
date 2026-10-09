@@ -1,0 +1,149 @@
+{
+  "nav": {
+    "family": "Family"
+  },
+  "notifications": {
+    "kind": {
+      "weekly_summary": "Weekly recap"
+    },
+    "kindHint": {
+      "weekly_summary": "Mondays from 07:00: summary of the last week (once a week)."
+    }
+  },
+  "form": {
+    "title": "Daily form",
+    "hint": "50 = as usual. Compared with your own average of the last 28 days.",
+    "noData": "Daily form needs at least two of resting heart rate, HRV, sleep or steps and about a week of history.",
+    "vsYesterday": "{{delta}} vs. yesterday",
+    "same": "same as yesterday",
+    "level": {
+      "low": "below usual",
+      "mid": "as usual",
+      "good": "better than usual",
+      "high": "much better"
+    },
+    "c": {
+      "resting_hr": "Resting HR",
+      "hrv": "HRV",
+      "sleep": "Sleep",
+      "steps": "Steps"
+    },
+    "vsAvg": "{{pct}} vs. 28-day avg",
+    "signals": "Notable trends",
+    "signal": {
+      "up": "{{metric}}: 7-day average unusually high",
+      "down": "{{metric}}: 7-day average unusually low"
+    },
+    "note": "Purely statistical orientation against your own normal range, not a medical assessment."
+  },
+  "week": {
+    "title": "Weekly recap",
+    "range": "{{from}} – {{to}}",
+    "steps": "Steps per day",
+    "sleep": "Sleep per night",
+    "hr": "Resting HR",
+    "workouts": "Workouts",
+    "minutes": "{{n}} min",
+    "vsPrev": "{{pct}} vs. previous week"
+  },
+  "cmp": {
+    "vsPrev": "Compare with previous period",
+    "prev": "Previous period",
+    "global": "Range for all widgets",
+    "own": "As in widget",
+    "vs30": "{{pct}} vs. 30-day avg"
+  },
+  "tpl": {
+    "title": "New dashboard",
+    "pick": "Start from a template",
+    "empty": "Empty",
+    "emptyHint": "No widgets, you build everything yourself.",
+    "fitness": "Fitness",
+    "fitnessHint": "Steps, active energy, activity rings and workouts.",
+    "sleep": "Sleep and recovery",
+    "sleepHint": "Sleep, resting heart rate, HRV and weight.",
+    "heart": "Heart",
+    "heartHint": "Heart rate, resting heart rate, HRV and VO₂max.",
+    "create": "Create"
+  },
+  "heat": {
+    "title": "Calendar",
+    "less": "less",
+    "more": "more",
+    "day": "{{date}}: {{value}}",
+    "none": "no data",
+    "aria": "Calendar view of the last 12 months"
+  },
+  "band": {
+    "ref": "Adult reference: {{low}}–{{high}} {{unit}} (orientation, not a medical assessment)",
+    "outliers": "Dots: unusually far from the mean",
+    "outliersToggle": "Mark outliers"
+  },
+  "load": {
+    "title": "Training load",
+    "acute": "Last 7 days",
+    "chronic": "Avg per week (28 days)",
+    "ratio": "Ratio",
+    "rest": "Rest days (7 days)",
+    "status": {
+      "unknown": "not enough history yet",
+      "low": "low",
+      "optimal": "balanced",
+      "high": "elevated",
+      "very_high": "much elevated"
+    },
+    "hint": {
+      "unknown": "At least three weeks of training are needed.",
+      "low": "You are training clearly less than in recent weeks.",
+      "optimal": "Last week was close to your usual workload.",
+      "high": "Last week was clearly more intense than usual. Plan recovery.",
+      "very_high": "Last week was unusually intense. Plan recovery."
+    },
+    "weekly": "Weekly load",
+    "unit": "points",
+    "method": "Rough estimate from duration and average heart rate (max 190), not a medical assessment.",
+    "week": "Week of {{date}}"
+  },
+  "found": {
+    "title": "Notable relationships",
+    "hint": "Found automatically in the last 90 days (|r| ≥ 0.4, at least 20 shared days). A relationship does not prove a cause.",
+    "none": "No notable relationships found.",
+    "show": "Show",
+    "hide": "Hide",
+    "same": "same day",
+    "next": "next day",
+    "positive": "moving together",
+    "negative": "moving opposite",
+    "stat": "r = {{r}}, {{n}} days"
+  },
+  "ann": {
+    "title": "Events and notes",
+    "hint": "Mark days like “cold” or “holiday”. They show as a line in charts and are only visible to you.",
+    "day": "Date",
+    "name": "Title",
+    "note": "Note (optional)",
+    "add": "Add event",
+    "remove": "Delete event “{{title}}”",
+    "none": "No events yet.",
+    "color": "Colour"
+  },
+  "family": {
+    "title": "Family",
+    "intro": "Key figures of people who share data with you. Only shared areas are shown.",
+    "none": "Nobody shares data with you right now.",
+    "open": "Open view",
+    "noAccess": "not shared",
+    "noData": "no data",
+    "form": "Daily form"
+  },
+  "chips": {
+    "title": "Quick questions",
+    "sleep": "How was my sleep this week?",
+    "hr": "How is my resting heart rate developing?",
+    "training": "How was my training in the last 4 weeks?",
+    "weight": "How has my weight changed?"
+  },
+  "export": {
+    "csv": "Export CSV"
+  }
+}

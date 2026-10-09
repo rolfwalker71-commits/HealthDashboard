@@ -3,7 +3,7 @@ import { Loader2 } from "lucide-react";
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
 import { useTranslation } from "react-i18next";
 
-export function Card({ className, children, ...rest }: { className?: string; children: ReactNode } & React.HTMLAttributes<HTMLDivElement>) {
+export function Card({ className, children, ...rest }: { className?: string; children?: ReactNode } & React.HTMLAttributes<HTMLDivElement>) {
   return <div className={clsx("panel p-4", className)} {...rest}>{children}</div>;
 }
 
@@ -84,6 +84,17 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
           {o.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+/** Platzhalter beim Laden (Schimmer statt Drehkreis). */
+export function SkeletonBlock({ lines = 3 }: { lines?: number }) {
+  const { t } = useTranslation();
+  return (
+    <div role="status" aria-label={t("common.loading")} className="mt-auto space-y-2 py-1">
+      {Array.from({ length: lines }, (_, i) => <div key={i} className="skeleton h-3 rounded" style={{ width: `${[85, 60, 72][i % 3]}%` }} />)}
+      <span className="sr-only">{t("common.loading")}</span>
     </div>
   );
 }

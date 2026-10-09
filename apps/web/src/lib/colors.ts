@@ -14,6 +14,7 @@ const TONES: Record<string, [light: string, dark: string]> = {
   symptoms: ["#c9742b", "#ffa05e"],     // Symptome: Kupfer
   analysis: ["#8b5cf6", "#b79bff"],
   goals: ["#d6336c", "#ff7ab0"],
+  family: ["#d6336c", "#ff7ab0"],
   reports: ["#0e9bb5", "#38cfe6"],
   assistant: ["#8b5cf6", "#b79bff"],
   settings: ["#64748b", "#94a3b8"],
@@ -36,6 +37,7 @@ export function toneForPath(pathname: string): string {
   if (pathname.startsWith("/assistent")) return "assistant";
   if (pathname.startsWith("/berichte")) return "reports";
   if (pathname.startsWith("/ziele")) return "goals";
+  if (pathname.startsWith("/familie")) return "family";
   if (pathname.startsWith("/einstellungen")) return "settings";
   return "accent";
 }

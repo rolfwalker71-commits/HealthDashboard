@@ -16,13 +16,13 @@ export const clearToken = () => { accessToken = null; };
 
 // «Daten von …»: Anzeige freigegebener Daten eines Familienmitglieds. Nur lesend; der Server prüft jede Anfrage.
 let viewAs: string | null = null;
-const OWNER_PATHS = [/^\/data\/(types|series|latest|samples)/, /^\/workouts/, /^\/sleep\//, /^\/activity\/rings/, /^\/analysis\/(series|stats|correlation|export)/];
+const OWNER_PATHS = [/^\/data\/(types|series|latest|samples)/, /^\/workouts/, /^\/sleep\//, /^\/activity\/rings/, /^\/analysis\/(series|stats|correlation|export)/, /^\/insights\//];
 export const getViewAs = () => viewAs;
 const viewListeners = new Set<() => void>();
 export const setViewAs = (id: string | null) => { viewAs = id; viewListeners.forEach((l) => l()); };
 export const subscribeViewAs = (l: () => void) => { viewListeners.add(l); return () => { viewListeners.delete(l); }; };
 export function withOwner(path: string): string {
-  if (!viewAs || !OWNER_PATHS.some((r) => r.test(path))) return path;
+  if (!viewAs || path.includes("owner=") || !OWNER_PATHS.some((r) => r.test(path))) return path;
   return `${path}${path.includes("?") ? "&" : "?"}owner=${viewAs}`;
 }
 

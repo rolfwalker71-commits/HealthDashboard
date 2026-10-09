@@ -19,6 +19,7 @@ const ReportsPage = lazy(() => import("./pages/ReportsPage").then((m) => ({ defa
 const ReportDetailPage = lazy(() => import("./pages/ReportsPage").then((m) => ({ default: m.ReportDetailPage })));
 const NotificationsPage = lazy(() => import("./pages/NotificationsPage").then((m) => ({ default: m.NotificationsPage })));
 const GoalsPage = lazy(() => import("./pages/GoalsPage").then((m) => ({ default: m.GoalsPage })));
+const FamilyPage = lazy(() => import("./pages/FamilyPage").then((m) => ({ default: m.FamilyPage })));
 const AssistantPage = lazy(() => import("./pages/AssistantPage").then((m) => ({ default: m.AssistantPage })));
 
 function Protected({ children }: { children: React.ReactNode }) {
@@ -48,6 +49,7 @@ export function App() {
         <Route path="berichte" element={<ReportsPage />} />
         <Route path="berichte/:id" element={<ReportDetailPage />} />
         <Route path="benachrichtigungen" element={<NotificationsPage />} />
+        <Route path="familie" element={<FamilyPage />} />
         <Route path="ziele" element={<GoalsPage />} />
         <Route path="einstellungen" element={<SettingsPage />} />
         <Route path="mehr" element={<MorePage />} />

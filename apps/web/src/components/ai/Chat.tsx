@@ -104,6 +104,12 @@ export function Chat({ status, conversationId, onSelect }: { status: AiStatus; c
         )}
         <div ref={end} />
       </div>
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("chips.title")}>
+        {(["sleep", "hr", "training", "weight"] as const).map((k) => (
+          <button key={k} type="button" disabled={send.isPending} onClick={() => submit(t(`chips.${k}`))}
+            className="hover-bg rounded-full border px-3 py-1 text-xs" style={{ borderColor: "var(--border-strong)" }}>{t(`chips.${k}`)}</button>
+        ))}
+      </div>
       <form onSubmit={onSubmit} className="surface sticky bottom-0 space-y-2 rounded-lg p-3">
         <label className="block text-sm">
           <span className="sr-only">{t("ai.chat.inputLabel")}</span>

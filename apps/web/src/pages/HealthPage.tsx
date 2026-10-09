@@ -1,11 +1,15 @@
-import { ArrowLeft, Search } from "lucide-react";
+import { ArrowLeft, Download, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { MetricChart, summarize } from "../components/MetricChart";
+import { AnnotationsPanel } from "../components/insights/Annotations";
+import { CalendarHeatmap } from "../components/insights/CalendarHeatmap";
+import { previousPeriod, useAnnotations } from "../lib/insights";
+import { downloadExport } from "../lib/download";
 import { toneColor } from "../lib/colors";
-import { Card, Empty, ErrorBox, PageHeader, Segmented, Select, Spinner } from "../components/ui";
-import { GROUP_ORDER, defaultStat, type Stat } from "../lib/catalog";
+import { Button, Card, Empty, ErrorBox, PageHeader, Segmented, Select, Spinner } from "../components/ui";
+import { GROUP_ORDER, defaultStat, displayValue, pointValue, type Stat } from "../lib/catalog";
 import { useAuth } from "../lib/auth";
 import { formatDateTime, formatNumber } from "../lib/format";
 import { RANGES, defaultBucket, rangeToDates, type Bucket, type RangeKey } from "../lib/range";
@@ -80,6 +84,21 @@ export function HealthDetailPage() {
   const stat = statOverride ?? defaultStat(spec);
   const { from, to } = rangeToDates(range);
   const q = useSeries(type, from, to, bucket);
+  const [compare, setCompare] = useState(false);
+  const [outliers, setOutliers] = useState(false);
+  const prev = compare && from ? previousPeriod(from, to) : null;
+  const pq = useSeries(prev ? type : "", prev?.from, prev?.to, bucket);
+  const ann = useAnnotations(from, to);
+  const yearFrom = rangeToDates("1y").from;
+  const yearly = useSeries(type, yearFrom, to, "day");
+  const heat = useMemo(() => {
+    const out: Record<string, number> = {};
+    for (const p of yearly.data?.points ?? []) {
+      const v = pointValue(p, stat);
+      if (v !== null) out[p.bucket] = displayValue(spec, type, v).value;
+    }
+    return out;
+  }, [yearly.data, spec, type, stat]);
   const info = summary.data?.find((x) => x.type === type);
   const sums = q.data ? summarize(q.data, spec, stat) : null;
   const isCategory = spec?.kind === "category";
@@ -99,10 +118,15 @@ export function HealthDetailPage() {
             {(["avg", "sum", "min", "max"] as Stat[]).map((s) => <option key={s} value={s}>{t(`stat.${s}`)}</option>)}
           </Select>
         )}
+        {range !== "all" && <label className="flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="size-4 accent-[var(--accent)]" />{t("cmp.vsPrev")}</label>}
+        <label className="flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" checked={outliers} onChange={(e) => setOutliers(e.target.checked)} className="size-4 accent-[var(--accent)]" />{t("band.outliersToggle")}</label>
+        <Button variant="secondary" className="ml-auto" onClick={() => void downloadExport(`/analysis/export?types=${encodeURIComponent(type)}${from ? `&from=${from}` : ""}&to=${to}&bucket=${bucket}&format=csv`, "health-export.csv")}>
+          <Download className="size-4" aria-hidden />{t("export.csv")}</Button>
       </div>
       <Card>
         {q.isPending ? <Spinner /> : q.isError ? <ErrorBox error={q.error} /> : q.data.points.length === 0 ? <Empty>{t("common.noData")}</Empty> : (
-          <MetricChart series={q.data} type={spec} stat={isCategory ? "sum" : stat} kind={spec?.aggregation === "sum" && stat === "sum" ? "bar" : "line"} height={320} />
+          <MetricChart series={q.data} type={spec} stat={isCategory ? "sum" : stat} kind={spec?.aggregation === "sum" && stat === "sum" ? "bar" : "line"} height={320}
+            compare={prev ? pq.data : undefined} compareShiftDays={prev?.shiftDays ?? 0} annotations={ann.data} outliers={outliers} />
         )}
       </Card>
       {sums && sums.n > 0 && (
@@ -112,6 +136,10 @@ export function HealthDetailPage() {
           ))}
         </dl>
       )}
+      {Object.keys(heat).length > 0 && (
+        <Card className="space-y-2"><h2 className="panel-title">{t("heat.title")}</h2><CalendarHeatmap values={heat} color={toneColor(spec?.group)} unit={displayValue(spec, type, 1).unit} /></Card>
+      )}
+      <AnnotationsPanel />
       {info && (
         <p className="muted text-sm">
           {t("health.coverage", { count: formatNumber(info.count, 0), from: formatDateTime(info.first_at, user?.timezone), to: formatDateTime(info.last_at, user?.timezone) })}

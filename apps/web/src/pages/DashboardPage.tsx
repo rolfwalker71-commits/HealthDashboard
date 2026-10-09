@@ -14,6 +14,9 @@ import { useAuth } from "../lib/auth";
 import { GROUP_ORDER } from "../lib/catalog";
 import { cycleHeight, cycleWidth, heightClass, widthClass } from "../lib/layout";
 import { RANGES, type RangeKey } from "../lib/range";
+import { FormScore } from "../components/insights/FormScore";
+import { WeeklyCard } from "../components/insights/WeeklyCard";
+import { TEMPLATES, templateWidgets, type TemplateId } from "../lib/templates";
 import { useCatalogMap, useDashboards, useTypesWithData } from "../lib/queries";
 import type { Dashboard, Widget } from "../lib/types";
 
@@ -31,6 +34,10 @@ export function DashboardPage() {
   const [draft, setDraft] = useState<Draft>([]);
   const [name, setName] = useState("");
   const [adding, setAdding] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const [globalRange, setGlobalRange] = useState<"own" | RangeKey>("own");
+  const [compare, setCompare] = useState(false);
+  const withData = useTypesWithData();
 
   const active: Dashboard | undefined = useMemo(
     () => list.data?.find((d) => d.id === activeId) ?? list.data?.[0], [list.data, activeId]);
@@ -42,7 +49,8 @@ export function DashboardPage() {
     onSuccess: () => { setEditing(false); void qc.invalidateQueries({ queryKey: ["dashboards"] }); },
   });
   const create = useMutation({
-    mutationFn: () => api<Dashboard>("/dashboards", { body: { name: t("dashboard.newName"), widgets: [] } }),
+    mutationFn: (tpl: TemplateId) => api<Dashboard>("/dashboards", {
+      body: { name: tpl === "empty" ? t("dashboard.newName") : t(`tpl.${tpl}`), widgets: templateWidgets(tpl, new Set((withData.data ?? []).map((x) => x.type))) } }),
     onSuccess: (d) => { setActiveId(d.id); void qc.invalidateQueries({ queryKey: ["dashboards"] }).then(() => { setEditing(true); }); },
   });
   const remove = useMutation({
@@ -80,8 +88,20 @@ export function DashboardPage() {
             onClick={() => setActiveId(d.id)}
             className={clsx("min-h-9 rounded-md px-3.5 text-[13px] font-medium", d.id === active.id ? "btn-grad" : "surface hover-bg")}>{d.name}</button>
         ))}
-        {!editing && <Button variant="ghost" className="min-h-9" onClick={() => create.mutate()}><Plus className="size-4" aria-hidden />{t("dashboard.new")}</Button>}
+        {!editing && <Button variant="ghost" className="min-h-9" onClick={() => setPicking(true)}><Plus className="size-4" aria-hidden />{t("dashboard.new")}</Button>}
       </div>
+
+      {!editing && (
+        <div className="mb-4 space-y-3">
+          {active.id === list.data[0]?.id && <FormScore />}
+          {active.id === list.data[0]?.id && <WeeklyCard />}
+          <div className="flex flex-wrap items-center gap-3">
+            <Segmented label={t("cmp.global")} value={globalRange} onChange={setGlobalRange}
+              options={[{ value: "own", label: t("cmp.own") }, ...(["7d", "30d", "90d", "1y"] as RangeKey[]).map((r) => ({ value: r, label: t(`range.${r}`) }))]} />
+            <label className="flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="size-4 accent-[var(--accent)]" />{t("cmp.vsPrev")}</label>
+          </div>
+        </div>
+      )}
 
       {editing && (
         <Card className="mb-4 flex flex-wrap items-end gap-3">
@@ -98,7 +118,7 @@ export function DashboardPage() {
             <div className="grid auto-rows-[minmax(10rem,auto)] gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {widgets.map((w) => (
                 <SortableWidget key={w._key} id={w._key} editing={editing} widget={w}
-                  timeZone={user?.timezone ?? "Europe/Zurich"}
+                  timeZone={user?.timezone ?? "Europe/Zurich"} rangeOverride={globalRange === "own" ? null : globalRange} compare={compare && !editing}
                   onChange={(nw) => setDraft((d) => d.map((x) => (x._key === w._key ? { ...nw, _key: w._key } : x)))}
                   onRemove={() => setDraft((d) => d.filter((x) => x._key !== w._key))} />
               ))}
@@ -107,13 +127,14 @@ export function DashboardPage() {
         </DndContext>
       )}
 
+      {picking && <TemplateDialog onClose={() => setPicking(false)} onPick={(tpl) => { setPicking(false); create.mutate(tpl); }} />}
       {adding && <AddWidgetDialog onClose={() => setAdding(false)} onAdd={(w) => { setDraft((d) => [...d, ...withKeys([w])]); setAdding(false); }} />}
     </div>
   );
 }
 
-function SortableWidget({ id, editing, widget, timeZone, onChange, onRemove }: {
-  id: string; editing: boolean; widget: Widget; timeZone: string; onChange: (w: Widget) => void; onRemove: () => void;
+function SortableWidget({ id, editing, widget, timeZone, onChange, onRemove, rangeOverride, compare }: {
+  id: string; editing: boolean; widget: Widget; timeZone: string; onChange: (w: Widget) => void; onRemove: () => void; rangeOverride: RangeKey | null; compare: boolean;
 }) {
   const { t } = useTranslation();
   const { name } = useCatalogMap();
@@ -121,7 +142,7 @@ function SortableWidget({ id, editing, widget, timeZone, onChange, onRemove }: {
   const style = { transform: CSS.Transform.toString(s.transform), transition: s.transition, opacity: s.isDragging ? 0.6 : 1 };
   return (
     <div ref={s.setNodeRef} style={style} className={clsx("relative", widthClass(widget.width), heightClass(widget.height))}>
-      <WidgetCard widget={widget} timeZone={timeZone} />
+      <WidgetCard widget={widget} timeZone={timeZone} rangeOverride={rangeOverride} compare={compare} />
       {editing && (
         <div className="absolute inset-x-2 top-2 flex items-center justify-between gap-1 rounded-md bg-[var(--surface)]/90 p-1 shadow backdrop-blur">
           <button className="flex min-h-9 cursor-grab touch-none items-center gap-1 rounded-lg px-2 text-xs" aria-label={t("dashboard.move", { name: widgetTitle(widget, name) })} {...s.attributes} {...s.listeners}>
@@ -176,6 +197,26 @@ function AddWidgetDialog({ onClose, onAdd }: { onClose: () => void; onAdd: (w: W
             <Button className="w-full" disabled={(NEEDS_METRIC(kind) && !type) || (kind === "goal" && !goalId)} onClick={() => onAdd({ kind, config: NEEDS_METRIC(kind) ? { type, range, stat } : kind === "goal" ? { goal_id: goalId } : {}, width: kind === "number" || kind === "goal" ? 1 : 2, height: 1 })}>{t("dashboard.add")}</Button>
           </>
         )}
+      </Card>
+    </div>
+  );
+}
+
+function TemplateDialog({ onClose, onPick }: { onClose: () => void; onPick: (t: TemplateId) => void }) {
+  const { t } = useTranslation();
+  const tone: Record<TemplateId, string> = { empty: "#8b92a1", fitness: "#3fcf8e", sleep: "#9a8cff", heart: "#ff6b7a" };
+  return (
+    <div role="dialog" aria-modal="true" aria-label={t("tpl.title")} className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4">
+      <Card className="max-h-[90vh] w-full max-w-lg space-y-3 overflow-y-auto rounded-b-none sm:rounded-b-lg">
+        <div className="flex items-center justify-between"><h2 className="text-lg font-semibold">{t("tpl.title")}</h2>
+          <button aria-label={t("common.close")} onClick={onClose} className="min-h-11 px-2"><X className="size-5" /></button></div>
+        <p className="muted text-sm">{t("tpl.pick")}</p>
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {TEMPLATES.map((id) => (
+            <li key={id}><button type="button" onClick={() => onPick(id)} className="hover-bg w-full rounded-md border p-3 text-left" style={{ borderColor: "var(--border)", borderTop: `3px solid ${tone[id]}` }}>
+              <div className="font-medium">{t(`tpl.${id}`)}</div><div className="muted text-xs">{t(`tpl.${id}Hint`)}</div></button></li>
+          ))}
+        </ul>
       </Card>
     </div>
   );

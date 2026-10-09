@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { AlertCircle, Bell, CheckCheck, FileText, MessageSquare, Target, Trash2, TrendingUp } from "lucide-react";
+import { AlertCircle, Bell, CheckCheck, FileText, MessageSquare, Target, Trash2, TrendingUp, CalendarDays } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
@@ -10,7 +10,7 @@ import { formatDateTime } from "../lib/format";
 import { notificationLink, useNotifications, type AppNotification, type NotificationKind } from "../lib/notifications";
 
 const ICONS: Record<NotificationKind, typeof Bell> = {
-  sync_problem: AlertCircle, import_error: AlertCircle, report_ready: FileText, goal_progress: Target, goal_achieved: Target, trend: TrendingUp, admin_message: MessageSquare,
+  sync_problem: AlertCircle, import_error: AlertCircle, report_ready: FileText, goal_progress: Target, goal_achieved: Target, trend: TrendingUp, admin_message: MessageSquare, weekly_summary: CalendarDays,
 };
 
 export function NotificationsPage() {

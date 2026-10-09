@@ -1,0 +1,149 @@
+{
+  "nav": {
+    "family": "Familie"
+  },
+  "notifications": {
+    "kind": {
+      "weekly_summary": "Wochenrückblick"
+    },
+    "kindHint": {
+      "weekly_summary": "Montags ab 07:00 Uhr: Zusammenfassung der letzten Woche (einmal pro Woche)."
+    }
+  },
+  "form": {
+    "title": "Tagesform",
+    "hint": "50 = wie üblich. Verglichen wird mit deinem eigenen Durchschnitt der letzten 28 Tage.",
+    "noData": "Für die Tagesform braucht es mindestens zwei der Werte Ruhepuls, HRV, Schlaf oder Schritte und rund eine Woche Verlauf.",
+    "vsYesterday": "{{delta}} gegenüber gestern",
+    "same": "wie gestern",
+    "level": {
+      "low": "unter üblich",
+      "mid": "wie üblich",
+      "good": "besser als üblich",
+      "high": "deutlich besser"
+    },
+    "c": {
+      "resting_hr": "Ruhepuls",
+      "hrv": "HRV",
+      "sleep": "Schlaf",
+      "steps": "Schritte"
+    },
+    "vsAvg": "{{pct}} gegenüber Ø 28 Tage",
+    "signals": "Auffällige Entwicklungen",
+    "signal": {
+      "up": "{{metric}}: 7-Tage-Mittel ungewöhnlich hoch",
+      "down": "{{metric}}: 7-Tage-Mittel ungewöhnlich tief"
+    },
+    "note": "Rein statistische Orientierung am eigenen Normalbereich, keine medizinische Beurteilung."
+  },
+  "week": {
+    "title": "Wochenrückblick",
+    "range": "{{from}} – {{to}}",
+    "steps": "Schritte pro Tag",
+    "sleep": "Schlaf pro Nacht",
+    "hr": "Ruhepuls",
+    "workouts": "Trainings",
+    "minutes": "{{n}} Min.",
+    "vsPrev": "{{pct}} zur Vorwoche"
+  },
+  "cmp": {
+    "vsPrev": "Mit Vorperiode vergleichen",
+    "prev": "Vorperiode",
+    "global": "Zeitraum für alle Widgets",
+    "own": "Wie im Widget",
+    "vs30": "{{pct}} gegenüber Ø 30 Tage"
+  },
+  "tpl": {
+    "title": "Neues Dashboard",
+    "pick": "Mit einer Vorlage starten",
+    "empty": "Leer",
+    "emptyHint": "Ohne Widgets, du stellst alles selbst zusammen.",
+    "fitness": "Fitness",
+    "fitnessHint": "Schritte, aktive Energie, Aktivitätsringe und Workouts.",
+    "sleep": "Schlaf und Erholung",
+    "sleepHint": "Schlaf, Ruhepuls, HRV und Gewicht.",
+    "heart": "Herz",
+    "heartHint": "Herzfrequenz, Ruhepuls, HRV und VO₂max.",
+    "create": "Erstellen"
+  },
+  "heat": {
+    "title": "Kalender",
+    "less": "weniger",
+    "more": "mehr",
+    "day": "{{date}}: {{value}}",
+    "none": "keine Daten",
+    "aria": "Kalenderansicht der letzten 12 Monate"
+  },
+  "band": {
+    "ref": "Richtwert Erwachsene: {{low}}–{{high}} {{unit}} (Orientierung, keine medizinische Beurteilung)",
+    "outliers": "Punkte: ungewöhnlich weit vom Mittel entfernt",
+    "outliersToggle": "Ausreisser markieren"
+  },
+  "load": {
+    "title": "Trainingsbelastung",
+    "acute": "Letzte 7 Tage",
+    "chronic": "Ø pro Woche (28 Tage)",
+    "ratio": "Verhältnis",
+    "rest": "Ruhetage (7 Tage)",
+    "status": {
+      "unknown": "noch zu wenig Verlauf",
+      "low": "niedrig",
+      "optimal": "ausgewogen",
+      "high": "erhöht",
+      "very_high": "stark erhöht"
+    },
+    "hint": {
+      "unknown": "Mindestens drei Wochen Training nötig.",
+      "low": "Du trainierst aktuell deutlich weniger als in den letzten Wochen.",
+      "optimal": "Die letzte Woche liegt nah an deinem üblichen Pensum.",
+      "high": "Die letzte Woche war deutlich intensiver als üblich. Plane Erholung ein.",
+      "very_high": "Die letzte Woche war ungewöhnlich intensiv. Plane Erholung ein."
+    },
+    "weekly": "Wochenbelastung",
+    "unit": "Punkte",
+    "method": "Grobe Schätzung aus Dauer und Ø-Puls (max. 190), keine medizinische Beurteilung.",
+    "week": "Woche ab {{date}}"
+  },
+  "found": {
+    "title": "Auffällige Zusammenhänge",
+    "hint": "Automatisch gefunden in den letzten 90 Tagen (|r| ≥ 0,4, mindestens 20 gemeinsame Tage). Ein Zusammenhang beweist keine Ursache.",
+    "none": "Keine auffälligen Zusammenhänge gefunden.",
+    "show": "Anzeigen",
+    "hide": "Ausblenden",
+    "same": "am selben Tag",
+    "next": "am Folgetag",
+    "positive": "gleichläufig",
+    "negative": "gegenläufig",
+    "stat": "r = {{r}}, {{n}} Tage"
+  },
+  "ann": {
+    "title": "Ereignisse und Notizen",
+    "hint": "Markiere Tage wie «Erkältung» oder «Ferien». Sie erscheinen als Linie in den Diagrammen und sind nur für dich sichtbar.",
+    "day": "Datum",
+    "name": "Titel",
+    "note": "Notiz (optional)",
+    "add": "Ereignis hinzufügen",
+    "remove": "Ereignis «{{title}}» löschen",
+    "none": "Noch keine Ereignisse.",
+    "color": "Farbe"
+  },
+  "family": {
+    "title": "Familie",
+    "intro": "Kennzahlen von Personen, die Daten mit dir teilen. Es erscheinen nur freigegebene Bereiche.",
+    "none": "Niemand teilt aktuell Daten mit dir.",
+    "open": "Ansicht öffnen",
+    "noAccess": "nicht freigegeben",
+    "noData": "keine Daten",
+    "form": "Tagesform"
+  },
+  "chips": {
+    "title": "Schnellfragen",
+    "sleep": "Wie war mein Schlaf diese Woche?",
+    "hr": "Wie entwickelt sich mein Ruhepuls?",
+    "training": "Wie war mein Training in den letzten 4 Wochen?",
+    "weight": "Wie hat sich mein Gewicht verändert?"
+  },
+  "export": {
+    "csv": "CSV exportieren"
+  }
+}

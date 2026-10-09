@@ -1,5 +1,7 @@
 import clsx from "clsx";
-import { Activity, BarChart3, Bot, FileText, HeartPulse, LayoutDashboard, MoreHorizontal, Settings, Target, WifiOff } from "lucide-react";
+import { Activity, BarChart3, Bot, FileText, HeartPulse, LayoutDashboard, MoreHorizontal, Settings, Target, Users, WifiOff } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "../lib/api";
 import { Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
@@ -20,6 +22,16 @@ const ITEMS = [
   { to: "/einstellungen", key: "nav.settings", icon: Settings, tone: "settings" },
 ] as const;
 
+const FAMILY = { to: "/familie", key: "nav.family", icon: Users, tone: "family" } as const;
+
+/** Hauptnavigation; «Familie» erscheint nur, wenn jemand Daten mit mir teilt. */
+function useNavItems() {
+  const q = useQuery({ queryKey: ["sharing", "with-me"], queryFn: () => api<unknown[]>("/sharing/shared-with-me"), retry: false });
+  const items = [...ITEMS];
+  if ((q.data?.length ?? 0) > 0) items.splice(items.length - 1, 0, FAMILY as unknown as (typeof ITEMS)[number]);
+  return items;
+}
+
 function useOnline() {
   const [online, setOnline] = useState(navigator.onLine);
   useEffect(() => {
@@ -35,7 +47,8 @@ export function Layout() {
   const online = useOnline();
   const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW();
   const { pathname } = useLocation();
-  const current = ITEMS.find((i) => (i.to === "/" ? pathname === "/" : pathname.startsWith(i.to)));
+  const items = useNavItems();
+  const current = items.find((i) => (i.to === "/" ? pathname === "/" : pathname.startsWith(i.to)));
   const linkCls = ({ isActive }: { isActive: boolean }) =>
     clsx("relative flex min-h-9 items-center gap-3 rounded-md px-3 text-[13px] font-medium transition-colors",
       isActive ? "bg-[color-mix(in_srgb,var(--tone)_14%,transparent)] text-[var(--text)] before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-full before:bg-[var(--tone)]"
@@ -50,7 +63,7 @@ export function Layout() {
           <span className="leading-tight"><span className="block text-[15px] font-semibold">Health</span><span className="muted block text-[11px]">Analytics</span></span>
         </div>
         <nav aria-label={t("nav.main")} className="flex flex-col gap-0.5">
-          {ITEMS.map(({ to, key, icon: Icon, tone, ...rest }) => (
+          {items.map(({ to, key, icon: Icon, tone, ...rest }) => (
             <NavLink key={to} to={to} className={linkCls} style={{ "--tone": toneColor(tone) } as React.CSSProperties} {...("end" in rest ? { end: true } : {})}><Icon className="size-5" style={{ color: toneColor(tone) }} aria-hidden />{t(key)}</NavLink>
           ))}
         </nav>
@@ -79,9 +92,9 @@ export function Layout() {
 
         {/* Smartphone: Tab-Leiste mit 4 Hauptbereichen + «Mehr» */}
         <nav aria-label={t("nav.main")} className="surface safe-bottom grid grid-cols-5 border-x-0 border-b-0 md:hidden">
-          {[...ITEMS.slice(0, 4)].map(({ to, key, icon: Icon, ...rest }) => (
-            <NavLink key={to} to={to} {...("end" in rest ? { end: true } : {})}
-              className={({ isActive }) => clsx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]", isActive ? "text-[var(--tone,var(--accent))]" : "muted")}>
+          {[...items.slice(0, 4)].map(({ to, key, icon: Icon, tone, ...rest }) => (
+            <NavLink key={to} to={to} {...("end" in rest ? { end: true } : {})} style={{ "--tone": toneColor(tone) } as React.CSSProperties}
+              className={({ isActive }) => clsx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]", isActive ? "text-[var(--tone)]" : "muted")}>
               <Icon className="size-6" aria-hidden />{t(key)}
             </NavLink>
           ))}
@@ -96,10 +109,11 @@ export function Layout() {
 
 export function MorePage() {
   const { t } = useTranslation();
+  const items = useNavItems();
   return (
     <div className="space-y-2">
       <h1 className="mb-4 text-2xl font-semibold">{t("nav.more")}</h1>
-      {ITEMS.slice(4).map(({ to, key, icon: Icon, tone }) => (
+      {items.slice(4).map(({ to, key, icon: Icon, tone }) => (
         <NavLink key={to} to={to} className="panel flex min-h-14 items-center gap-3 px-4"><Icon className="size-5" style={{ color: toneColor(tone) }} aria-hidden />{t(key)}</NavLink>
       ))}
     </div>

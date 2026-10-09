@@ -1,8 +1,9 @@
+import { FoundCorrelations } from "../components/insights/FoundCorrelations";
 import { useQuery } from "@tanstack/react-query";
 import { Download } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Chart } from "../components/Chart";
+import { Chart, seriesColors } from "../components/Chart";
 import { Button, Card, Empty, ErrorBox, PageHeader, Segmented, Select, Spinner } from "../components/ui";
 import { api, getToken, refreshAccess, withOwner } from "../lib/api";
 import { currentLang } from "../i18n";
@@ -11,7 +12,6 @@ import { BUCKETS, RANGES, defaultBucket, rangeToDates, type Bucket, type RangeKe
 import { useCatalogMap, useTypesWithData } from "../lib/queries";
 import type { AnalysisSeries, AnalysisStats, Correlation, VirtualSeries } from "../lib/types";
 
-const COLORS = ["#0d9488", "#f59e0b", "#6366f1", "#ef4444", "#06b6d4", "#a855f7", "#84cc16", "#ec4899"];
 
 function useOptions() {
   const types = useTypesWithData();
@@ -49,7 +49,7 @@ export function AnalysisPage() {
       yAxis: [0, 1].slice(0, Math.min(units.length, 2)).map((i) => ({ type: "value", scale: true, name: units[i], position: i === 0 ? "left" : "right" })),
       series: q.data.series.map((s, i) => ({
         name: `${opts.label(s.type)} (${t(`stat.${s.stat}`)})`, type: s.stat === "sum" && q.data!.series.length === 1 ? "bar" : "line", yAxisIndex: axisOf(s.unit ?? ""),
-        color: COLORS[i % COLORS.length], showSymbol: q.data!.buckets.length < 60, connectNulls: false,
+        color: seriesColors()[i % 8], showSymbol: q.data!.buckets.length < 60, connectNulls: false,
         data: q.data!.buckets.map((b, k) => [b, s.values[k]]),
       })),
     };
@@ -68,7 +68,7 @@ export function AnalysisPage() {
       <Card className="space-y-3">
         <h2 className="font-medium">{t("analysis.series")}</h2>
         <div className="flex flex-wrap gap-2">
-          {sel.map((id, i) => <button key={id} onClick={() => setSel(sel.filter((x) => x !== id))} aria-label={t("analysis.remove", { name: opts.label(id) })} className="min-h-9 rounded-full px-3 text-sm text-white" style={{ background: COLORS[i % COLORS.length] }}>{opts.label(id)} ✕</button>)}
+          {sel.map((id, i) => <button key={id} onClick={() => setSel(sel.filter((x) => x !== id))} aria-label={t("analysis.remove", { name: opts.label(id) })} className="min-h-9 rounded-full px-3 text-sm text-white" style={{ background: seriesColors()[i % 8] }}>{opts.label(id)} ✕</button>)}
           {sel.length === 0 && <span className="muted text-sm">{t("analysis.pick")}</span>}
         </div>
         <div className="max-w-md"><Select label={t("analysis.add")} value="" onChange={(e) => add(e.target.value)} disabled={opts.pending}>
@@ -85,6 +85,7 @@ export function AnalysisPage() {
           <div className="grid gap-3 lg:grid-cols-2">{q.data.series.map((s) => <StatsCard key={s.type} type={s.type} stat={s.stat} range_={range_} label={opts.label(s.type)} />)}</div>
         </>
       )}
+      <FoundCorrelations />
       <CorrelationPanel opts={opts} range_={range_} initial={sel} />
     </div>
   );

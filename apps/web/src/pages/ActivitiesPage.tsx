@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
+import { TrainingLoadPanel } from "../components/insights/TrainingLoadPanel";
 import { Rings } from "../components/Rings";
 import { Button, Card, Empty, ErrorBox, PageHeader, Segmented, Select, Spinner } from "../components/ui";
 import { api } from "../lib/api";
@@ -48,6 +49,8 @@ export function ActivitiesPage() {
         {total && [["workouts.count", formatNumber(total.count, 0)], ["workouts.distance", `${formatNumber(total.distance / 1000, 1)} km`], ["workouts.duration", formatDuration(total.duration)], ["workouts.energy", `${formatNumber(total.energy, 0)} kcal`]].map(([k, v], i) => (
           <Card key={k} className="panel-tone" style={{ "--tone": ["#4c9aff", "#3fcf8e", "#f5a524", "#ff6b7a"][i] } as React.CSSProperties}><div className="muted text-xs">{t(k)}</div><div className="stat-value text-4xl text-[var(--tone,var(--accent))]">{v}</div></Card>))}
       </div>
+
+      <TrainingLoadPanel />
 
       {(rings.data?.length ?? 0) > 0 && (
         <Card>
