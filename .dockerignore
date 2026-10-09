@@ -1,0 +1,11 @@
+.git
+.github
+apps/ios
+**/__pycache__
+**/.venv
+**/node_modules
+**/*.db
+.env
+.env.*
+docs
+tests

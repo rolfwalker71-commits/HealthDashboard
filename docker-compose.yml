@@ -1,0 +1,93 @@
+# Produktions-Compose: nur fertige Images aus GHCR (linux/amd64), keine build:-Anweisungen.
+name: health
+
+x-common: &common
+  restart: unless-stopped
+  platform: linux/amd64
+  security_opt: ["no-new-privileges:true"]
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+
+x-app-env: &app-env
+  HEALTH_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+  HEALTH_REDIS_URL: redis://redis:6379/0
+  HEALTH_SECRET_KEY: ${HEALTH_SECRET_KEY:?HEALTH_SECRET_KEY fehlt}
+  HEALTH_BOOTSTRAP_ADMIN_EMAIL: ${HEALTH_BOOTSTRAP_ADMIN_EMAIL:-}
+  HEALTH_BOOTSTRAP_ADMIN_PASSWORD: ${HEALTH_BOOTSTRAP_ADMIN_PASSWORD:-}
+  TZ: Europe/Zurich
+
+services:
+  db:
+    <<: *common
+    image: postgis/postgis:17-3.5
+    platform: linux/amd64
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD fehlt}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    <<: *common
+    image: redis:7-alpine
+    platform: linux/amd64
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  # Einmalige Migration, wird von scripts/deploy.sh kontrolliert ausgeführt (Profil "tools").
+  migrate:
+    image: ghcr.io/${GHCR_OWNER}/health-api:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    profiles: ["tools"]
+    command: ["alembic", "upgrade", "head"]
+    environment: *app-env
+    networks: [backend]
+    depends_on: { db: { condition: service_healthy } }
+
+  api:
+    <<: *common
+    image: ghcr.io/${GHCR_OWNER}/health-api:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    environment: *app-env
+    networks: [backend]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    <<: *common
+    image: ghcr.io/${GHCR_OWNER}/health-worker:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    environment: *app-env
+    networks: [backend]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  web:
+    <<: *common
+    image: ghcr.io/${GHCR_OWNER}/health-web:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    # Nginx Proxy Manager leitet auf diesen Port weiter und terminiert HTTPS.
+    ports: ["${WEB_PORT:-8080}:8080"]
+    networks: [backend]
+    depends_on: [api]
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  pgdata:
+  redisdata:

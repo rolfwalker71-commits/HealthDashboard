@@ -1,0 +1,57 @@
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from redis.asyncio import Redis
+from sqlalchemy import text
+
+from . import __version__
+from .bootstrap import ensure_bootstrap_admin
+from .config import get_settings
+from .db import get_engine, session_maker
+from .ratelimit import RedisRateLimiter
+from .routers import admin, auth, me
+
+
+def create_app(limiter=None) -> FastAPI:
+    settings = get_settings()
+    redis: Redis | None = None
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        nonlocal redis
+        if limiter is None:
+            redis = Redis.from_url(settings.redis_url)
+            app.state.limiter = RedisRateLimiter(redis)
+        async with session_maker()() as db:
+            await ensure_bootstrap_admin(db, settings)
+        yield
+        if redis:
+            await redis.aclose()
+        await get_engine().dispose()
+
+    app = FastAPI(
+        title="Health Analytics API", version=__version__, lifespan=lifespan,
+        docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None,
+    )
+    if limiter is not None:
+        app.state.limiter = limiter
+    if settings.cors_origins:
+        app.add_middleware(
+            CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True,
+            allow_methods=["*"], allow_headers=["*"],
+        )
+
+    @app.get("/api/health", tags=["system"])
+    async def health() -> dict[str, str]:
+        async with session_maker()() as db:
+            await db.execute(text("SELECT 1"))
+        return {"status": "ok", "version": __version__}
+
+    for r in (auth.router, me.router, admin.router):
+        app.include_router(r, prefix="/api/v1")
+    return app
+
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
