@@ -4,12 +4,23 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAppConfig } from "../lib/queries";
+import { AppleRouteMap } from "./AppleRouteMap";
 import type { RouteData } from "../lib/types";
 
 /** Kartenansicht einer Route (MapLibre). Ohne WebGL oder ohne Kacheln wird die Strecke trotzdem gezeichnet bzw. ein Hinweis gezeigt. */
-export function RouteMap({ route, cursor, height = 320, extra }: {
-  route: RouteData; cursor?: number | null; height?: number; extra?: { coordinates: [number, number][]; color: string }[];
-}) {
+type Props = { route: RouteData; cursor?: number | null; height?: number; extra?: { coordinates: [number, number][]; color: string }[] };
+
+/** Wählt den Kartenanbieter laut Serverkonfiguration: Apple Karten (MapKit JS), sonst OpenStreetMap-Kacheln über MapLibre.
+ *  Schlägt Apple Karten fehl (Skript, Token, Netz), fällt die Ansicht automatisch auf MapLibre zurück. */
+export function RouteMap(props: Props) {
+  const cfg = useAppConfig();
+  const [appleFailed, setAppleFailed] = useState(false);
+  if (cfg.isPending) return <div style={{ height: props.height ?? 320 }} />;
+  if (cfg.data?.map.provider === "apple" && !appleFailed) return <AppleRouteMap {...props} onFail={() => setAppleFailed(true)} />;
+  return <MapLibreRouteMap {...props} />;
+}
+
+function MapLibreRouteMap({ route, cursor, height = 320, extra }: Props) {
   const { t } = useTranslation();
   const cfg = useAppConfig();
   const el = useRef<HTMLDivElement>(null);

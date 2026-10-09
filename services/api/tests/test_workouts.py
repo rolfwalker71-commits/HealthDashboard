@@ -189,3 +189,39 @@ async def test_public_config_requires_login_and_exposes_only_map(client):
     h, _ = await setup(client)
     c = (await client.get("/api/v1/config", headers=h)).json()
     assert set(c) == {"map"} and c["map"]["tiles"] and "{z}" in c["map"]["tiles"][0]
+
+
+async def test_mapkit_token_only_when_configured_and_signed_correctly(client, monkeypatch):
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    import jwt as pyjwt
+
+    from health_api.config import get_settings
+
+    h, _ = await setup(client)
+    assert (await client.get("/api/v1/config/mapkit-token", headers=h)).status_code == 404
+    assert (await client.get("/api/v1/config", headers=h)).json()["map"]["provider"] == "osm"
+
+    key = ec.generate_private_key(ec.SECP256R1())
+    pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
+    pub = key.public_key()
+    monkeypatch.setenv("HEALTH_MAPKIT_TEAM_ID", "TEAM123456")
+    monkeypatch.setenv("HEALTH_MAPKIT_KEY_ID", "KEYID12345")
+    monkeypatch.setenv("HEALTH_MAPKIT_PRIVATE_KEY", pem.replace("\n", "\\n"))  # als Einzeiler aus .env
+    monkeypatch.setenv("HEALTH_MAPKIT_ORIGIN", "https://health.example.ch")
+    get_settings.cache_clear()
+    try:
+        assert (await client.get("/api/v1/config", headers=h)).json()["map"]["provider"] == "apple"
+        r = await client.get("/api/v1/config/mapkit-token", headers=h)
+        assert r.status_code == 200 and r.json()["expires_in"] == 1800
+        tok = r.json()["token"]
+        assert pyjwt.get_unverified_header(tok) == {"alg": "ES256", "kid": "KEYID12345", "typ": "JWT"}
+        claims = pyjwt.decode(tok, pub, algorithms=["ES256"])
+        assert claims["iss"] == "TEAM123456" and claims["origin"] == "https://health.example.ch" and claims["exp"] - claims["iat"] == 1800
+        assert "PRIVATE KEY" not in (await client.get("/api/v1/config", headers=h)).text
+        assert (await client.get("/api/v1/config/mapkit-token")).status_code == 401
+        monkeypatch.setenv("HEALTH_MAPKIT_PRIVATE_KEY", "kein-gueltiger-schluessel")
+        get_settings.cache_clear()
+        assert (await client.get("/api/v1/config/mapkit-token", headers=h)).status_code == 503
+    finally:
+        get_settings.cache_clear()

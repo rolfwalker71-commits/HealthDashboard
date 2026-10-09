@@ -11,6 +11,7 @@ from .config import Settings
 from .db import get_session
 from .models import AuditEvent, Session, User
 from .ratelimit import RateLimiter
+from .rls import bind_user
 from .security import decode_access_token
 
 _bearer = HTTPBearer(auto_error=False)
@@ -75,6 +76,7 @@ async def current_user(
     user = await db.get(User, user_id)
     if active is None or user is None or not user.is_active:
         raise unauthorized
+    await bind_user(db, user.id)
     return user
 
 

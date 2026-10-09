@@ -19,6 +19,7 @@ from .db import get_session
 from .deps import current_user
 from .models import FamilyMember, User
 from .models_share import SharingGrant
+from .rls import bind_user
 
 WORKOUT, GPS = "workout", "gps"
 VIRTUAL_CATEGORY = {"virtual:sleep": "sleep", "virtual:workout": WORKOUT}
@@ -93,4 +94,5 @@ async def data_scope(
     cats = await active_categories(db, owner, user.id) if target and target.is_active else set()
     if target is None or not target.is_active or not cats or not await shared_family(db, owner, user.id):
         raise HTTPException(status.HTTP_403_FORBIDDEN, DENIED)
+    await bind_user(db, target.id)  # lesender Zugriff auf Daten des Besitzers
     return Scope(user=target, viewer=user, categories=cats)

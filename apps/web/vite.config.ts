@@ -39,6 +39,8 @@ export default defineConfig({
       },
     }),
   ],
+  // MapLibre lädt seinen Web-Worker über eine relative URL; das vorgebündelte Modul würde diese Auflösung brechen.
+  optimizeDeps: { exclude: ["maplibre-gl"] },
   server: { proxy: { "/api": "http://localhost:8000" } },
   build: { chunkSizeWarningLimit: 1200 },
   test: {
