@@ -1,8 +1,10 @@
 @import "tailwindcss";
+@import "@fontsource-variable/dosis/wght.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-num: "Dosis Variable", Dosis, ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   /* «brand» ist das Akzentblau (Grafana-artig); alle bestehenden brand-*-Klassen übernehmen es. */
   --color-brand-50: #eff5fd; --color-brand-100: #dce9fb; --color-brand-300: #8ab4f8; --color-brand-500: #4f8ff0;
@@ -43,7 +45,7 @@ button, a, select, input { touch-action: manipulation; }
 .panel-title { font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--text); }
 .panel-link { font-size: 12px; color: var(--muted); }
 .panel-link:hover { color: var(--accent); }
-.stat-value { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; font-weight: 600; line-height: 1.1; }
+.stat-value { font-family: var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: 0; font-weight: 800; line-height: 1; }
 .hover-bg:hover { background: var(--hover); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; border: 2px solid var(--bg); }

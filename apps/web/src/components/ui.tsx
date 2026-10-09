@@ -77,10 +77,10 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
   value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex rounded-md border p-0.5" style={{ borderColor: "var(--border)" }}>
+    <div role="group" aria-label={label} className="inline-flex w-max max-w-none rounded-md border p-0.5" style={{ borderColor: "var(--border)" }}>
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}
-          className={clsx("min-h-9 rounded px-3 text-sm md:min-h-8", o.value === value ? "bg-brand-600 text-white" : "hover-bg")}>
+          className={clsx("min-h-9 whitespace-nowrap rounded px-3 text-sm md:min-h-8", o.value === value ? "bg-brand-600 text-white" : "hover-bg")}>
           {o.label}
         </button>
       ))}

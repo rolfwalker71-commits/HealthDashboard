@@ -60,7 +60,7 @@ function GoalCard({ goal: g, onEdit }: { goal: GoalProgress; onEdit: () => void 
         </div>
       </div>
       <div className="flex items-baseline justify-between gap-2">
-        <div className="text-3xl font-semibold tracking-tight">{fmt(c.value)}</div>
+        <div className="stat-value text-5xl text-[var(--accent)]">{fmt(c.value)}</div>
         <div className="text-sm">{c.has_data ? `${formatNumber(c.progress_pct, 0)} %` : t("goals.noData")}{c.achieved ? ` · ${t("goals.achieved")}` : ""}</div>
       </div>
       <GoalProgressBar pct={c.progress_pct} achieved={c.achieved} label={name} />

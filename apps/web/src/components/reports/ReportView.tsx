@@ -13,7 +13,7 @@ function Tile({ label, value, sub, note }: { label: string; value: string; sub?:
   return (
     <Card className="space-y-1">
       <div className="muted text-xs">{label}</div>
-      <div className="text-2xl font-semibold tracking-tight">{value}</div>
+      <div className="stat-value text-4xl text-[var(--accent)]">{value}</div>
       {sub && <div className="text-xs">{sub}</div>}
       {note && <div className="muted text-xs">{note}</div>}
     </Card>

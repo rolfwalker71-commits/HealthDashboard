@@ -120,7 +120,7 @@ function SeriesBody({ type, kind, stat, range, bucket, height }: { type: string;
 function BigNumber({ value, sub, spark }: { value: string; sub?: string; spark?: React.ReactNode }) {
   return (
     <div className="mt-auto flex flex-col gap-1">
-      <div className="stat-value text-4xl" style={{ color: "var(--accent)" }}>{value}</div>
+      <div className="stat-value text-5xl" style={{ color: "var(--accent)" }}>{value}</div>
       {sub && <div className="muted text-xs">{sub}</div>}
       {spark}
     </div>
@@ -172,7 +172,7 @@ function SleepBody() {
   const seg = (v: number, c: string) => <div style={{ width: `${(v / total) * 100}%`, background: c }} />;
   return (
     <div className="mt-auto space-y-2">
-      <div className="stat-value text-4xl" style={{ color: "var(--accent)" }}>{formatDuration(n.asleep_s)}</div>
+      <div className="stat-value text-5xl" style={{ color: "var(--accent)" }}>{formatDuration(n.asleep_s)}</div>
       <div className="flex h-2 gap-0.5 overflow-hidden rounded-full">{seg(n.deep_s, "#4338ca")}{seg(n.core_s, "#6366f1")}{seg(n.rem_s, "#a855f7")}{seg(n.unspecified_s, "#94a3b8")}{seg(n.awake_s, "#f59e0b")}</div>
       <div className="muted text-xs">{formatDate(`${n.date}T12:00:00`)}{n.efficiency ? ` · ${t("sleep.eff", { v: formatNumber(n.efficiency * 100, 0) })}` : ""}</div>
     </div>

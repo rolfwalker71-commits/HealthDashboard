@@ -107,7 +107,7 @@ export function HealthDetailPage() {
       {sums && sums.n > 0 && (
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {([["min", sums.min], ["max", sums.max], ["avg", sums.avg], ["last", sums.last]] as const).map(([k, v]) => (
-            <Card key={k}><dt className="muted text-xs">{t(`health.${k}`)}</dt><dd className="mt-1 text-xl font-semibold">{v}</dd></Card>
+            <Card key={k}><dt className="muted text-xs">{t(`health.${k}`)}</dt><dd className="stat-value mt-1 text-4xl text-[var(--accent)]">{v}</dd></Card>
           ))}
         </dl>
       )}

@@ -43,11 +43,11 @@ export function SleepPage() {
       {q.isPending ? <Spinner /> : q.isError ? <ErrorBox error={q.error} /> : q.data.nights.length === 0 ? <Empty>{t("sleep.none")}</Empty> : (
         <>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <Card><div className="muted text-xs">{t("sleep.avgAsleep")}</div><div className="text-2xl font-semibold">{q.data.summary.avg_asleep_s ? formatDuration(q.data.summary.avg_asleep_s) : "–"}</div></Card>
-            <Card><div className="muted text-xs">{t("sleep.efficiency")}</div><div className="text-2xl font-semibold">{q.data.summary.avg_efficiency ? `${formatNumber(q.data.summary.avg_efficiency * 100, 0)} %` : "–"}</div></Card>
-            <Card><div className="muted text-xs">{t("sleep.regularity")}</div><div className="text-2xl font-semibold">{q.data.regularity.score != null ? `${formatNumber(q.data.regularity.score, 0)} / 100` : "–"}</div>
+            <Card><div className="muted text-xs">{t("sleep.avgAsleep")}</div><div className="stat-value text-4xl text-[var(--accent)]">{q.data.summary.avg_asleep_s ? formatDuration(q.data.summary.avg_asleep_s) : "–"}</div></Card>
+            <Card><div className="muted text-xs">{t("sleep.efficiency")}</div><div className="stat-value text-4xl text-[var(--accent)]">{q.data.summary.avg_efficiency ? `${formatNumber(q.data.summary.avg_efficiency * 100, 0)} %` : "–"}</div></Card>
+            <Card><div className="muted text-xs">{t("sleep.regularity")}</div><div className="stat-value text-4xl text-[var(--accent)]">{q.data.regularity.score != null ? `${formatNumber(q.data.regularity.score, 0)} / 100` : "–"}</div>
               <div className="muted text-xs">{q.data.regularity.score != null ? t("sleep.regularityDetail", { bed: formatNumber(q.data.regularity.bedtime_sd_min ?? 0, 0), wake: formatNumber(q.data.regularity.wake_sd_min ?? 0, 0) }) : t("sleep.regularityNeed")}</div></Card>
-            <Card><div className="muted text-xs">{t("sleep.nights")}</div><div className="text-2xl font-semibold">{q.data.summary.nights}</div></Card>
+            <Card><div className="muted text-xs">{t("sleep.nights")}</div><div className="stat-value text-4xl text-[var(--accent)]">{q.data.summary.nights}</div></Card>
           </div>
           <Card><Chart option={option} height={300} ariaLabel={t("sleep.chartLabel")} /></Card>
           <ul className="space-y-2">
@@ -107,7 +107,7 @@ export function SleepNightPage() {
       <Link to="/gesundheit/schlaf" className="muted inline-flex min-h-9 items-center gap-1 text-sm"><ArrowLeft className="size-4" aria-hidden />{t("sleep.title")}</Link>
       <PageHeader title={`${t("sleep.night")} ${formatDate(`${day}T12:00:00`, user?.timezone)}`} />
       <p className="muted -mt-3 text-sm">{t("sleep.source", { source: n.source ?? "–" })}</p>
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">{rows.map(([k, v]) => <Card key={k}><dt className="muted text-xs">{k}</dt><dd className="mt-1 text-lg font-semibold">{v}</dd></Card>)}</dl>
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">{rows.map(([k, v]) => <Card key={k}><dt className="muted text-xs">{k}</dt><dd className="stat-value mt-1 text-4xl text-[var(--accent)]">{v}</dd></Card>)}</dl>
       <Card><h2 className="mb-2 font-medium">{t("sleep.stages")}</h2><Chart option={option} height={240} ariaLabel={t("sleep.stages")} /></Card>
     </div>
   );

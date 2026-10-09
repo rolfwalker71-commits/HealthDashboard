@@ -21,7 +21,7 @@ export function GoalWidget({ goalId }: { goalId: string }) {
   return (
     <div className="mt-auto space-y-2">
       <div className="text-sm font-medium">{goalName(g.metric)} · {t(`goals.period.${g.period}`)}</div>
-      <div className="text-3xl font-semibold tracking-tight">{fmt(c.value)}</div>
+      <div className="stat-value text-5xl text-[var(--accent)]">{fmt(c.value)}</div>
       <GoalProgressBar pct={c.progress_pct} achieved={c.achieved} label={goalName(g.metric)} />
       <div className="muted flex justify-between text-xs">
         <span>{t(g.comparison === "lte" ? "goals.targetMax" : "goals.targetMin", { target: fmt(g.target) })}</span>

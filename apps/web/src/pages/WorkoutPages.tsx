@@ -61,7 +61,7 @@ export function WorkoutDetailPage() {
       <PageHeader title={sportLabel(t, d.activity_name)} />
       <p className="muted -mt-3 text-sm">{formatDateTime(d.start_at, user?.timezone)} – {formatDateTime(d.end_at, user?.timezone).slice(11)}{d.source_name ? ` · ${d.source_name}` : ""}</p>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {stats.map(([k, v]) => <Card key={k}><dt className="muted text-xs">{k}</dt><dd className="mt-1 text-xl font-semibold">{v}</dd></Card>)}
+        {stats.map(([k, v]) => <Card key={k}><dt className="muted text-xs">{k}</dt><dd className="stat-value mt-1 text-4xl text-[var(--accent)]">{v}</dd></Card>)}
       </dl>
       {d.has_route && (
         <Card className="space-y-3">

@@ -41,12 +41,12 @@ export function ActivitiesPage() {
         <div className="w-48"><Select label={t("workouts.sport")} value={sport} onChange={(e) => setSport(e.target.value)}>
           <option value="">{t("workouts.allSports")}</option>{sports.map((s) => <option key={s} value={s}>{sportLabel(t, s)}</option>)}</Select></div>
         <label className="block space-y-1 text-sm"><span className="muted">{t("workouts.minKm")}</span>
-          <input type="number" min={0} step={1} value={minKm} onChange={(e) => setMinKm(e.target.value)} className="min-h-11 w-28 rounded-md border bg-[var(--surface)] px-3" style={{ borderColor: "var(--border)" }} /></label>
+          <input type="number" min={0} step={1} value={minKm} onChange={(e) => setMinKm(e.target.value)} className="min-h-10 w-28 rounded-md border bg-[var(--surface-2)] px-3 text-sm md:min-h-9" style={{ borderColor: "var(--border)" }} /></label>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {total && [["workouts.count", formatNumber(total.count, 0)], ["workouts.distance", `${formatNumber(total.distance / 1000, 1)} km`], ["workouts.duration", formatDuration(total.duration)], ["workouts.energy", `${formatNumber(total.energy, 0)} kcal`]].map(([k, v]) => (
-          <Card key={k}><div className="muted text-xs">{t(k)}</div><div className="text-2xl font-semibold">{v}</div></Card>))}
+          <Card key={k}><div className="muted text-xs">{t(k)}</div><div className="stat-value text-4xl text-[var(--accent)]">{v}</div></Card>))}
       </div>
 
       {(rings.data?.length ?? 0) > 0 && (
