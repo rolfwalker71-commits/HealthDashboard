@@ -6,6 +6,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ..aggregate import local_day, recompute_days, user_tz
 from ..catalog import load_catalog, types_by_id
 from ..db import get_session
 from ..deps import current_user
@@ -76,8 +77,17 @@ async def upload_batch(
             source_device=s.source_device, sample_metadata=s.metadata, upload_device_id=device.id,
         ))
 
+    tz = user_tz(user)
+    affected_days = {local_day(s.start, tz) for s in new}
     deleted = 0
     if body.deleted_uuids:
+        gone = await db.scalars(
+            select(HealthSample.start_at).where(
+                HealthSample.user_id == user.id, HealthSample.type == body.data_type,
+                HealthSample.hk_uuid.in_(body.deleted_uuids),
+            )
+        )
+        affected_days |= {local_day(g, tz) for g in gone}
         res = await db.execute(
             delete(HealthSample).where(
                 HealthSample.user_id == user.id, HealthSample.hk_uuid.in_(body.deleted_uuids)
@@ -87,6 +97,8 @@ async def upload_batch(
         for u in body.deleted_uuids:
             db.add(SyncDeletion(user_id=user.id, device_id=device.id, hk_uuid=u, data_type=body.data_type))
 
+    await db.flush()
+    await recompute_days(db, user, body.data_type, affected_days)
     now = datetime.now(UTC)
     state = await db.scalar(
         select(SyncState).where(SyncState.device_id == device.id, SyncState.data_type == body.data_type)

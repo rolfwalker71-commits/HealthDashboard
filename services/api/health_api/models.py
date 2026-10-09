@@ -1,9 +1,9 @@
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
 from sqlalchemy import (
-    JSON, BigInteger, Boolean, DateTime, Float, ForeignKey, Index, Integer, MetaData, String, Text,
+    JSON, BigInteger, Boolean, Date, DateTime, Float, ForeignKey, Index, Integer, MetaData, String, Text,
     UniqueConstraint, Uuid,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -237,6 +237,48 @@ class SyncError(Base):
     message: Mapped[str] = mapped_column(String(500))
     occurred_at: Mapped[datetime] = _ts(default=utcnow)
     __table_args__ = (Index("ix_sync_errors_user_id", "user_id"),)
+
+
+class DailyAggregate(Base):
+    """Reproduzierbare Tagesaggregation aus den Rohdaten (siehe aggregate.py). Tag = Kalendertag in der Benutzerzeitzone."""
+
+    __tablename__ = "daily_aggregates"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    type: Mapped[str] = mapped_column(String(96))
+    day: Mapped[date] = mapped_column(Date)
+    count: Mapped[int] = mapped_column(Integer)
+    sum: Mapped[float | None] = mapped_column(Float, nullable=True)
+    min: Mapped[float | None] = mapped_column(Float, nullable=True)
+    max: Mapped[float | None] = mapped_column(Float, nullable=True)
+    avg: Mapped[float | None] = mapped_column(Float, nullable=True)
+    duration_s: Mapped[float | None] = mapped_column(Float, nullable=True)
+    primary_source: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    __table_args__ = (UniqueConstraint("user_id", "type", "day", name="uq_daily_aggregates_user_type_day"),)
+
+
+class Dashboard(Base):
+    __tablename__ = "dashboards"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(String(120))
+    position: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = _ts(default=utcnow)
+    updated_at: Mapped[datetime] = _ts(default=utcnow, onupdate=utcnow)
+    __table_args__ = (Index("ix_dashboards_user_id", "user_id"),)
+
+
+class DashboardWidget(Base):
+    __tablename__ = "dashboard_widgets"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    dashboard_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("dashboards.id", ondelete="CASCADE"))
+    kind: Mapped[str] = mapped_column(String(32))
+    title: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    config: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    position: Mapped[int] = mapped_column(Integer, default=0)
+    width: Mapped[int] = mapped_column(Integer, default=1)
+    height: Mapped[int] = mapped_column(Integer, default=1)
+    __table_args__ = (Index("ix_dashboard_widgets_dashboard_id", "dashboard_id"),)
 
 
 def as_utc(dt: datetime) -> datetime:

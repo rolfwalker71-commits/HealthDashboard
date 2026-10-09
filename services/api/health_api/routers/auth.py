@@ -1,7 +1,7 @@
 import uuid
 from datetime import UTC, datetime, timedelta
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response, status
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -14,7 +14,7 @@ from ..models import (
 from ..ratelimit import RateLimiter
 from ..schemas import (
     AcceptInvitationIn, LoginIn, PasswordChangeIn, PasswordResetConfirmIn, RefreshIn,
-    TokenOut, UserOut,
+    TokenOut, UserOut, WebTokenOut,
 )
 from ..security import (
     create_access_token, hash_password, hash_token, needs_rehash, new_token, verify_password,
@@ -207,3 +207,62 @@ async def change_password(
     )
     await audit(db, "auth.password_changed", user_id=user.id, ip=client_ip(request))
     await db.commit()
+
+
+# ---------- Web-PWA: Refresh-Token als HttpOnly-Cookie ----------
+COOKIE = "hd_refresh"
+COOKIE_PATH = "/api/v1/auth/web"
+
+
+def _require_xhr(request: Request) -> None:
+    """CSRF-Schutz: Cross-Site-Formulare können diesen Header nicht setzen (zusätzlich SameSite=Strict)."""
+    if request.headers.get("x-requested-with") != "health-web":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Ungültige Anfrage.")
+
+
+def _set_cookie(response: Response, token: str, settings: Settings) -> None:
+    response.set_cookie(
+        COOKIE, token, max_age=settings.refresh_token_days * 86400, path=COOKIE_PATH,
+        httponly=True, secure=settings.cookie_secure, samesite="strict",
+    )
+
+
+@router.post("/web/login", response_model=WebTokenOut)
+async def web_login(
+    body: LoginIn, request: Request, response: Response,
+    db: AsyncSession = Depends(get_session), limiter: RateLimiter = Depends(get_limiter),
+    settings: Settings = Depends(get_settings),
+) -> WebTokenOut:
+    _require_xhr(request)
+    tokens = await login(body.model_copy(update={"device": None}), request, db, limiter, settings)
+    _set_cookie(response, tokens.refresh_token, settings)
+    return WebTokenOut(access_token=tokens.access_token, expires_in=tokens.expires_in)
+
+
+@router.post("/web/refresh", response_model=WebTokenOut)
+async def web_refresh(
+    request: Request, response: Response,
+    hd_refresh: str | None = Cookie(default=None),
+    db: AsyncSession = Depends(get_session), settings: Settings = Depends(get_settings),
+) -> WebTokenOut:
+    _require_xhr(request)
+    if not hd_refresh:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Nicht angemeldet.")
+    try:
+        tokens = await refresh(RefreshIn(refresh_token=hd_refresh), request, db, settings)
+    except HTTPException:
+        response.delete_cookie(COOKIE, path=COOKIE_PATH)
+        raise
+    _set_cookie(response, tokens.refresh_token, settings)
+    return WebTokenOut(access_token=tokens.access_token, expires_in=tokens.expires_in)
+
+
+@router.post("/web/logout", status_code=status.HTTP_204_NO_CONTENT)
+async def web_logout(
+    request: Request, response: Response, hd_refresh: str | None = Cookie(default=None),
+    db: AsyncSession = Depends(get_session),
+) -> None:
+    _require_xhr(request)
+    if hd_refresh:
+        await logout(RefreshIn(refresh_token=hd_refresh), db)
+    response.delete_cookie(COOKIE, path=COOKIE_PATH)

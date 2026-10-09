@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
@@ -42,6 +42,12 @@ class TokenOut(BaseModel):
     token_type: str = "bearer"
     expires_in: int
     device_id: uuid.UUID | None = None
+
+
+class WebTokenOut(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    expires_in: int
 
 
 class UserOut(ORM):
@@ -185,3 +191,74 @@ class SyncStatusOut(BaseModel):
     states: list[SyncStateOut]
     devices: list[DeviceSyncOut]
     last_error: SyncErrorOut | None
+
+
+# ---------- Daten ----------
+class TypeSummary(BaseModel):
+    type: str
+    count: int
+    first_at: datetime
+    last_at: datetime
+
+
+class SeriesPoint(BaseModel):
+    bucket: date
+    count: int
+    days: int
+    sum: float | None
+    min: float | None
+    max: float | None
+    avg: float | None
+    duration_s: float | None
+
+
+class SeriesOut(BaseModel):
+    type: str
+    unit: str | None
+    aggregation: str
+    bucket: str
+    points: list[SeriesPoint]
+
+
+class LatestOut(BaseModel):
+    type: str
+    value: float | None
+    unit: str | None
+    category_value: int | None
+    at: datetime
+    source_name: str | None
+
+
+class RawSample(BaseModel):
+    start: datetime
+    end: datetime
+    value: float | None
+    category_value: int | None
+    source_name: str | None
+
+
+# ---------- Dashboards ----------
+class WidgetIn(BaseModel):
+    id: uuid.UUID | None = None
+    kind: str = Field(pattern="^(metric|trend|bar|number|sleep|workouts|goal|activity_rings|text)$")
+    title: str | None = Field(default=None, max_length=120)
+    config: dict[str, str | int | float | bool | None] = Field(default_factory=dict)
+    width: int = Field(default=1, ge=1, le=3)
+    height: int = Field(default=1, ge=1, le=3)
+
+
+class WidgetOut(WidgetIn):
+    id: uuid.UUID
+    position: int
+
+
+class DashboardIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    widgets: list[WidgetIn] = Field(default_factory=list, max_length=60)
+
+
+class DashboardOut(BaseModel):
+    id: uuid.UUID
+    name: str
+    position: int
+    widgets: list[WidgetOut]

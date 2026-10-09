@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     bootstrap_admin_email: str | None = None
     bootstrap_admin_password: str | None = None
 
+    cookie_secure: bool = True
     cors_origins: list[str] = []
     environment: str = "production"
 

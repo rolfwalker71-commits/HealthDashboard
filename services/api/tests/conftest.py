@@ -2,6 +2,7 @@ import os
 
 os.environ.setdefault("HEALTH_SECRET_KEY", "test-secret-key-test-secret-key-0123456789")
 os.environ.setdefault("HEALTH_PASSWORD_MIN_LENGTH", "12")
+os.environ.setdefault("HEALTH_COOKIE_SECURE", "false")
 
 import pytest
 from alembic import command
