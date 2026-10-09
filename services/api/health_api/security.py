@@ -40,7 +40,7 @@ def create_access_token(user_id: uuid.UUID, chain_id: uuid.UUID) -> tuple[str, i
     s = get_settings()
     ttl = timedelta(minutes=s.access_token_minutes)
     now = datetime.now(UTC)
-    payload = {"sub": str(user_id), "sid": str(chain_id), "iat": now, "exp": now + ttl}
+    payload = {"sub": str(user_id), "sid": str(chain_id), "jti": uuid.uuid4().hex, "iat": now, "exp": now + ttl}
     return jwt.encode(payload, s.secret_key, algorithm=_ALGO), int(ttl.total_seconds())
 
 
