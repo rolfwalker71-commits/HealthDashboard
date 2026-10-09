@@ -29,7 +29,10 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD fehlt}
       POSTGRES_DB: ${POSTGRES_DB}
-    volumes: [pgdata:/var/lib/postgresql/data]
+      HEALTH_APP_DB_PASSWORD: ${HEALTH_APP_DB_PASSWORD:?HEALTH_APP_DB_PASSWORD fehlt}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init-roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
     networks: [backend]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
@@ -64,7 +67,11 @@ services:
     <<: *common
     image: ghcr.io/${GHCR_OWNER}/health-api:${IMAGE_TAG:-latest}
     platform: linux/amd64
-    environment: *app-env
+    environment:
+      <<: *app-env
+      # Die API verbindet sich mit der eingeschränkten Rolle; Row-Level Security ist aktiv.
+      HEALTH_DATABASE_URL: postgresql+asyncpg://health_app:${HEALTH_APP_DB_PASSWORD}@db:5432/${POSTGRES_DB}
+      HEALTH_RLS: "true"
     volumes: ["./backups/ledger:/ledger"]  # Löschprotokoll liegt ausserhalb der Datenbank (siehe docs/BACKUP.md)
     networks: [backend]
     depends_on:

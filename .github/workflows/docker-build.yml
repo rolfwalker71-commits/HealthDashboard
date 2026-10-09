@@ -173,3 +173,67 @@ jobs:
             echo "- Tags:"
             echo '${{ steps.meta.outputs.tags }}' | sed 's/^/  - /'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # Deployment-Smoke-Test: startet den vollständigen Stack aus den soeben veröffentlichten Images (wie auf dem Proxmox-LXC)
+  # und prüft Anmeldung, Upload, Datenbankrolle, Backup und Restore-Test. Ohne echte Daten.
+  smoke-deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: .env nur für diesen Test erzeugen
+        run: |
+          pw="ci-test-$(openssl rand -hex 8)"
+          echo "::add-mask::$pw"
+          cat > .env <<ENV
+          GHCR_OWNER=${GITHUB_REPOSITORY_OWNER,,}
+          IMAGE_TAG=sha-${GITHUB_SHA}
+          POSTGRES_USER=health
+          POSTGRES_DB=health
+          POSTGRES_PASSWORD=$(openssl rand -hex 16)
+          HEALTH_APP_DB_PASSWORD=$(openssl rand -hex 16)
+          HEALTH_SECRET_KEY=$(openssl rand -hex 32)
+          HEALTH_BOOTSTRAP_ADMIN_EMAIL=ci@example.com
+          HEALTH_BOOTSTRAP_ADMIN_PASSWORD=$pw
+          WEB_PORT=18080
+          ENV
+          sed -i 's/^ *//' .env
+      - name: Deployment wie in Produktion (scripts/deploy.sh)
+        run: SKIP_BACKUP=1 scripts/deploy.sh
+      - name: Anmeldung, Upload und Status über den Webserver prüfen
+        run: |
+          set -euo pipefail
+          . ./.env
+          B=http://127.0.0.1:${WEB_PORT}/api/v1
+          tok=$(curl -fsS -X POST $B/auth/login -H 'Content-Type: application/json' \
+            -d "{\"email\":\"$HEALTH_BOOTSTRAP_ADMIN_EMAIL\",\"password\":\"$HEALTH_BOOTSTRAP_ADMIN_PASSWORD\",\"device\":{\"name\":\"CI\",\"platform\":\"other\"}}")
+          at=$(echo "$tok" | jq -r .access_token); dev=$(echo "$tok" | jq -r .device_id)
+          curl -fsS -X POST $B/sync/batches -H "Authorization: Bearer $at" -H 'Content-Type: application/json' -d "{
+            \"batch_id\":\"$(cat /proc/sys/kernel/random/uuid)\",\"device_id\":\"$dev\",\"data_type\":\"HKQuantityTypeIdentifierStepCount\",\"anchor\":null,\"history_complete\":false,
+            \"samples\":[{\"hk_uuid\":\"$(cat /proc/sys/kernel/random/uuid)\",\"start\":\"2026-05-01T08:00:00Z\",\"end\":\"2026-05-01T08:05:00Z\",\"value\":120,\"unit\":\"count\"}]}"
+          test "$(curl -fsS $B/sync/status -H "Authorization: Bearer $at" | jq .total_samples)" = "1"
+          curl -fsS http://127.0.0.1:${WEB_PORT}/ | grep -q "Health Analytics"
+          # Datenbank: API arbeitet mit der eingeschränkten Rolle, Besitzerrolle ist getrennt
+          docker compose exec -T db psql -U health -d health -Atc "select rolsuper, rolbypassrls from pg_roles where rolname='health_app'" | grep -qx 'f|f'
+          test "$(docker compose exec -T db psql -U health -d health -Atc "select count(*) from pg_stat_activity where usename='health_app'")" -ge 1
+      - name: Sicherung und Restore-Test im Stack
+        run: |
+          set -euo pipefail
+          docker compose up -d backup
+          docker compose exec -T backup sh /scripts/backup.sh smoke
+          docker compose exec -T -e EXPECT_MIN_USERS=1 backup sh /scripts/restore-test.sh
+          ls -l backups/dumps
+      - name: Logs bei Fehler
+        if: failure()
+        run: docker compose logs --tail=80 api worker db web backup
+      - name: Aufräumen
+        if: always()
+        run: docker compose down -v
