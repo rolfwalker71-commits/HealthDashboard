@@ -129,6 +129,11 @@ button, a, select, input { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) { .panel, .tile, .skeleton, .spark-in { animation: none; } .tile-pressable { transition: none; } }
 
 /* Fly-in von rechts */
-.side-veil { animation: fade-in .2s ease both; }
+@keyframes slide-out { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+.side-veil { animation: fade-in .26s ease both; }
 .side-panel { animation: slide-in .26s cubic-bezier(.2, .7, .2, 1) both; }
-@media (prefers-reduced-motion: reduce) { .side-veil, .side-panel { animation: none; } }
+/* Beim Schliessen dieselbe Bewegung rückwärts: gleiche Dauer, gespiegelte Kurve */
+.side-veil-out { animation: fade-out .26s ease both; }
+.side-panel-out { animation: slide-out .26s cubic-bezier(.8, 0, .8, .3) both; }
+@media (prefers-reduced-motion: reduce) { .side-veil, .side-panel, .side-veil-out, .side-panel-out { animation: none; } }

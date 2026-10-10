@@ -28,11 +28,19 @@ test("Gesundheitsdaten: Liste mit Verläufen, Fly-in und Detailseite", async ({ 
   const panel = page.getByRole("dialog", { name: "Schritte" });
   await expect(panel.getByRole("img", { name: /Diagramm/ })).toBeVisible();
   await expect(panel.getByRole("heading", { name: "Was bedeutet das?" })).toBeVisible();
+  // Beim Schliessen fährt das Panel hinaus (gleiche Bewegung wie beim Öffnen), statt sofort zu verschwinden
+  await page.evaluate(() => {
+    (window as unknown as { sawExit: boolean }).sawExit = false;
+    new MutationObserver(() => { if (document.querySelector(".side-panel-out")) (window as unknown as { sawExit: boolean }).sawExit = true; })
+      .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+  });
   await page.keyboard.press("Escape");
   await expect(panel).toHaveCount(0);
+  expect(await page.evaluate(() => (window as unknown as { sawExit: boolean }).sawExit)).toBe(true);
   await page.getByRole("button", { name: "Schritte im Detail öffnen" }).click();
   await page.getByRole("dialog", { name: "Schritte" }).getByRole("link", { name: /Vollständige Seite/ }).click();
   await expect(page).toHaveURL(/\/gesundheit\/HKQuantityTypeIdentifierStepCount$/);
+  await expect(page.locator('[role="dialog"]')).toHaveCount(0); // Fly-in ist ganz ausgefahren (beim Hinausfahren ist er für Hilfsmittel schon verborgen)
   await expect(page.getByRole("heading", { name: "Schritte" })).toBeVisible();
   await expect(page.getByText(/Tage ohne Messung bleiben leer/)).toBeVisible();
   await expect(page.getByRole("img", { name: /Diagramm/ })).toBeVisible();

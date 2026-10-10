@@ -53,11 +53,22 @@ export function PanelProvider({ children }: { children: ReactNode }) {
 const FOCUSABLE = 'a[href],button:not([disabled]),textarea,input,select,[tabindex]:not([tabindex="-1"])';
 
 /** Fly-in von rechts: Esc oder Klick daneben schliesst, Fokus bleibt im Panel und kehrt zurück. */
-export function SidePanel({ title, eyebrow, accent, onClose, onBack, children, footer, wide = false }: {
+/** Dauer der Ein- und Ausfahrt in Millisekunden (muss zu den Animationen in index.css passen). */
+export const PANEL_MS = 260;
+
+export function SidePanel({ title, eyebrow, accent, onClose, onBack, children, footer, wide = false, closing = false, onExited }: {
   title: string; eyebrow?: string; accent?: string; onClose: () => void; onBack?: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean;
+  /** Das Panel fährt gerade hinaus; nach der Animation wird `onExited` aufgerufen. */
+  closing?: boolean; onExited?: () => void;
 }) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!closing) return;
+    const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const id = window.setTimeout(() => onExited?.(), reduce ? 0 : PANEL_MS);
+    return () => window.clearTimeout(id);
+  }, [closing, onExited]);
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
     ref.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus({ preventScroll: true });
@@ -79,10 +90,10 @@ export function SidePanel({ title, eyebrow, accent, onClose, onBack, children, f
   }, [onClose]);
 
   return createPortal(
-    <div className="fixed inset-0 z-50">
-      <div className="side-veil absolute inset-0 bg-black/45" onClick={onClose} aria-hidden />
+    <div className={`fixed inset-0 z-50 ${closing ? "pointer-events-none" : ""}`} aria-hidden={closing || undefined}>
+      <div className={`${closing ? "side-veil-out" : "side-veil"} absolute inset-0 bg-black/45`} onClick={onClose} aria-hidden />
       <div ref={ref} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}
-        className={`side-panel absolute inset-y-0 right-0 flex w-full flex-col outline-none ${wide ? "sm:w-[min(760px,100vw)]" : "sm:w-[min(620px,100vw)]"}`}
+        className={`${closing ? "side-panel-out" : "side-panel"} absolute inset-y-0 right-0 flex w-full flex-col outline-none ${wide ? "sm:w-[min(760px,100vw)]" : "sm:w-[min(620px,100vw)]"}`}
         style={{ background: "var(--surface)", color: "var(--text)", boxShadow: "-18px 0 48px -20px rgba(0,0,0,.55)" }}>
         <header className="flex items-start justify-between gap-3 px-5 pb-3 sm:px-7" style={{ paddingTop: "max(1.25rem, env(safe-area-inset-top))" }}>
           <div className="min-w-0">

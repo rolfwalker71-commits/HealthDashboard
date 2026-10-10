@@ -1,11 +1,11 @@
 import { ArrowRight } from "lucide-react";
-import { useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { AskCoachButton, GroupExplainer, MetricExplainer, TermExplainer } from "./Explain";
 import { MetricDetail } from "./MetricDetail";
 import { DeltaChip } from "./DeltaChip";
-import { SidePanel, usePanels } from "./Panels";
+import { SidePanel, usePanels, type PanelState } from "./Panels";
 import { CoachBody } from "./coach/CoachPanel";
 import { Spinner } from "./ui";
 import { formatValue } from "../lib/catalog";
@@ -16,18 +16,25 @@ import { denseSeries, daysBetween, fetchWindow, sparkStats, toneOfType } from ".
 
 /** Rendert das aktuelle Fly-in (Messwert, Kategorie, Begriff oder Coach). */
 export function PanelHost() {
-  const { current, close, back, depth } = usePanels();
+  const { current: active, close, back, depth } = usePanels();
   const { t } = useTranslation();
   const { map, name } = useCatalogMap();
+  // Beim Schliessen bleibt der zuletzt gezeigte Inhalt stehen, bis die Ausfahrt fertig ist.
+  const [last, setLast] = useState<PanelState | null>(null);
+  useEffect(() => { if (active) setLast(active); }, [active]);
+  const exited = useCallback(() => setLast(null), []);
+  const current = active ?? last;
+  const closing = !active && !!last;
   if (!current) return null;
   const onBack = depth > 1 ? back : undefined;
+  const exit = { closing, onExited: exited };
   switch (current.kind) {
     case "metric": {
       const spec = map.get(current.type);
       const tone = toneOfType(current.type, spec?.group);
       return (
         <SidePanel title={name(current.type)} eyebrow={spec ? t(`group.${spec.group}`, { defaultValue: spec.group }) : undefined}
-          accent={inkColor(tone)} onClose={close} onBack={onBack} wide
+          accent={inkColor(tone)} onClose={close} onBack={onBack} wide {...exit}
           footer={(
             <div className="flex flex-wrap items-center justify-between gap-2">
               <AskCoachButton context={{ metric: current.type, screen: "metric" }} prompt={t("coach.prompt.metric", { name: name(current.type) })} label={t("coach.askShort")} />
@@ -43,21 +50,21 @@ export function PanelHost() {
     case "group":
       return (
         <SidePanel title={t(`group.${current.group}`, { defaultValue: current.group })} eyebrow={t("explain.category")} accent={inkColor(current.group)}
-          onClose={close} onBack={onBack}
+          onClose={close} onBack={onBack} {...exit}
           footer={<AskCoachButton context={{ group: current.group, screen: "group" }} prompt={t("coach.prompt.group", { name: t(`group.${current.group}`, { defaultValue: current.group }) })} />}>
           <GroupExplainer group={current.group} />
         </SidePanel>
       );
     case "term":
       return (
-        <SidePanel title={t(`glossary.term.${current.term}.title`, { defaultValue: current.term })} eyebrow={t("explain.term")} onClose={close} onBack={onBack}
+        <SidePanel title={t(`glossary.term.${current.term}.title`, { defaultValue: current.term })} eyebrow={t("explain.term")} onClose={close} onBack={onBack} {...exit}
           footer={<AskCoachButton context={{ screen: "term" }} prompt={t("coach.prompt.term", { name: t(`glossary.term.${current.term}.title`, { defaultValue: current.term }) })} />}>
           <TermExplainer term={current.term} />
         </SidePanel>
       );
     case "coach":
       return (
-        <SidePanel title={t("coach.name")} eyebrow={t("coach.eyebrow")} onClose={close} onBack={onBack}>
+        <SidePanel title={t("coach.name")} eyebrow={t("coach.eyebrow")} onClose={close} onBack={onBack} {...exit}>
           <CoachBody context={current.context} prompt={current.prompt} nonce={current.nonce} />
         </SidePanel>
       );
