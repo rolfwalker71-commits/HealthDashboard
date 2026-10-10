@@ -23,6 +23,7 @@ Status und offene Punkte: [PROGRESS.md](PROGRESS.md) · Plan: [IMPLEMENTATION_PL
 | Sicherheit und Datenschutz | [docs/SECURITY.md](docs/SECURITY.md) |
 | HealthKit-Kompatibilitäts- und Berechtigungsmatrix | [docs/HEALTHKIT_COMPATIBILITY.md](docs/HEALTHKIT_COMPATIBILITY.md) |
 | KI-Integration | [docs/AI.md](docs/AI.md) |
+| Oberfläche, Erklärungen und Coach | [docs/UI.md](docs/UI.md) |
 | Berichte, Benachrichtigungen, Push | [docs/REPORTS_NOTIFICATIONS.md](docs/REPORTS_NOTIFICATIONS.md) |
 | Karten (Apple Karten / OpenStreetMap) | [docs/MAPS.md](docs/MAPS.md) |
 | Leistungsmessung | [docs/PERFORMANCE.md](docs/PERFORMANCE.md) |

@@ -2,7 +2,7 @@
 
 **Architektur-Nachtrag 09.10.2026 übernommen:** Native iOS-App = HealthKit (schlank), Web-PWA = alle Analysen. Siehe DECISIONS 12–15.
 
-Stand: 09.10.2026 (Phase 5 und 6 abgeschlossen, CI komplett grün (Lauf #24))
+Stand: 10.10.2026 (Phase 5 und 6 abgeschlossen, CI komplett grün (Lauf #24); Design «Farbfelder», Erklärungen und Coach lokal geprüft)
 
 ## Phase 5 – KI, Berichte, Benachrichtigungen, Ziele, Freigaben (abgeschlossen)
 
@@ -16,6 +16,15 @@ Nicht getestet: echte KI-Anbieter, Web Push auf einem echten iPhone, Apple Karte
 - **Neue Funktionen:** Tagesform (0–100 gegen den eigenen 28-Tage-Schnitt), Wochenrückblick (Karte und Mitteilung montags ab 07:00), Vergleich mit der Vorperiode und globaler Zeitraum im Dashboard, Dashboard-Vorlagen, Kalender-Heatmap, Richtwertbänder und Ausreisser-Markierung, Notizen/Ereignisse in Diagrammen, Trainingsbelastung (Schätzung), automatisch gefundene Zusammenhänge, Familienübersicht, KI-Schnellfragen, CSV-Export je Messgrösse. Doku: `docs/INSIGHTS.md`.
 - **iOS:** Onboarding in drei Schritten, Home-Bildschirm-Widget (nur Status, keine Gesundheitswerte), korrigierte Mitteilung bei ausbleibendem Sync (48 h), Sync erst nach der Health-Freigabe, gesperrte Health-Datenbank (HKError 6) wird zurückgestellt.
 - **Nicht umgesetzt:** Apple-Watch-Komplikation (braucht eigenes watchOS-Target und eigene App-ID, ohne Gerät nicht prüfbar), Teilen-Link für Berichte (sicherheitsrelevant), 2FA/Passkeys und Offsite-Backup (vom Nutzer zurückgestellt).
+
+## Design «Farbfelder», Erklärungen und Coach (10.10.2026)
+
+- **Oberfläche:** Entwurf C umgesetzt (Farbfelder, Pillen-Navigation, Fly-in von rechts), Zahlen in Big Shoulders Display, Text in Hanken Grotesk. Dunkelmodus und Smartphone-Ansicht geprüft.
+- **Gesundheit:** Verläufe in allen Kacheln und Zeilen, gemeinsame Zeitachse, «Heute ungewöhnlich», Fly-in mit Details. Neuer Sammelabruf `GET /data/sparklines`.
+- **Erklärungen:** Lexikon für 12 Kategorien, 176 Messgrössen und 8 Begriffe (de/en), im Fly-in, auf der Detailseite und hinter jedem «?».
+- **Coach:** Persona des KI-Agenten mit Kontext; drei neue Werkzeuge (Tagesform, Trainingsbelastung, Wochenrückblick). Doku: `docs/UI.md`, `docs/AI.md`.
+- **Geprüft:** 235 Backend-Tests (5 übersprungen), Ruff; 95 Web-Unit-Tests, 94 E2E-Läufe (47 je Desktop und iPhone-Ansicht).
+- **Nicht geprüft:** Coach mit echtem KI-Anbieter (Qualität der Antworten, Werkzeugaufrufe), Erklärtexte durch eine Fachperson (Richtwerte siehe `docs/UI.md`), iPad/Tablet-Breiten ausserhalb der Playwright-Geräte.
 
 ## Phase 3 – Web-PWA (abgeschlossen)
 

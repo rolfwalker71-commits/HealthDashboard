@@ -1,6 +1,6 @@
 # Tests
 
-Stand: 09.10.2026. Lokal ausgeführt (Python 3.13 per uv): 219 Backend-Tests bestanden, 5 übersprungen (SQLite; PostgreSQL 17 mit RLS: 224 bestanden), Ruff; 78 Web-Unit-Tests, 86 Web-E2E-Läufe (43 Tests je Desktop und iPhone-Ansicht, Playwright, mit stabil laufendem Vorschau-Server); 99 Swift-Tests (`swift test`), Simulator-Build.
+Stand: 10.10.2026. Lokal ausgeführt (Python 3.13 per uv): 235 Backend-Tests bestanden, 5 übersprungen (SQLite; PostgreSQL 17 mit RLS ausser Reichweite dieses Laufs), Ruff; 95 Web-Unit-Tests, 94 Web-E2E-Läufe (47 Tests je Desktop und iPhone-Ansicht, Playwright); Swift-Tests unverändert (99, Stand 09.10.2026).
 
 | Bereich | Wo | Status |
 |---|---|---|
