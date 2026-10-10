@@ -52,6 +52,39 @@ async def series(
     return SeriesOut(type=type, unit=spec.get("unit"), aggregation=spec["aggregation"], bucket=bucket, points=points)
 
 
+MAX_SPARKLINES = 60
+
+
+@router.get("/sparklines", response_model=list[SeriesOut])
+async def sparklines(
+    types: str = Query(max_length=8000, description=f"Kommagetrennte Datentypen (höchstens {MAX_SPARKLINES})"),
+    start: date | None = Query(default=None, alias="from"), end: date | None = Query(default=None, alias="to"),
+    bucket: str = Query(default="day"), scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session),
+) -> list[SeriesOut]:
+    """Sammelabruf für Verläufe (Mini-Diagramme): je Datentyp ein Eintrag in der Form von /series, in der angefragten Reihenfolge.
+
+    Mit nur einer Abfrage auf die Tagesaggregate. Unbekannte Typen und Typen, die der Freigabebereich nicht erlaubt, werden still
+    ausgelassen (kein 403/404, damit die Familienansicht nicht bricht). Typen ohne Daten erscheinen mit leerer Punkteliste."""
+    if bucket not in BUCKETS:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Ungültiges Intervall.")
+    wanted = list(dict.fromkeys(t for t in (x.strip() for x in types.split(",")) if t))  # ohne Leerwerte und Doppelte
+    if len(wanted) > MAX_SPARKLINES:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"Höchstens {MAX_SPARKLINES} Datentypen je Abruf.")
+    catalog = types_by_id()
+    allowed = [t for t in wanted if t in catalog and scope.allows(category_of_type(t))]
+    by_type: dict[str, list[DailyAggregate]] = {t: [] for t in allowed}
+    if allowed:
+        q = select(DailyAggregate).where(DailyAggregate.user_id == scope.user.id, DailyAggregate.type.in_(allowed))
+        if start:
+            q = q.where(DailyAggregate.day >= start)
+        if end:
+            q = q.where(DailyAggregate.day <= end)
+        for row in await db.scalars(q.order_by(DailyAggregate.type, DailyAggregate.day)):
+            by_type[row.type].append(row)
+    return [SeriesOut(type=t, unit=catalog[t].get("unit"), aggregation=catalog[t]["aggregation"], bucket=bucket,
+                      points=bucket_rows(by_type[t], bucket)) for t in allowed]
+
+
 @router.get("/latest", response_model=list[LatestOut])
 async def latest(
     types: str = Query(description="Kommagetrennte Datentypen"),

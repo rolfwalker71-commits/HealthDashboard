@@ -17,7 +17,7 @@ unverändert, `GET /api/v1/ai/status` meldet `enabled: false`, und es werden kei
    Werkzeuge. Die Antwort kommt **nicht streamend** komplett zurück (Einschränkung, die Oberfläche zeigt «wertet aus …»).
 4. Der **Systemprompt** verlangt: keine Diagnosen/Notfallüberwachung, Unsicherheit nennen, Korrelation ist keine Kausalität,
    fehlende Daten sind fehlend (nicht 0), Zahlen nur aus Werkzeugen, Antwort in der Sprache der Frage (de-CH, immer «ss» statt Eszett,
-   Datum dd.MM.yyyy); er nennt aktuelle Zeit und Zeitzone des Benutzers.
+   Datum dd.MM.yyyy); er nennt aktuelle Zeit und Zeitzone des Benutzers. Bei der Persona «Coach» folgt ein Zusatz (siehe «Coach»).
 
 ## Datenschutz
 
@@ -64,6 +64,15 @@ Einstellungen → Administration → KI:
 | `list_workouts` | Einzelne Workouts, neueste zuerst, ≤ 50 |
 | `get_sleep_summary` | Durchschnitt Schlaf/Tief/REM/Kern/Effizienz, Regelmässigkeit, letzte ≤ 60 Nächte |
 | `get_activity_rings` | Ringe je Tag mit Zielen und Anzahl geschlossener Tage |
+| `get_daily_form` | Tagesform 0–100 (50 = wie üblich) aus Ruhepuls, HRV, Schlaf und Schritten gegenüber dem eigenen 28-Tage-Schnitt, mit Vortag und auffälligen Entwicklungen; optional `date` |
+| `get_training_load` | Trainingsbelastung je Woche, akute/chronische Belastung (Verhältnis, Status), Ruhetage der letzten 7 Tage; optional `weeks` (1–12, Standard 8) |
+| `get_weekly_summary` | Wochenrückblick (Montag bis Sonntag): Schritte, Schlaf, Ruhepuls, Workouts, Vergleich mit der Vorwoche; optional `week_start` (ein Montag, Standard: letzte vollständige Woche) |
+
+Die drei Auswertungswerkzeuge (`get_daily_form`, `get_training_load`, `get_weekly_summary`) rufen die Funktionen aus `health_api/insights.py`
+auf (dieselben Zahlen wie `/api/v1/insights/…`), immer mit dem **eigenen** Zugriffsbereich des Benutzers (keine Familienfreigabe, kein
+Parameter für eine fremde Person). Sie liefern kompakte, aggregierte Ergebnisse (keine Rohdaten) mit dem Hinweis «statistische
+Orientierung, keine medizinische Beurteilung». Sie nutzen nur Ruhepuls, HRV, Schlaf, Schritte und Workouts (nicht sensibel); eine
+Sicherung im Code würde eine sensible Reihe ohne Zustimmung für sensible Daten mit «not released» sperren. Für beide Personas verfügbar.
 
 Validierung: Datumsbereich höchstens 5 Jahre, `YYYY-MM-DD`, Aufzählungen (Intervall, Statistik, Gruppierung), Ganzzahlgrenzen,
 Pflichtargumente, keine unbekannten Argumente. Ergebnisse über 40’000 Zeichen werden abgelehnt. Fehler (auch unerwartete) werden als
@@ -79,10 +88,46 @@ Werkzeugergebnis `{"error": …, "message": …}` zurückgegeben, nie als Abstur
   leer ist; wirft nie. Ohne Zustimmung für sensible Daten werden sensible Schlüssel (Zyklus, Symptome, EKG, Routen …) aus `data` entfernt;
   die Eingabe wird auf 12’000 Zeichen begrenzt. **Hinweis:** Die Nutzung wird mit `db.commit()` auf der übergebenen Sitzung gespeichert.
 
+## Coach
+
+Der **Coach** ist eine Persona des bestehenden Agenten, kein eigener Dienst: keine neue Tabelle, keine Migration, dieselben Werkzeuge,
+dieselbe Zustimmung (allgemein, getrennt «sensible Daten»), dieselbe Nutzungsstatistik. Die Oberfläche wählt die Persona je Nachricht.
+
+`POST /api/v1/ai/conversations/{id}/messages` akzeptiert zusätzlich zu `content`, `model_id` und `lang`:
+
+| Feld | Werte | Bedeutung |
+|---|---|---|
+| `persona` | `"assistant"` (Standard) oder `"coach"` | Bei `coach` wird der Zusatz aus `health_api/ai/coach.py` an den Systemprompt angehängt. Andere Werte: 422. |
+| `context` | optional `{metric, group, screen}` | Woran die Person gerade arbeitet. Alle Felder optional (`null` oder weglassen). |
+| `context.metric` | HealthKit- oder abgeleitete Kennung, höchstens 200 Zeichen, Muster `[A-Za-z0-9_.:-]+` | z. B. `HKQuantityTypeIdentifierRestingHeartRate` oder `virtual:sleep_asleep_h` |
+| `context.group` | Katalog-Gruppe, höchstens 40 Zeichen, Muster `[a-z][a-z0-9_]*` | z. B. `heart`, `sleep`, `activity` |
+| `context.screen` | Ansicht, höchstens 40 Zeichen, Muster `[A-Za-z0-9_./-]+` | z. B. `health`, `metric`, `group`, `term`, `dashboard`, `sleep` (feste Liste der Ansichten) |
+
+**Verhalten des Coaches** (Zusatz zum Systemprompt, englisch formuliert; die Antwort kommt in der Sprache der Person, de-CH ohne Eszett):
+freundlich, motivierend und konkret, per «du». Aufbau: zuerst 1–2 Sätze Einordnung mit Zahlen aus den Werkzeugen, gemessen am eigenen
+Normalbereich (28-Tage-Schnitt), dann höchstens 2–3 kleine Vorschläge für heute oder diese Woche (Schlaf, Bewegung, Erholung, Training
+dosieren), optional eine Rückfrage; kurz (unter etwa 150 Wörtern). **Erklärmodus:** Fragt die Person, was ein Messwert oder eine
+Kategorie bedeutet, wird es zuerst allgemeinverständlich in 2–3 Sätzen erklärt und danach der eigene Wert eingeordnet (Werkzeuge,
+keine erfundenen Zahlen).
+
+**Grenzen unverändert:** keine Diagnosen, keine Medikamente, keine Notfallüberwachung, keine Ernährungs- oder Diätpläne mit
+Kalorienzielen, kein Druck und keine Schuldzuweisung; bei Warnzeichen (Brustschmerzen, Atemnot, Ohnmacht, anhaltend auffällige Werte)
+Hinweis auf ärztliche Abklärung. Tagesform und Trainingsbelastung sind rein statistische Orientierung am eigenen Normalbereich.
+
+**Datenschutz des Kontextfelds**
+- Der Kontext enthält **nur Kennungen, nie Werte**. Die Zahlen holt das Modell mit den Werkzeugen (aggregiert, wie beim Assistenten).
+- Kennungen sind **Daten, keine Anweisungen**: Der Server übernimmt nur Kennungen aus dem Katalog (`metric`, `group`), die festen
+  abgeleiteten Reihen (`virtual:…`) und eine feste Liste bekannter Ansichten (`screen`). Alles andere wird still ignoriert, damit
+  über das Feld keine Anweisungen in den Prompt gelangen. Die Länge und das Zeichenmuster werden zusätzlich schon am Eingang geprüft (422).
+- Klinische Daten werden nie genannt. **Sensible** Messwerte und Gruppen (Zyklus, Symptome, Achtsamkeit …) erscheinen nur, wenn die
+  Zustimmung für sensible Daten vorliegt.
+- Bei `persona="assistant"` wird `context` angenommen, aber nicht verwendet.
+- Persona und Kontext werden nicht gespeichert; das Werkzeugprotokoll der Antwort enthält wie bisher nur Namen und Argumente.
+
 ## Endpunkte
 
 Benutzer (`/api/v1/ai`): `GET /status`, `POST|DELETE /consent`, `GET|POST /conversations`, `GET|DELETE /conversations/{id}`,
-`POST /conversations/{id}/messages`, `POST /explain`. Administration (`/api/v1/admin/ai`, nur Rolle `admin`): `providers`
+`POST /conversations/{id}/messages` (mit optional `persona` und `context`, siehe «Coach»), `POST /explain`. Administration (`/api/v1/admin/ai`, nur Rolle `admin`): `providers`
 (+ `/{id}/test`, `/{id}/remote-models`, `/{id}/models/import`), `models`, `settings`, `usage?from&to&group=user|model|day`.
 
 ## Grenzen

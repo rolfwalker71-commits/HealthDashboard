@@ -17,10 +17,19 @@ class ConversationIn(BaseModel):
     model_id: uuid.UUID | None = None
 
 
+class CoachContext(BaseModel):
+    """Wo sich die Person gerade befindet: nur Kennungen, nie Werte. Der Server übernimmt nur bekannte Kennungen in den Prompt."""
+    metric: str | None = Field(default=None, max_length=200, pattern=r"^[A-Za-z0-9_.:-]+$")  # HealthKit-/virtuelle Kennung
+    group: str | None = Field(default=None, max_length=40, pattern=r"^[a-z][a-z0-9_]*$")  # Katalog-Gruppe
+    screen: str | None = Field(default=None, max_length=40, pattern=r"^[A-Za-z0-9_./-]+$")  # Ansicht der Oberfläche
+
+
 class MessageIn(BaseModel):
     content: str = Field(min_length=1, max_length=4000)
     model_id: uuid.UUID | None = None
     lang: str | None = Field(default=None, pattern="^(de|en)$")
+    persona: str = Field(default="assistant", pattern="^(assistant|coach)$")
+    context: CoachContext | None = None
 
 
 class ExplainIn(BaseModel):

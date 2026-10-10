@@ -134,7 +134,8 @@ async def send_message(cid: uuid.UUID, body: MessageIn, user: User = Depends(cur
                              .order_by(AiMessage.created_at))).all()
     history = agent.build_history([(r, t) for r, t in rows])
     try:
-        res = await agent.run_agent(db, user, model, provider, history, sensitive=consent.sensitive, lang=lang)
+        res = await agent.run_agent(db, user, model, provider, history, sensitive=consent.sensitive, lang=lang,
+                                    persona=body.persona, context=body.context.model_dump() if body.context else None)
     except gateway.GatewayError as e:
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, gateway.error_message(e.kind, lang)) from None
     except Exception as e:  # noqa: BLE001 - nie Details (Inhalte, Schlüssel) nach aussen

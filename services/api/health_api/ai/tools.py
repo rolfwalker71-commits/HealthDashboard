@@ -18,10 +18,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..aggregate import user_tz
 from ..catalog import load_catalog, types_by_id
+from ..insights import FORM_COMPONENTS, _monday, daily_form, training_load, trend_signals, weekly_summary
 from ..models import ActivitySummary, HealthSample, User, Workout, as_utc
+from ..notify.watch import TREND_METRICS
 from ..routers.analysis import VIRTUAL, load_series
 from ..routers.sleep import load_nights
 from ..seriesutil import BUCKETS, bucket_start
+from ..sharing import WORKOUT, Scope
 from ..sleep import regularity
 from ..stats import correlation_p_value, describe, linear_trend, pearson, spearman
 
@@ -37,6 +40,12 @@ SUPPORTED_KINDS = ("quantity", "category")
 CAUSATION_NOTE = {
     "de": "Eine Korrelation beschreibt nur einen statistischen Zusammenhang und beweist keine Ursache.",
     "en": "A correlation only describes a statistical association and does not prove causation.",
+}
+
+
+STATISTICAL_NOTE = {
+    "de": "Statistische Orientierung am eigenen Normalbereich, keine medizinische Beurteilung.",
+    "en": "Statistical orientation relative to the user's own normal range, not a medical assessment.",
 }
 
 
@@ -480,6 +489,75 @@ async def get_activity_rings(ctx: ToolContext, a: dict) -> dict:
     return out
 
 
+# ---------- Auswertungen (insights.py): Tagesform, Trainingsbelastung, Wochenrückblick ----------
+
+_WEEKLY_TYPES = ["HKQuantityTypeIdentifierStepCount", "virtual:sleep_asleep_h", "HKQuantityTypeIdentifierRestingHeartRate",
+                 "virtual:workout_duration_min", "virtual:workout_count"]
+
+
+def _own_scope(ctx: ToolContext) -> Scope:
+    """Zugriffsbereich der Auswertungen: immer nur die eigenen Daten des angemeldeten Benutzers (nie eine Familienfreigabe)."""
+    return Scope(user=ctx.user, viewer=ctx.user)
+
+
+def _require_released(ctx: ToolContext, type_ids: list[str]) -> None:
+    """Sicherung: Die Auswertungen nutzen nur nicht sensible Reihen. Käme einmal eine sensible dazu, fliesst sie nur mit Zustimmung."""
+    cat = types_by_id()
+    if not ctx.sensitive and any((cat.get(t) or {}).get("sensitive") for t in type_ids):
+        raise ToolError("not_released", "Not released: this evaluation contains sensitive data and the user did not consent to share "
+                                        "sensitive data with the assistant. Tell the user they can enable it in the AI settings.")
+
+
+async def get_daily_form(ctx: ToolContext, a: dict) -> dict:
+    _require_released(ctx, [c[1] for c in FORM_COMPONENTS] + [m for m, _ in TREND_METRICS.values()])
+    scope = _own_scope(ctx)
+    day = a.get("date") or ctx.today_local()
+    cur = await daily_form(ctx.db, scope, day)
+    prev = await daily_form(ctx.db, scope, day - timedelta(days=1))
+    components = [dict(metric=c["key"], name=name_of(c["type"], ctx.lang), unit=unit_of(c["type"]), value_day=c["day"],
+                       value=_r(c["value"], 1), baseline_28d=_r(c["baseline"], 1), delta_pct=_r(c["delta_pct"], 1),
+                       score=c["score"], better_than_usual=c["better"], worse_than_usual=c["worse"]) for c in cur["components"]]
+    out: dict[str, Any] = dict(
+        date=cur["date"], score=cur["score"], previous_day_score=prev["score"], components=components,
+        trend_signals=await trend_signals(ctx.db, scope, day),
+        scale="0-100; 50 = as usual compared with the user's own 28-day average, higher = better than usual. "
+              "Components: resting heart rate (lower is better), HRV, sleep, steps.",
+        trend_note="trend_signals compare the last 7 days with the 90 days before; direction up/down, z in standard deviations.",
+        note=STATISTICAL_NOTE[ctx.lang])
+    if cur["score"] is None:
+        out["message"] = ("Not enough data for a daily form score: at least 2 components with a 7-day baseline are needed "
+                          "(missing data, not zero).")
+    return out
+
+
+async def get_training_load(ctx: ToolContext, a: dict) -> dict:
+    scope = _own_scope(ctx)
+    scope.require(WORKOUT)
+    weeks = a.get("weeks", 8)
+    res = await training_load(ctx.db, scope, weeks)
+    out: dict[str, Any] = dict(
+        **res, weeks_shown=weeks,
+        explanation="load is a rough estimate from workout duration and average heart rate (arbitrary units). acute_load = last 7 "
+                    "days, chronic_load = average weekly load of the last 28 days, ratio = acute/chronic. status: low (<0.8), "
+                    "optimal (0.8-1.3), high (1.3-1.5), very_high (>1.5), unknown (less than 3 weeks of history or no load).",
+        note=STATISTICAL_NOTE[ctx.lang])
+    if not any(w["count"] for w in res["weeks"]):
+        out["message"] = "No workouts in the shown weeks (missing data, not zero)."
+    return out
+
+
+async def get_weekly_summary(ctx: ToolContext, a: dict) -> dict:
+    _require_released(ctx, _WEEKLY_TYPES)
+    ws = a.get("week_start") or (_monday(ctx.today_local()) - timedelta(days=7))
+    if ws.weekday() != 0:
+        raise ToolError("invalid_argument", "week_start must be a Monday (YYYY-MM-DD).")
+    res = await weekly_summary(ctx.db, _own_scope(ctx), ws)
+    return dict(**res, units=dict(steps="count", sleep="h", resting_hr="count/min", workout_minutes="min"),
+                previous_week_start=(ws - timedelta(days=7)).isoformat(),
+                note="Week = Monday to Sunday; *_prev values are from the previous week. null means no data (missing, not zero). "
+                     + STATISTICAL_NOTE[ctx.lang])
+
+
 # ---------- Register ----------
 
 @dataclass(frozen=True)
@@ -526,6 +604,16 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
          dict(_RANGE), get_sleep_summary),
     Tool("get_activity_rings", "Activity rings (move, exercise, stand) per day with goals and how many days were closed.",
          dict(_RANGE), get_activity_rings),
+    Tool("get_daily_form", "Daily form score 0-100 (50 = as usual) for one day, built from resting heart rate, HRV, sleep and steps "
+                           "compared with the user's own 28-day average, with the previous day and notable 7-vs-90-day trends. "
+                           "Statistical orientation only, not a medical assessment.",
+         {"date": _p("date", "Day to assess (default: today)")}, get_daily_form),
+    Tool("get_training_load", "Training load: workouts per week (count, minutes, distance, energy, load estimate), acute vs. chronic "
+                              "load ratio with status and rest days in the last 7 days. Statistical orientation only.",
+         {"weeks": _p("integer", "Number of weeks to show (1-12, default 8)", minimum=1, maximum=12)}, get_training_load),
+    Tool("get_weekly_summary", "Weekly summary (Monday to Sunday): steps, sleep, resting heart rate, workouts, with the previous week "
+                               "for comparison. Statistical orientation only.",
+         {"week_start": _p("date", "Monday of the week (default: the last complete week)")}, get_weekly_summary),
 ]}
 
 

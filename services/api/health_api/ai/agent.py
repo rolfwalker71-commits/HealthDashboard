@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..models import User
 from ..models_ai import AiModel, AiProvider
-from . import service
+from . import coach, service
 from .tools import ToolContext, run_tool, tool_specs
 
 log = logging.getLogger("health_api.ai")
@@ -82,10 +82,14 @@ def _add(a: int | None, b: int | None) -> int | None:
 
 
 async def run_agent(db: AsyncSession, user: User, model: AiModel, provider: AiProvider, history: list[dict], *,
-                    sensitive: bool, lang: str, purpose: str = "chat") -> AgentResult:
-    """`history` endet mit der neuen Benutzernachricht. Wirft `gateway.GatewayError`, wenn der Anbieter ausfällt."""
+                    sensitive: bool, lang: str, purpose: str = "chat", persona: str = "assistant",
+                    context: dict | None = None) -> AgentResult:
+    """`history` endet mit der neuen Benutzernachricht. Wirft `gateway.GatewayError`, wenn der Anbieter ausfällt.
+
+    `persona="coach"` ergänzt den Systemprompt um den Coach-Zusatz (`coach.system_extra`); `context` enthält nur Kennungen
+    (metric, group, screen) und wird dort gegen Katalog und Freigabe geprüft."""
     ctx = ToolContext(db=db, user=user, sensitive=sensitive, lang=lang)
-    system = system_prompt(user)
+    system = system_prompt(user, extra=coach.system_extra(persona, context, sensitive=sensitive))
     messages = list(history)
     specs = tool_specs()
     res = AgentResult(text="")

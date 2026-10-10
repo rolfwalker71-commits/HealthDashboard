@@ -8,9 +8,12 @@ from health_api.db import session_maker
 from health_api.models import DailyAggregate, User
 
 from .helpers import bearer, login, make_user
+from .test_sharing import put_samples, setup_pair
 
 STEPS = "HKQuantityTypeIdentifierStepCount"
 HR = "HKQuantityTypeIdentifierHeartRate"
+BODY = "HKQuantityTypeIdentifierBodyMass"
+SPARK = "/api/v1/data/sparklines"
 DEV = {"name": "iPhone", "platform": "ios"}
 
 
@@ -124,6 +127,87 @@ async def test_types_latest_samples_and_rebuild_endpoint(client):
     assert (await client.post("/api/v1/data/rebuild", headers=h)).json()["days"] == 1
     assert (await client.get("/api/v1/data/series?type=Nope", headers=h)).status_code == 404
     assert (await client.get(f"/api/v1/data/series?type={HR}&bucket=hour", headers=h)).status_code == 422
+
+
+async def test_sparklines_return_series_form_for_several_types_in_requested_order(client):
+    h, dev = await setup(client)
+    await upload(client, h, dev, STEPS, [smp(at(1), 100), smp(at(2), 300)])
+    await upload(client, h, dev, HR, [smp(at(1, 8), 60, unit="count/min"), smp(at(1, 9), 80, unit="count/min")])
+    r = await client.get(f"{SPARK}?types={HR},{STEPS}&from=2026-03-01&to=2026-03-31", headers=h)
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert [s["type"] for s in out] == [HR, STEPS]  # Reihenfolge wie angefragt
+    for s in out:  # genau dieselbe Form wie /series
+        single = await client.get(f"/api/v1/data/series?type={s['type']}&from=2026-03-01&to=2026-03-31", headers=h)
+        assert s == single.json()
+    assert out[0]["points"][0]["avg"] == 70 and out[1]["unit"] == "count" and out[1]["aggregation"] == "sum"
+    assert [p["sum"] for p in out[1]["points"]] == [100, 300]
+    rev = (await client.get(f"{SPARK}?types={STEPS},{HR}", headers=h)).json()
+    assert [s["type"] for s in rev] == [STEPS, HR]
+
+
+async def test_sparklines_omit_unknown_types_and_keep_types_without_data(client):
+    h, dev = await setup(client)
+    await upload(client, h, dev, STEPS, [smp(at(2), 500)])
+    r = await client.get(f"{SPARK}?types={STEPS},Nope,virtual:sleep_asleep_h,{BODY},,{STEPS}", headers=h)
+    assert r.status_code == 200  # unbekannte Typen führen weder zu 404 noch zu 403
+    out = r.json()
+    assert [s["type"] for s in out] == [STEPS, BODY]  # Doppelte und Leerwerte entfallen
+    assert len(out[0]["points"]) == 1
+    assert out[1]["points"] == [] and out[1]["unit"] == "kg" and out[1]["bucket"] == "day"  # Daten fehlen: leere Reihe, keine Nullwerte
+    assert (await client.get(f"{SPARK}?types=", headers=h)).json() == []
+    assert (await client.get(f"{SPARK}?types=Nope,Quatsch", headers=h)).json() == []
+    assert (await client.get(SPARK, headers=h)).status_code == 422  # types ist Pflicht
+    assert (await client.get(f"{SPARK}?types={STEPS}")).status_code == 401
+
+
+async def test_sparklines_interval_and_bucket(client):
+    h, dev = await setup(client)
+    await upload(client, h, dev, HR, [smp(at(2, 8), 60, unit="count/min"), smp(at(2, 9), 80, unit="count/min"),
+                                      smp(at(3, 9), 100, unit="count/min"), smp(at(20, 9), 70, unit="count/min")])
+    week = (await client.get(f"{SPARK}?types={HR}&bucket=week", headers=h)).json()[0]
+    assert week["bucket"] == "week" and [p["bucket"] for p in week["points"]] == ["2026-03-02", "2026-03-16"]
+    assert week["points"][0]["count"] == 3
+    late = (await client.get(f"{SPARK}?types={HR}&from=2026-03-10&to=2026-03-31", headers=h)).json()[0]
+    assert [p["bucket"] for p in late["points"]] == ["2026-03-20"]
+    early = (await client.get(f"{SPARK}?types={HR}&to=2026-03-02", headers=h)).json()[0]
+    assert [p["bucket"] for p in early["points"]] == ["2026-03-02"]
+    assert (await client.get(f"{SPARK}?types={HR}&bucket=hour", headers=h)).status_code == 422
+    assert (await client.get(f"{SPARK}?types={HR}&from=kein-datum", headers=h)).status_code == 422
+
+
+async def test_sparklines_limit_is_60_types(client):
+    h, _ = await setup(client)
+    names = [f"Fake{i}" for i in range(60)]
+    assert (await client.get(f"{SPARK}?types={','.join(names)}", headers=h)).json() == []  # genau 60 sind erlaubt
+    r = await client.get(f"{SPARK}?types={','.join(names + ['Fake60'])}", headers=h)
+    assert r.status_code == 422
+    # Doppelte zählen nicht mehrfach
+    r = await client.get(f"{SPARK}?types={','.join([STEPS] * 100)}", headers=h)
+    assert r.status_code == 200 and [s["type"] for s in r.json()] == [STEPS]
+
+
+async def test_sparklines_respect_sharing_and_omit_silently(client):
+    owner, ho, dev, viewer, hv = await setup_pair(client)
+    await put_samples(client, ho, dev, STEPS)
+    await put_samples(client, ho, dev, HR, unit="count/min")
+    url = f"{SPARK}?types={STEPS},{HR}&owner={owner.id}"
+    assert (await client.get(url, headers=hv)).status_code == 403  # ohne Freigabe wie bei den übrigen Datenendpunkten
+    g = await client.put(f"/api/v1/sharing/grants/{viewer.id}", headers=ho, json={"categories": ["activity"]})
+    assert g.status_code == 200
+    r = await client.get(url, headers=hv)
+    assert r.status_code == 200  # nicht freigegebener Puls wird still ausgelassen, kein 403
+    out = r.json()
+    assert [s["type"] for s in out] == [STEPS] and len(out[0]["points"]) == 3
+    # eigene Daten des Betrachters bleiben getrennt und leer
+    own = (await client.get(f"{SPARK}?types={STEPS},{HR}", headers=hv)).json()
+    assert [s["type"] for s in own] == [STEPS, HR] and all(s["points"] == [] for s in own)
+    # die Besitzerin sieht beides
+    both = (await client.get(f"{SPARK}?types={STEPS},{HR}", headers=ho)).json()
+    assert [s["type"] for s in both] == [STEPS, HR] and all(len(s["points"]) == 3 for s in both)
+    # Widerruf: wieder 403
+    assert (await client.delete(f"/api/v1/sharing/grants/{viewer.id}", headers=ho)).status_code == 204
+    assert (await client.get(url, headers=hv)).status_code == 403
 
 
 async def test_data_is_private_between_users(client):
