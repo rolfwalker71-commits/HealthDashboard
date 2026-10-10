@@ -17,6 +17,7 @@ import { RANGES, type RangeKey } from "../lib/range";
 import { FormScore } from "../components/insights/FormScore";
 import { WeeklyCard } from "../components/insights/WeeklyCard";
 import { CoachTile } from "../components/coach/CoachTile";
+import { TodayTiles } from "../components/insights/TodayTiles";
 import { TEMPLATES, templateWidgets, type TemplateId } from "../lib/templates";
 import { useCatalogMap, useDashboards, useTypesWithData } from "../lib/queries";
 import type { Dashboard, Widget } from "../lib/types";
@@ -95,10 +96,13 @@ export function DashboardPage() {
       {!editing && (
         <div className="mb-4 space-y-4">
           {active.id === list.data[0]?.id && (
-            <div className="grid gap-3 lg:grid-cols-2 xl:grid-cols-4">
-              <FormScore className="lg:row-span-2 xl:col-span-2" />
-              <CoachTile className="xl:col-span-2" />
-              <WeeklyCard className="xl:col-span-2" />
+            <div className="grid items-stretch gap-3 lg:grid-cols-2">
+              <FormScore className="h-full" />
+              <div className="flex min-w-0 flex-col gap-3">
+                <WeeklyCard />
+                <TodayTiles />
+                <CoachTile />
+              </div>
             </div>
           )}
           <div className="flex flex-wrap items-center gap-3">

@@ -100,5 +100,11 @@
       "get_training_load": "Trainingsbelastung abgerufen",
       "get_weekly_summary": "Wochenrückblick abgerufen"
     }
+  },
+  "today": {
+    "title": "Heute",
+    "sleep": "Schlaf",
+    "lastNight": "Letzte Nacht",
+    "rings": "Aktivitätsringe"
   }
 }

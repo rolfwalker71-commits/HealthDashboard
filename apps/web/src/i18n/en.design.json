@@ -100,5 +100,11 @@
       "get_training_load": "Training load retrieved",
       "get_weekly_summary": "Weekly summary retrieved"
     }
+  },
+  "today": {
+    "title": "Today",
+    "sleep": "Sleep",
+    "lastNight": "Last night",
+    "rings": "Activity rings"
   }
 }

@@ -12,7 +12,7 @@ Entscheidungen 37–42 in `DECISIONS.md`. Alle Zahlen und Texte folgen den globa
 
 ## Dashboard
 
-Begrüssung nach Tageszeit, Tagesform als grosses Farbfeld (Farbe folgt dem Wert, mit Satz «was zieht die Form runter» und den vier Einzelwerten), Coach-Kachel (nur bei aktiver KI), Wochenrückblick, danach die frei einstellbaren Widgets. Kennzahlen, Verläufe und Schlaf sind Farbfelder, Ringe, Workouts und Ziele weisse Karten.
+Begrüssung nach Tageszeit, Tagesform als grosses Farbfeld (Farbe folgt dem Wert, mit Satz «was zieht die Form runter» und den vier Einzelwerten). Rechts daneben, von oben nach unten: Wochenrückblick, **«Heute»** (Schritte bisher, Schlaf der letzten Nacht, Gewicht mit letzter Messung, Aktivitätsringe) und die Coach-Kachel (nur bei aktiver KI). Fehlen Daten, entfällt die jeweilige Kachel. Danach folgen die frei einstellbaren Widgets. Kennzahlen, Verläufe und Schlaf sind Farbfelder, Ringe, Workouts und Ziele weisse Karten.
 
 ## Gesundheit
 

@@ -7,16 +7,12 @@ import { AskCoachButton, HelpButton, MetricExplainer, groupRank } from "../compo
 import { MetricDetail } from "../components/MetricDetail";
 import { usePanels } from "../components/Panels";
 import { ScrubGroup, Sparkline, useScrub } from "../components/Sparkline";
+import { MetricTile, Value, useMetricItems, type MetricItem } from "../components/MetricTile";
 import { Empty, ErrorBox, PageHeader, Segmented, Spinner } from "../components/ui";
-import { valueParts } from "../lib/catalog";
 import { inkColor, solidColor } from "../lib/colors";
 import { formatDay, formatNumber } from "../lib/format";
-import { useCatalogMap, useSparklines, useTypesWithData } from "../lib/queries";
-import {
-  SPARK_RANGES, daysBetween, denseSeries, fetchWindow, rankUnusual, sparkStats, toneOfType,
-  type SparkRange, type SparkStats,
-} from "../lib/spark";
-import type { CatalogType } from "../lib/types";
+import { useCatalogMap, useTypesWithData } from "../lib/queries";
+import { SPARK_RANGES, rankUnusual, type SparkRange } from "../lib/spark";
 
 type Layout = "tiles" | "rows";
 type Sort = "group" | "unusual";
@@ -28,47 +24,9 @@ function usePref<T extends string>(key: string, fallback: T, allowed: readonly T
   return [v, (n) => { setV(n); try { localStorage.setItem(key, n); } catch { /* privater Modus */ } }];
 }
 
-interface Item {
-  id: string; spec: CatalogType; name: string; tone: string; count: number;
-  values: (number | null)[]; days: string[]; stats: SparkStats;
-}
+type Item = MetricItem;
 
 const activate = (fn: () => void) => (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } };
-
-/** Zahl mit kleiner Einheit; folgt dem markierten Tag des Verlaufs. */
-function Value({ item, v, size = "text-6xl", tint }: { item: Item; v: number | null; size?: string; tint?: string }) {
-  const p = valueParts(item.spec, item.id, v);
-  return (
-    <span className="inline-flex items-baseline gap-1.5">
-      <span className={`stat-value ${size}`} style={tint ? { color: tint } : undefined}>{p.num}</span>
-      {p.unit && <span className="text-sm font-semibold opacity-80">{p.unit}</span>}
-    </span>
-  );
-}
-
-function Tile({ item, index, onOpen }: { item: Item; index: number; onOpen: () => void }) {
-  const { t } = useTranslation();
-  const s = useScrub(item.values);
-  const shown = s.idx !== null ? item.values[s.idx] : item.stats.last;
-  const when = s.idx !== null ? formatDay(item.days[s.idx]) : item.stats.partial ? t("spark.partialToday") : item.stats.lastIdx >= 0 ? formatDay(item.days[item.stats.lastIdx]) : "";
-  const fill = solidColor(item.tone);
-  return (
-    <div role="button" tabIndex={0} onClick={onOpen} onKeyDown={activate(onOpen)} aria-label={t("health.open", { name: item.name })}
-      className="tile tile-pressable grid content-start gap-2" style={{ "--fill": fill, "--ring": fill } as CSSProperties}>
-      <div className="flex items-start justify-between gap-2">
-        <span className="text-[15px] font-bold leading-tight">{item.name}</span>
-        <DeltaChip pct={item.stats.pct} type={item.id} onColor />
-      </div>
-      <div className="flex items-end justify-between gap-2">
-        <Value item={item} v={shown} />
-      </div>
-      <span className="tile-muted text-xs font-semibold tabular-nums">{when}</span>
-      <Sparkline values={item.values} color="#fff" band={item.stats.band} bars={item.spec.aggregation === "sum"} height={64}
-        idx={s.idx} onFrac={s.set} delay={(index % 12) * 0.04} label={t("health.spark", { name: item.name })} />
-      <span className="tile-muted text-xs">{t("health.samples", { count: formatNumber(item.count, 0) })}</span>
-    </div>
-  );
-}
 
 function Row({ item, index, onOpen }: { item: Item; index: number; onOpen: () => void }) {
   const { t } = useTranslation();
@@ -99,7 +57,7 @@ function Row({ item, index, onOpen }: { item: Item; index: number; onOpen: () =>
 
 export function HealthListPage() {
   const { t } = useTranslation();
-  const { map, name, isPending } = useCatalogMap();
+  const { map, isPending } = useCatalogMap();
   const types = useTypesWithData();
   const { openMetric, openGroup, openTerm } = usePanels();
   const [q, setQ] = useState("");
@@ -108,21 +66,7 @@ export function HealthListPage() {
   const [sort, setSort] = usePref<Sort>("hd.health.sort", "group", ["group", "unusual"]);
 
   const usable = useMemo(() => (types.data ?? []).filter((r) => { const s = map.get(r.type); return s && s.kind !== "workout"; }), [types.data, map]);
-  const win = useMemo(() => fetchWindow(range), [range]);
-  const sparks = useSparklines(useMemo(() => usable.map((r) => r.type), [usable]), win.from, win.to);
-
-  const items = useMemo<Item[]>(() => {
-    const days = daysBetween(win.from, win.to);
-    const today = days[days.length - 1];
-    return usable.flatMap((r) => {
-      const spec = map.get(r.type)!;
-      const series = sparks.data.get(r.type);
-      const full = series ? denseSeries(series.points, spec, days) : days.map(() => null);
-      const stats = sparkStats(full, spec.aggregation === "sum" && full[full.length - 1] !== null && days[days.length - 1] === today);
-      return [{ id: r.type, spec, name: name(r.type), tone: toneOfType(r.type, spec.group), count: r.count,
-        values: full.slice(-win.show), days: days.slice(-win.show), stats: { ...stats, lastIdx: stats.lastIdx - Math.max(0, full.length - win.show) } }];
-    });
-  }, [usable, map, name, sparks.data, win]);
+  const { items, pending: sparkPending, error: sparkError } = useMetricItems(usable.map((r) => ({ type: r.type, count: r.count })), range);
 
   const unusual = useMemo(() => rankUnusual(items.map((i) => ({ type: i.id, stats: i.stats }))), [items]);
   const needle = q.trim().toLowerCase();
@@ -139,7 +83,7 @@ export function HealthListPage() {
   if (types.isError) return <ErrorBox error={types.error} />;
 
   const renderList = (list: Item[]) => layout === "tiles"
-    ? <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">{list.map((i, k) => <li key={i.id}><Tile item={i} index={k} onOpen={() => openMetric(i.id)} /></li>)}</ul>
+    ? <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">{list.map((i, k) => <li key={i.id}><MetricTile item={i} index={k} onOpen={() => openMetric(i.id)} /></li>)}</ul>
     : <ScrubGroup className="space-y-2">{list.map((i, k) => <Row key={i.id} item={i} index={k} onOpen={() => openMetric(i.id)} />)}</ScrubGroup>;
 
   return (
@@ -163,7 +107,7 @@ export function HealthListPage() {
             <span className="tile-muted text-sm font-semibold">{t("sleep.linkHint")}</span>
           </Link>
 
-          {sparks.error && <ErrorBox error={sparks.error} />}
+          {sparkError && <ErrorBox error={sparkError} />}
           {unusual.length > 0 && !needle && (
             <section aria-labelledby="unusual-h" className="space-y-3">
               <div className="flex items-center gap-2">
@@ -190,7 +134,7 @@ export function HealthListPage() {
             </section>
           )}
 
-          {sparks.pending && <Spinner />}
+          {sparkPending && <Spinner />}
           {sort === "group" ? (
             <div className="space-y-9">
               {groups.map(([group, list]) => (
