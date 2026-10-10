@@ -1,0 +1,820 @@
+{
+  "glossary": {
+    "group": {
+      "heart": {
+        "title": "Herz und Kreislauf",
+        "intro": "Hier findest du Puls, Ruhepuls, Herzratenvariabilität (HRV), die Fitnessschätzung VO₂max, Sauerstoffsättigung und Blutdruck. Sie zeigen, wie dein Körper in Ruhe und unter Belastung arbeitet und wie gut du dich erholst.",
+        "how": "Wichtiger als eine einzelne Zahl ist dein eigener Normalbereich. Achte auf den Verlauf über Wochen; einzelne Tage schwanken mit Schlaf, Stress, Alkohol und Training. Werte verschiedener Geräte sind nicht direkt vergleichbar.",
+        "watch": "Bei Brustschmerzen, plötzlicher Atemnot, Ohnmacht oder anhaltendem Herzrasen hol ärztliche Hilfe, im Akutfall den Notruf (144). Auch dauerhaft veränderte Werte sind ein Anlass für ein ärztliches Gespräch."
+      },
+      "activity": {
+        "title": "Aktivität",
+        "intro": "Schritte, Distanzen, Energie, Trainingsminuten und Stehzeiten zeigen, wie viel du dich im Alltag und beim Training bewegst. So erkennst du Gewohnheiten und Veränderungen über Wochen.",
+        "how": "Schau auf Wochen statt auf einzelne Tage: Wochenende, Ferien und Bürotage unterscheiden sich deutlich. Energiewerte sind Schätzungen. Liefern iPhone und Uhr dieselben Werte, zählt pro Tag eine primäre Quelle.",
+        "watch": "Wenn dir Bewegung ungewohnt schwerfällt oder bei Belastung Brustenge, Schwindel oder starke Atemnot auftreten, lass das ärztlich abklären."
+      },
+      "sleep": {
+        "title": "Schlaf",
+        "intro": "Schlafdauer, Schlafphasen und nächtliche Messwerte wie Handgelenktemperatur und Atemstörungen. Sie zeigen dir, wie regelmässig und erholsam deine Nächte sind.",
+        "how": "Entscheidend ist die Regelmässigkeit über mehrere Nächte, nicht eine einzelne schlechte Nacht. Schlafphasen sind Schätzungen aus Bewegung und Puls, kein Schlaflabor. Ohne Uhr am Handgelenk fehlen Nächte oder sind nur grob erfasst.",
+        "watch": "Wenn du über längere Zeit schlecht schläfst, tagsüber stark müde bist oder dir andere Atemaussetzer im Schlaf aufgefallen sind, sprich mit einer Ärztin oder einem Arzt."
+      },
+      "body": {
+        "title": "Körper",
+        "intro": "Gewicht, Körpergrösse, BMI, Körperfett und Temperatur. Diese Werte ändern sich langsam und zeigen eher Entwicklungen über Wochen und Monate als über einzelne Tage.",
+        "how": "Das Gewicht schwankt im Tagesverlauf um ein bis zwei Kilo. Miss unter ähnlichen Bedingungen, zum Beispiel morgens nach dem Aufstehen, und achte auf den Trend. Waagen verschiedener Hersteller sind nicht vergleichbar.",
+        "watch": "Ungewollter, deutlicher Gewichtsverlust oder -zunahme über Wochen, oder Fieber, das länger als einige Tage anhält, solltest du ärztlich abklären lassen."
+      },
+      "mobility": {
+        "title": "Mobilität",
+        "intro": "Gehtempo, Schrittlänge, Gehstabilität und Treppensteigen, vom iPhone aus deiner Bewegung geschätzt. Sie geben ein Bild davon, wie sicher und beweglich du unterwegs bist.",
+        "how": "Die Werte entstehen nur, wenn du das iPhone beim Gehen bei dir trägst; Tasche, Schuhe und Untergrund beeinflussen sie. Aussagekräftig ist der Verlauf über Wochen, nicht ein einzelner Spaziergang.",
+        "watch": "Wenn du dich beim Gehen zunehmend unsicher fühlst, häufiger stolperst oder gestürzt bist, lass das ärztlich abklären."
+      },
+      "respiratory": {
+        "title": "Atmung",
+        "intro": "Atemfrequenz, Lungenfunktionswerte wie FEV1 und Spitzenfluss sowie Inhalator-Anwendungen. Manche Werte kommen von der Uhr, andere nur, wenn du ein Messgerät benutzt oder sie selbst einträgst.",
+        "how": "Lungenfunktionswerte hängen stark von der Technik ab; miss immer gleich und vergleiche mit deinem eigenen Verlauf. Die Atemfrequenz misst die Uhr in Ruhe, vor allem nachts.",
+        "watch": "Bei zunehmender Atemnot, pfeifender Atmung oder Husten, der nicht abklingt, hol ärztlichen Rat ein; bei plötzlicher starker Atemnot den Notruf (144)."
+      },
+      "nutrition": {
+        "title": "Ernährung",
+        "intro": "Energie, Nährstoffe, Wasser und Koffein, so wie sie eine Ernährungs-App in Apple Health einträgt. Ohne Protokoll bleiben diese Werte leer.",
+        "how": "Die Werte sind nur so vollständig wie dein Protokoll: nicht erfasste Mahlzeiten fehlen, und Mengenangaben in Apps sind Schätzungen. Ein einzelner Tag sagt wenig; im Wochenschnitt wird das Bild verlässlicher.",
+        "watch": "Bei ungewollten starken Gewichtsveränderungen, anhaltendem Appetitverlust oder wenn dich das Protokollieren belastet, sprich mit einer Fachperson."
+      },
+      "audio": {
+        "title": "Gehör",
+        "intro": "Umgebungslärm und Kopfhörerlautstärke, gemessen mit iPhone, Uhr und Kopfhörern. So siehst du, wie stark dein Gehör im Alltag belastet wird.",
+        "how": "Entscheidend sind Lautstärke und Dauer zusammen: Je lauter, desto kürzer die unbedenkliche Zeit. Die Werte sind Schätzungen; die Uhr misst Lärm nur, wenn sie am Handgelenk sitzt und nicht verdeckt ist.",
+        "watch": "Bei plötzlichem Hörverlust, anhaltendem Ohrensausen oder einem Druckgefühl im Ohr hol möglichst am selben Tag ärztlichen Rat ein."
+      },
+      "mindfulness": {
+        "title": "Achtsamkeit",
+        "intro": "Hier siehst du, wann und wie lange du dir Zeit für Achtsamkeit, Atemübungen oder Meditation genommen hast, sofern eine App diese Einheiten in Apple Health einträgt.",
+        "how": "Es gibt keine richtige Menge. Regelmässigkeit zählt mehr als Länge. Die Angaben entsprechen nur dem, was Apps eintragen.",
+        "watch": "Wenn dich Anspannung, Niedergeschlagenheit oder Sorgen länger belasten, ist es sinnvoll, mit einer Vertrauensperson oder einer Fachperson darüber zu sprechen."
+      },
+      "reproductive": {
+        "title": "Zyklus und Fortpflanzung",
+        "intro": "Einträge rund um Zyklus, Periode, Tests, Verhütung und Schwangerschaft, die du selbst oder eine Zyklus-App festhältst. Sie helfen dir, Muster über mehrere Zyklen zu erkennen.",
+        "how": "Ein einzelner Zyklus kann abweichen; aussagekräftig sind mehrere Zyklen. Die Einträge sind nur so vollständig wie deine Aufzeichnung und eignen sich nicht als Verhütungsmethode.",
+        "watch": "Bei sehr starken oder sehr lang andauernden Blutungen, starken Schmerzen, Blutungen nach den Wechseljahren oder wenn die Periode längere Zeit ausbleibt, hol ärztlichen Rat ein."
+      },
+      "symptoms": {
+        "title": "Symptome",
+        "intro": "Beschwerden, die du in Apple Health festhältst, etwa Kopfschmerzen, Müdigkeit oder Husten, meist mit Stärke von leicht bis stark. Ein Symptomtagebuch hilft dir, Muster zu sehen und beim Arztbesuch genau zu berichten.",
+        "how": "Schau, wie oft und wie stark ein Symptom auftritt und was zeitgleich geschah, etwa schlechter Schlaf, Stress oder Krankheit. Die Einträge sind nur so vollständig, wie du sie festhältst, und keine Diagnose.",
+        "watch": "Bei starken, plötzlichen oder anhaltenden Beschwerden hol ärztlichen Rat ein. Bei Brustschmerzen, Atemnot, Ohnmacht oder Lähmungen sofort den Notruf (144)."
+      },
+      "other": {
+        "title": "Weitere",
+        "intro": "Blutzucker, Insulin, Alkohol, UV-Belastung, Hautleitfähigkeit sowie Hände- und Zähneputz-Ereignisse. Diese Werte stammen oft aus speziellen Geräten oder Apps, die in Apple Health schreiben.",
+        "how": "Die Werte haben unterschiedliche Quellen und Einheiten; deshalb sind sie am besten für dich selbst im Zeitverlauf lesbar. Lücken bedeuten meist, dass nichts gemessen wurde.",
+        "watch": "Blutzucker- und Insulinwerte gehören in die Hände deines Behandlungsteams; bei starken Abweichungen oder Unsicherheit besprich sie dort."
+      }
+    },
+    "metric": {
+      "HeartRate": {
+        "what": "Die Zahl der Herzschläge pro Minute. Die Uhr misst sie mit einem optischen Sensor am Handgelenk, über den Tag verteilt und beim Training.",
+        "reading": "Bei Erwachsenen liegt der Puls in Ruhe meist bei 60 bis 100 pro Minute (Richtwert), bei Trainierten oft tiefer. Bei Belastung steigt er normalerweise deutlich an.",
+        "influences": "Bewegung, Koffein, Stress, Hitze, Fieber, Alkohol und Fitness."
+      },
+      "RestingHeartRate": {
+        "what": "Dein tiefster Puls im ruhigen Zustand, von der Uhr aus Messungen im Tagesverlauf geschätzt.",
+        "reading": "Bei Erwachsenen meist 60 bis 100 pro Minute (Richtwert), bei Ausdauertrainierten oft tiefer. Tiefer ist meist günstiger. Ein mehrtägiger Anstieg gegenüber deinem Normalbereich kann auf Belastung hinweisen.",
+        "influences": "Schlaf, Stress, Alkohol, Training, Krankheit, Fieber und Hitze."
+      },
+      "HeartRateVariabilitySDNN": {
+        "what": "Wie stark die Abstände zwischen deinen Herzschlägen schwanken, in Millisekunden (SDNN). Die Uhr misst das in Ruhe und im Schlaf.",
+        "reading": "HRV ist sehr individuell, sinnvoll ist nur der Vergleich mit deinem eigenen Schnitt. Höher als üblich deutet meist auf gute Erholung hin. Werte verschiedener Geräte sind nicht vergleichbar.",
+        "influences": "Schlaf, Stress, Alkohol, Training, Krankheit, Alter und Tageszeit."
+      },
+      "WalkingHeartRateAverage": {
+        "what": "Dein durchschnittlicher Puls beim Gehen in normalem Tempo, von der Uhr pro Tag berechnet.",
+        "reading": "Tiefer bedeutet bei gleichem Tempo meist bessere Fitness. Vergleiche mit deinem eigenen Normalbereich, nicht mit anderen.",
+        "influences": "Gehtempo, Steigung, Hitze, Koffein, Fitness, Schlaf und Krankheit."
+      },
+      "HeartRateRecoveryOneMinute": {
+        "what": "Um wie viele Schläge pro Minute dein Puls in der ersten Minute nach einem intensiven Training absinkt. Die Uhr misst das nach dem Training.",
+        "reading": "Ein stärkerer Abfall gilt meist als Zeichen guter Fitness. Wichtig ist dein eigener Verlauf; Einzelwerte hängen stark vom Training ab.",
+        "influences": "Trainingsintensität, Ausruhen oder Weitergehen nach dem Ende, Hitze, Müdigkeit und Fitness."
+      },
+      "VO2Max": {
+        "what": "Die maximale Sauerstoffaufnahme in ml pro kg Körpergewicht und Minute, ein Mass für die Ausdauer. Die Uhr schätzt sie aus Gehen, Laufen und Wandern im Freien.",
+        "reading": "Es ist eine Schätzung der Uhr, kein Labortest. Höher bedeutet meist bessere Ausdauer. Mit dem Alter sinkt der Wert; beobachte vor allem den Verlauf.",
+        "influences": "Ausdauertraining, Alter, Gewicht, Höhe, Hitze und Genauigkeit der GPS- und Pulsdaten."
+      },
+      "OxygenSaturation": {
+        "what": "Der Anteil des Blutes, der mit Sauerstoff beladen ist. Die Uhr misst ihn mit Licht am Handgelenk, meist in Ruhe.",
+        "reading": "Bei gesunden Menschen meist 95 bis 100 % (Richtwert). Messungen am Handgelenk sind weniger genau als ein Fingerclip; einzelne Ausreisser sind häufig.",
+        "influences": "Höhe, kalte Hände, Bewegung, Sitz der Uhr, Tätowierungen und Atemwegserkrankungen."
+      },
+      "BloodPressureSystolic": {
+        "what": "Der obere Blutdruckwert: der Druck in den Gefässen, wenn das Herz sich zusammenzieht. Du trägst ihn selbst ein oder er kommt von einem verbundenen Messgerät.",
+        "reading": "Richtwert für Erwachsene in Ruhe: unter 120 mmHg gilt als optimal, ab 140 mmHg als erhöht. Einzelmessungen schwanken stark; mehrere Messungen unter gleichen Bedingungen sind aussagekräftiger.",
+        "influences": "Tageszeit, Stress, Bewegung, Koffein, Salz, Schlaf und die richtige Manschette."
+      },
+      "BloodPressureDiastolic": {
+        "what": "Der untere Blutdruckwert: der Druck in den Gefässen, wenn das Herz sich zwischen den Schlägen entspannt. Du trägst ihn selbst ein oder er kommt von einem Messgerät.",
+        "reading": "Richtwert für Erwachsene in Ruhe: unter 80 mmHg gilt als optimal, ab 90 mmHg als erhöht. Wichtig sind wiederholte Messungen unter gleichen Bedingungen, nicht ein Einzelwert.",
+        "influences": "Tageszeit, Stress, Bewegung, Koffein, Salz, Schlaf und Messtechnik."
+      },
+      "AtrialFibrillationBurden": {
+        "what": "Der geschätzte Anteil der Zeit, in der die Uhr bei bekanntem Vorhofflimmern einen unregelmässigen Rhythmus erkannt hat, in Prozent.",
+        "reading": "Er ist für Personen mit gestellter Diagnose gedacht und gehört in die Besprechung mit dem Behandlungsteam. Ein Verlauf nach oben oder unten sagt dort mehr als hier.",
+        "influences": "Alkohol, Schlafmangel, Stress, Krankheit und Behandlung."
+      },
+      "PeripheralPerfusionIndex": {
+        "what": "Ein technischer Hilfswert des Lichtsensors: wie stark der Blutfluss an der Messstelle pulsiert, in Prozent.",
+        "reading": "Er ist kein Gesundheitsziel und im Alltag kaum aussagekräftig. Hauptsächlich zeigt er, wie gut die Messung funktioniert hat.",
+        "influences": "Kälte, Sitz der Uhr, Körperhaltung und Hautdurchblutung."
+      },
+      "HighHeartRateEvent": {
+        "what": "Ein Hinweis der Uhr, wenn dein Puls ohne Bewegung längere Zeit über einem von dir gewählten Wert lag.",
+        "reading": "Er ist ein Anstoss zum Hinschauen, keine Diagnose. Passt er zu Stress, Koffein oder Fieber, ist das meist erklärbar; bei Beschwerden oder Wiederholung ärztlich abklären.",
+        "influences": "Stress, Koffein, Fieber, Alkohol und Hitze."
+      },
+      "LowHeartRateEvent": {
+        "what": "Ein Hinweis der Uhr, wenn dein Puls längere Zeit unter einem von dir gewählten Wert lag.",
+        "reading": "Bei Trainierten ist ein tiefer Puls oft normal. Bei Schwindel, Schwäche oder Ohnmacht sollte es ärztlich abgeklärt werden.",
+        "influences": "Fitness, Schlaf, Medikamente und Erholung."
+      },
+      "IrregularHeartRhythmEvent": {
+        "what": "Ein Hinweis der Uhr, wenn sie mehrfach einen unregelmässigen Herzrhythmus bemerkt hat, der auf Vorhofflimmern hindeuten kann.",
+        "reading": "Es ist eine Benachrichtigung, keine Diagnose. Ärztlicher Rat ist hier sinnvoll, vor allem bei Herzklopfen, Schwindel oder Atemnot."
+      },
+      "LowCardioFitnessEvent": {
+        "what": "Ein Hinweis der Uhr, wenn deine geschätzte VO₂max für dein Alter und Geschlecht in den tiefen Bereich fällt.",
+        "reading": "Die Schätzung ist unsicher; mehr Bewegung und regelmässiges Ausdauertraining verbessern sie meist über Wochen. Bei Beschwerden zuerst ärztlichen Rat einholen.",
+        "influences": "Genauigkeit der Schätzung, Trainingsumfang, Alter und Gewicht."
+      },
+      "StepCount": {
+        "what": "Die Zahl deiner Schritte. iPhone und Uhr zählen sie über Bewegungssensoren.",
+        "reading": "Die Marke 10’000 ist eine Faustregel, kein medizinischer Grenzwert; schon weniger bringt vielen etwas. Vergleiche mit deinem eigenen Schnitt, vor allem über Wochen.",
+        "influences": "Arbeitstag oder Wochenende, Wetter, Ferien, Trainings und ob du das iPhone mitträgst."
+      },
+      "DistanceWalkingRunning": {
+        "what": "Die Strecke, die du zu Fuss oder laufend zurücklegst. iPhone und Uhr schätzen sie aus Schritten und Schrittlänge, die Uhr im Freien auch per GPS.",
+        "reading": "Ein höherer Wert heisst mehr Bewegung. Mit GPS ist die Strecke genauer als aus der Schrittzahl allein.",
+        "influences": "Gehtempo, Schrittlänge, GPS-Empfang und Trainingsumfang."
+      },
+      "DistanceCycling": {
+        "what": "Die Strecke, die du mit dem Rad zurücklegst, erfasst per GPS bei Radtrainings.",
+        "reading": "Ein höherer Wert heisst mehr Radbewegung; was für dich ein guter Wert ist, hängt von deinem Alltag ab. Vergleiche mit deinem eigenen Schnitt.",
+        "influences": "Wetter, Jahreszeit, Streckenprofil und Trainingsplan."
+      },
+      "DistanceSwimming": {
+        "what": "Die Strecke, die du im Wasser schwimmst. Die Uhr berechnet sie aus Bahnlängen und Zügen bei Schwimmtrainings.",
+        "reading": "Ein höherer Wert heisst mehr Schwimmumfang. Die Genauigkeit hängt davon ab, ob du die Bahnlänge richtig eingestellt hast.",
+        "influences": "Trainingsplan, Bahnlänge und Schwimmstil."
+      },
+      "DistanceWheelchair": {
+        "what": "Die Strecke, die du im Rollstuhl zurücklegst. Die Uhr schätzt sie aus deinen Stössen, wenn der Rollstuhlmodus aktiv ist.",
+        "reading": "Ein höherer Wert heisst mehr Bewegung. Aussagekräftig ist dein eigener Verlauf über Wochen.",
+        "influences": "Untergrund, Steigung, Tempo und Trainingsumfang."
+      },
+      "DistanceDownhillSnowSports": {
+        "what": "Die Strecke, die du beim Ski- oder Snowboardfahren abwärts zurücklegst, von der Uhr bei entsprechenden Trainings erfasst.",
+        "reading": "Ein höherer Wert heisst mehr Fahrstrecke an diesem Tag. Er sagt vor allem etwas über deine Wintertage aus.",
+        "influences": "Schneeverhältnisse, Pausen, Lifte und Kondition."
+      },
+      "PushCount": {
+        "what": "Die Zahl der Stösse, mit denen du den Rollstuhl antreibst, von der Uhr im Rollstuhlmodus gezählt.",
+        "reading": "Ein höherer Wert heisst mehr Aktivität. Vergleiche mit deinem eigenen Schnitt, nicht mit anderen.",
+        "influences": "Tagesablauf, Untergrund, Steigungen und Trainings."
+      },
+      "SwimmingStrokeCount": {
+        "what": "Die Zahl der Schwimmzüge, die die Uhr bei Schwimmtrainings erkennt.",
+        "reading": "Weniger Züge pro Bahn bei gleichem Tempo deuten meist auf eine effizientere Technik hin. Wichtig ist der Verlauf.",
+        "influences": "Schwimmstil, Technik, Bahnlänge, Ermüdung und Tempo."
+      },
+      "FlightsClimbed": {
+        "what": "Die Zahl der Stockwerke, die du hinaufgestiegen bist. iPhone und Uhr messen sie mit einem Luftdrucksensor; ein Stockwerk entspricht etwa 3 Metern Höhe.",
+        "reading": "Ein höherer Wert heisst mehr Steigungen und Treppen. Vergleiche mit deinem eigenen Schnitt.",
+        "influences": "Wohn- und Arbeitsort, Lift oder Treppe, Wanderungen und Höhenmeter beim Training."
+      },
+      "ActiveEnergyBurned": {
+        "what": "Die Energie, die du durch Bewegung verbrauchst, in Kilokalorien. Sie wird aus Bewegung und Puls geschätzt und bildet den Bewegen-Ring.",
+        "reading": "Es ist eine Schätzung mit spürbarer Unsicherheit. Aussagekräftig sind Verlauf und Vergleiche mit deinem eigenen Schnitt, nicht absolute Zahlen.",
+        "influences": "Körpergewicht, Fitness, Trainingsart und -intensität und Tragedauer der Uhr."
+      },
+      "BasalEnergyBurned": {
+        "what": "Die Energie, die dein Körper in Ruhe verbraucht, in Kilokalorien. Sie wird aus Alter, Grösse, Gewicht und Geschlecht berechnet, nicht direkt gemessen.",
+        "reading": "Der Wert ist eine Rechengrösse und ändert sich kaum. Er dient vor allem als Grundlage der Gesamtenergie.",
+        "influences": "Gewicht, Alter, Muskelmasse und Körpergrösse."
+      },
+      "AppleExerciseTime": {
+        "what": "Die Minuten, in denen du dich mindestens so zügig bewegst wie bei einem raschen Spaziergang. Die Uhr erkennt das aus Bewegung und Puls; es bildet den Trainings-Ring.",
+        "reading": "Die WHO empfiehlt Erwachsenen mindestens 150 Minuten moderate Bewegung pro Woche (Richtwert). Das sind rund 20 bis 30 Minuten pro Tag.",
+        "influences": "Trainings, zügige Wege, Wetter und Arbeitsalltag."
+      },
+      "AppleMoveTime": {
+        "what": "Die Minuten, in denen du dich bewegt hast. Je nach Einstellung, zum Beispiel in Kinderprofilen, ersetzen sie das Kalorienziel des Bewegen-Rings.",
+        "reading": "Ein höherer Wert heisst mehr Bewegung am Tag. Es gibt keinen allgemeinen Idealwert; dein eigenes Ziel und dein Schnitt zählen.",
+        "influences": "Tagesablauf, Wetter und Trainings."
+      },
+      "AppleStandTime": {
+        "what": "Die Minuten, in denen die Uhr dich als stehend oder in Bewegung erkannt hat statt sitzend.",
+        "reading": "Ein höherer Wert heisst weniger langes Sitzen am Stück. Er ergänzt die Stehstunden; wichtig ist dein eigener Schnitt.",
+        "influences": "Arbeitsplatz, Homeoffice, Reisen und Tragedauer der Uhr."
+      },
+      "PhysicalEffort": {
+        "what": "Eine Schätzung, wie anstrengend eine Aktivität für dich ist, in kcal pro kg und Stunde. Sie wird aus Bewegung und Puls berechnet.",
+        "reading": "Ein höherer Wert heisst eine intensivere Tätigkeit. Er hängt von deiner Fitness ab; vergleiche mit deinen eigenen Werten.",
+        "influences": "Tempo, Steigung, Gewicht, Fitness und Hitze."
+      },
+      "TimeInDaylight": {
+        "what": "Die Minuten, die du im Tageslicht verbracht hast. Der Lichtsensor der Uhr erkennt, ob du draussen bist.",
+        "reading": "Regelmässig Zeit draussen unterstützt nach heutigem Wissen den Tag-Nacht-Rhythmus. Dein eigener Schnitt ist der beste Massstab.",
+        "influences": "Jahreszeit, Wetter, Arbeitsort, Ferien und ob du die Uhr tagsüber trägst."
+      },
+      "CyclingSpeed": {
+        "what": "Dein Tempo beim Radfahren, in Metern pro Sekunde (3.6 m/s entsprechen 13 km/h). Es kommt von der Uhr oder von verbundenen Sensoren.",
+        "reading": "Schneller bei gleichem Puls deutet auf bessere Form hin. Wind, Gelände und Rad beeinflussen es stark; vergleiche gleiche Strecken.",
+        "influences": "Wind, Steigung, Untergrund, Rad und Fitness."
+      },
+      "CyclingPower": {
+        "what": "Die Leistung, die du beim Radfahren erbringst, in Watt. Sie wird von einem Leistungsmesser am Rad oder von der Uhr geliefert.",
+        "reading": "Höher heisst mehr Leistung. Werte verschiedener Geräte weichen leicht ab; vergleiche nur mit demselben Messgerät.",
+        "influences": "Fitness, Tagesform, Steigung, Wind und Messgerät."
+      },
+      "CyclingCadence": {
+        "what": "Die Zahl deiner Kurbelumdrehungen pro Minute, von einem Sensor am Rad oder der Uhr erfasst.",
+        "reading": "Es gibt keinen allgemein besten Wert; er hängt von Gelände und Fahrstil ab. Wichtig ist, was sich für dich gut anfühlt.",
+        "influences": "Gelände, Gang, Fahrstil und Ermüdung."
+      },
+      "CyclingFunctionalThresholdPower": {
+        "what": "Die Leistung in Watt, die du etwa eine Stunde lang halten könntest. Die Uhr schätzt sie aus deinen Radtrainings.",
+        "reading": "Es ist eine Schätzung. Steigt sie im Verlauf, hat sich deine Radform meist verbessert.",
+        "influences": "Trainingsumfang, Intensität, Erholung und Messgerät."
+      },
+      "RunningSpeed": {
+        "what": "Dein Tempo beim Laufen, in Metern pro Sekunde (3 m/s entsprechen 10.8 km/h), von der Uhr erfasst.",
+        "reading": "Schneller bei gleichem Puls deutet auf bessere Form hin. Vergleiche ähnliche Strecken und Bedingungen.",
+        "influences": "Fitness, Gelände, Wetter, Müdigkeit und Schuhwerk."
+      },
+      "RunningPower": {
+        "what": "Die Leistung, die du beim Laufen erbringst, in Watt, von der Uhr aus Tempo, Steigung und Gewicht geschätzt.",
+        "reading": "Es ist ein berechneter Wert, nicht direkt gemessen. Er eignet sich, um ähnliche Läufe untereinander zu vergleichen.",
+        "influences": "Tempo, Steigung, Gewicht und Wind."
+      },
+      "RunningStrideLength": {
+        "what": "Die Länge eines Laufschritts, in Metern, von der Uhr aus Tempo und Schrittfrequenz berechnet.",
+        "reading": "Bei höherem Tempo werden Schritte länger. Es gibt keinen allgemein richtigen Wert; er hängt von Grösse und Tempo ab.",
+        "influences": "Tempo, Körpergrösse, Steigung und Ermüdung."
+      },
+      "RunningVerticalOscillation": {
+        "what": "Wie stark sich dein Körper beim Laufen auf und ab bewegt, in Zentimetern. Die Uhr misst das mit Bewegungssensoren.",
+        "reading": "Weniger Auf und Ab bedeutet meist ein effizienteres Laufen. Vergleiche bei ähnlichem Tempo mit deinen eigenen Läufen.",
+        "influences": "Tempo, Technik, Ermüdung und Gelände."
+      },
+      "RunningGroundContactTime": {
+        "what": "Die Zeit pro Schritt, in der dein Fuss beim Laufen den Boden berührt, in Millisekunden.",
+        "reading": "Kürzere Bodenkontaktzeiten gehören meist zu schnellerem, effizienterem Laufen. Sie sinken mit dem Tempo; vergleiche ähnliche Läufe.",
+        "influences": "Tempo, Technik, Schuhe, Ermüdung und Gelände."
+      },
+      "UnderwaterDepth": {
+        "what": "Die Tiefe, in der du dich unter Wasser befindest, in Metern. Dafür braucht es eine entsprechend ausgerüstete Uhr beim Tauchen.",
+        "reading": "Der Wert dient der Sicherheit und Tauchplanung. Es gibt kein gut oder schlecht, nur deine Tauchgänge.",
+        "influences": "Tauchplatz, Ausbildung und Tauchplan."
+      },
+      "WaterTemperature": {
+        "what": "Die Temperatur des Wassers, in dem du schwimmst oder tauchst, in Grad Celsius, von geeigneten Uhren erfasst.",
+        "reading": "Sie zeigt nur die Wassertemperatur, kein Mass für dich. Kaltes Wasser belastet den Körper schneller, als man spürt.",
+        "influences": "Jahreszeit, Tiefe, Gewässer und Sonneneinstrahlung."
+      },
+      "AppleStandHour": {
+        "what": "Die Stunden, in denen du dich mindestens eine Minute lang gestanden oder bewegt hast. Die Uhr zählt sie für den Steh-Ring.",
+        "reading": "Das übliche Tagesziel sind 12 Stehstunden. Es geht darum, das lange Sitzen regelmässig zu unterbrechen.",
+        "influences": "Arbeitsalltag, Sitzungen, Reisen und Tragedauer der Uhr."
+      },
+      "ActivityRings": {
+        "what": "Die drei Ringe der Uhr: Bewegen (aktive Energie), Training (zügige Minuten) und Stehen (Stunden mit Bewegung). Sie zeigen, wie viel von deinem Tagesziel du erreicht hast.",
+        "reading": "Ein geschlossener Ring heisst: Tagesziel erreicht. Die Ziele legst du selbst fest; sie sind Motivation, keine medizinischen Grenzwerte. Das übliche Trainingsziel sind 30 Minuten.",
+        "influences": "Arbeitstag, Wetter, Trainings, Krankheit und Tragedauer der Uhr."
+      },
+      "AppleSleepingWristTemperature": {
+        "what": "Deine Handgelenktemperatur während des Schlafs, von der Uhr in der Nacht gemessen. Sie ist nicht die Körperkerntemperatur.",
+        "reading": "Aussagekräftig ist nur die Abweichung von deinem eigenen Ausgangswert über mehrere Nächte, nicht ein absoluter Wert.",
+        "influences": "Alkohol, Krankheit, Zyklusphase, Raumtemperatur, Bettdecke und Sitz der Uhr."
+      },
+      "AppleSleepingBreathingDisturbances": {
+        "what": "Ein Mass dafür, wie oft deine Atmung im Schlaf kurz gestört war. Die Uhr schätzt es aus feinen Handgelenkbewegungen.",
+        "reading": "Es ist keine Diagnose. Dauerhaft erhöhte Werte sind ein Grund, mit einer Ärztin oder einem Arzt über deinen Schlaf zu sprechen.",
+        "influences": "Rückenlage, Alkohol, Erkältung, Gewicht und Sitz der Uhr."
+      },
+      "SleepAnalysis": {
+        "what": "Wann und wie lange du geschlafen hast, mit Phasen wie Kern-, Tief- und REM-Schlaf sowie Wachzeiten. Die Uhr schätzt sie aus Bewegung und Puls.",
+        "reading": "Erwachsene brauchen meist 7 bis 9 Stunden Schlaf (Richtwert). Die Phasen sind Schätzungen, kein Schlaflabor; die Regelmässigkeit zählt mehr als einzelne Nächte.",
+        "influences": "Alkohol, spätes Essen, Stress, Bildschirmzeit, Raumtemperatur und unregelmässige Zeiten."
+      },
+      "SleepDuration": {
+        "what": "Die gesamte Zeit, die du pro Nacht geschlafen hast, ohne Wachzeiten im Bett.",
+        "reading": "Erwachsene brauchen meist 7 bis 9 Stunden (Richtwert). Einzelne kurze Nächte sind normal; achte auf längere Phasen unter deinem üblichen Bereich.",
+        "influences": "Alkohol, Stress, Arbeitszeiten, Bildschirmzeit und Wochenende."
+      },
+      "BodyMass": {
+        "what": "Dein Körpergewicht. Es kommt von einer verbundenen Waage oder aus manueller Eingabe.",
+        "reading": "Es schwankt im Tagesverlauf um bis zu ein, zwei Kilo. Aussagekräftig ist der Trend über Wochen, gemessen unter gleichen Bedingungen, zum Beispiel morgens nach dem Aufstehen.",
+        "influences": "Flüssigkeit, Mahlzeiten, Salz, Zyklus, Training und Tageszeit."
+      },
+      "Height": {
+        "what": "Deine Körpergrösse, von dir eingetragen.",
+        "reading": "Bei Erwachsenen ändert sie sich kaum. Sie dient als Grundlage für BMI und Schätzwerte.",
+        "influences": "Messmethode, Tageszeit (abends etwas kleiner) und Alter."
+      },
+      "BodyMassIndex": {
+        "what": "Das Verhältnis von Gewicht zu Körpergrösse (kg pro m²). Er wird aus beiden Werten berechnet.",
+        "reading": "Als Richtwert für Erwachsene gelten 18.5 bis 24.9 als normal. Der BMI berücksichtigt Muskelmasse und Körperbau nicht und ist für Kinder anders zu beurteilen.",
+        "influences": "Gewicht und Körpergrösse."
+      },
+      "BodyFatPercentage": {
+        "what": "Der Anteil des Körperfetts am Körpergewicht, in Prozent. Er kommt von einer Waage mit Körperanalyse oder aus manueller Eingabe.",
+        "reading": "Es ist eine Schätzung, die je nach Gerät stark abweicht. Vergleiche nur Werte desselben Geräts unter gleichen Bedingungen.",
+        "influences": "Flüssigkeitshaushalt, Tageszeit, Mahlzeiten, Training und Waage."
+      },
+      "LeanBodyMass": {
+        "what": "Dein Gewicht ohne Körperfett, also Muskeln, Knochen, Organe und Wasser. Es kommt meist von einer Waage mit Körperanalyse.",
+        "reading": "Es ist eine Schätzung. Beachte den Verlauf mit demselben Gerät, nicht den absoluten Wert.",
+        "influences": "Flüssigkeitshaushalt, Training, Ernährung und Waage."
+      },
+      "WaistCircumference": {
+        "what": "Dein Taillenumfang, in Metern, mit dem Massband gemessen und von dir eingetragen.",
+        "reading": "Als Richtwert gilt bei Erwachsenen europäischer Herkunft: ab etwa 94 cm (Männer) bzw. 80 cm (Frauen) ist das Risiko für Stoffwechselerkrankungen erhöht. Entscheidend ist der Verlauf.",
+        "influences": "Mahlzeiten, Tageszeit, Gewicht und Messstelle."
+      },
+      "BodyTemperature": {
+        "what": "Deine Körpertemperatur in Grad Celsius, von dir eingetragen oder von einem verbundenen Thermometer.",
+        "reading": "Bei Erwachsenen liegt sie meist etwa bei 36.1 bis 37.2 °C (Richtwert), Fieber beginnt ab etwa 38 °C. Messort und Gerät beeinflussen den Wert.",
+        "influences": "Tageszeit, Messort, Bewegung, Krankheit und Zyklusphase."
+      },
+      "BasalBodyTemperature": {
+        "what": "Deine Temperatur direkt nach dem Aufwachen in Ruhe, wie sie bei der Zyklusbeobachtung genutzt wird.",
+        "reading": "Sie ändert sich nur um wenige Zehntelgrad; aussagekräftig ist das Muster über mehrere Tage und Zyklen, nicht ein einzelner Wert.",
+        "influences": "Schlafdauer, Alkohol, Krankheit, Messzeitpunkt und Zyklusphase."
+      },
+      "WalkingSpeed": {
+        "what": "Dein Gehtempo in Metern pro Sekunde (1.4 m/s entsprechen etwa 5 km/h). Das iPhone schätzt es aus deiner Bewegung, wenn du es bei dir trägst.",
+        "reading": "Gesunde Erwachsene gehen im Alltag meist etwa 1.2 bis 1.4 m/s (Richtwert). Das Tempo sinkt mit dem Alter; ein deutlicher Rückgang gegenüber deinem Normalbereich ist beachtenswert.",
+        "influences": "Alter, Untergrund, Schuhe, Gepäck, Müdigkeit, Beschwerden und Eile."
+      },
+      "WalkingStepLength": {
+        "what": "Die Länge eines Schrittes beim Gehen, in Metern, vom iPhone aus deiner Bewegung geschätzt.",
+        "reading": "Sie hängt von Körpergrösse und Tempo ab. Aussagekräftig ist, wenn sie sich bei gleichem Tempo über Wochen verkürzt.",
+        "influences": "Körpergrösse, Tempo, Untergrund, Schuhe, Alter und Beschwerden."
+      },
+      "WalkingAsymmetryPercentage": {
+        "what": "Der Anteil der Schritte, bei denen sich das Timing von linkem und rechtem Fuss unterscheidet, in Prozent. Das iPhone schätzt ihn beim Gehen.",
+        "reading": "Tiefer bedeutet ein gleichmässigeres Gangbild. Eine lang anhaltende Zunahme gegenüber deinem Normalbereich ist ein Anlass, hinzuschauen.",
+        "influences": "Tragart des iPhones, einseitig getragene Taschen, Schuhe, Verletzungen und Müdigkeit."
+      },
+      "WalkingDoubleSupportPercentage": {
+        "what": "Der Anteil eines Schrittzyklus, in dem beide Füsse zugleich den Boden berühren, in Prozent. Das iPhone schätzt ihn aus der Bewegung.",
+        "reading": "Niedriger bedeutet meist ein flüssigeres, sichereres Gehen. Wer vorsichtiger geht, hat meist einen höheren Anteil.",
+        "influences": "Tempo, Alter, Untergrund, Glätte und Unsicherheit."
+      },
+      "AppleWalkingSteadiness": {
+        "what": "Eine Einschätzung von Apple, wie stabil du gehst, in Prozent. Sie berücksichtigt Gleichgewicht und Gangbild und wird vom iPhone berechnet.",
+        "reading": "Höher ist besser. Apple ordnet in die Stufen «OK», «Niedrig» und «Sehr niedrig» ein; niedrige Stufen können mit einem höheren Sturzrisiko zusammenhängen.",
+        "influences": "Alter, Kraft, Gleichgewicht, Schuhe, Müdigkeit und Beschwerden."
+      },
+      "StairAscentSpeed": {
+        "what": "Wie schnell du Treppen hinaufsteigst, in Metern pro Sekunde, vom iPhone aus der Bewegung geschätzt.",
+        "reading": "Eine Abnahme gegenüber deinem Normalbereich kann auf nachlassende Kraft oder Ausdauer hinweisen. Aussagekräftig ist der Verlauf über Wochen.",
+        "influences": "Treppentyp, Gepäck, Fitness, Alter und Müdigkeit."
+      },
+      "StairDescentSpeed": {
+        "what": "Wie schnell du Treppen hinuntergehst, in Metern pro Sekunde, vom iPhone aus der Bewegung geschätzt.",
+        "reading": "Vergleiche mit deinem eigenen Normalbereich. Eine anhaltend langsamere Treppenabwärtsbewegung kann mit Unsicherheit oder Beschwerden zu tun haben.",
+        "influences": "Treppentyp, Geländer, Schuhe, Kraft und Vorsicht."
+      },
+      "SixMinuteWalkTestDistance": {
+        "what": "Die Strecke, die du in sechs Minuten gehen könntest, in Metern. Es ist eine Schätzung aus deinen Alltagsbewegungen, kein echter Test.",
+        "reading": "Höher ist meist besser und hängt von Alter, Grösse und Fitness ab. Beobachte den Verlauf über Monate.",
+        "influences": "Fitness, Alter, Körpergrösse, Atemwege, Herz und Gewicht."
+      },
+      "NumberOfTimesFallen": {
+        "what": "Die Zahl der Stürze, die die Uhr bei aktivierter Sturzerkennung bemerkt hat oder die du eingetragen hast.",
+        "reading": "Keine Stürze sind das Ziel. Bei einem Sturz mit Verletzung oder wiederholten Stürzen ist ärztlicher Rat sinnvoll.",
+        "influences": "Untergrund, Glätte, Schuhe, Gleichgewicht, Müdigkeit und Medikamente."
+      },
+      "RespiratoryRate": {
+        "what": "Die Zahl deiner Atemzüge pro Minute. Die Uhr schätzt sie vor allem im Schlaf aus feinen Bewegungen.",
+        "reading": "Bei Erwachsenen in Ruhe meist 12 bis 20 Atemzüge pro Minute (Richtwert). Entscheidend ist dein eigener Normalbereich; ein Anstieg über Tage kann auf Belastung oder eine Erkrankung hinweisen.",
+        "influences": "Schlaf, Fieber, Erkältung, Höhe, Alkohol, Stress und Fitness."
+      },
+      "ForcedVitalCapacity": {
+        "what": "Die Luftmenge in Litern, die du nach tiefem Einatmen so kräftig und vollständig wie möglich ausatmen kannst. Sie stammt von einem Spirometer oder aus manueller Eingabe.",
+        "reading": "Normalwerte hängen von Alter, Geschlecht und Grösse ab; die Einordnung gehört zur Ärztin oder zum Arzt. Hier zählt dein eigener Verlauf bei gleicher Messtechnik.",
+        "influences": "Messtechnik, Anstrengung, Haltung, Atemwegserkrankungen und Tagesform."
+      },
+      "ForcedExpiratoryVolume1": {
+        "what": "Die Luftmenge in Litern, die du in der ersten Sekunde einer kräftigen Ausatmung ausstösst (FEV1). Sie stammt von einem Spirometer oder aus manueller Eingabe.",
+        "reading": "Höher ist meist besser. Wie stark sie vom Erwartungswert abweicht, beurteilt die Ärztin oder der Arzt; für dich zählt der Verlauf.",
+        "influences": "Messtechnik, Anstrengung, Asthma, Erkältung und Reizstoffe wie Rauch."
+      },
+      "PeakExpiratoryFlowRate": {
+        "what": "Die höchste Geschwindigkeit, mit der du Luft ausatmen kannst, in Litern pro Minute. Sie wird mit einem Peak-Flow-Messgerät bestimmt.",
+        "reading": "Viele vergleichen den Wert mit ihrem persönlichen Bestwert; Absprachen dazu trifft das Behandlungsteam. Einzelwerte schwanken mit Technik und Tageszeit.",
+        "influences": "Messtechnik, Tageszeit, Atemwegsreizung, Erkältung und Allergien."
+      },
+      "InhalerUsage": {
+        "what": "Wie oft du deinen Inhalator angewendet hast, von dir eingetragen oder von einem verbundenen Gerät erfasst.",
+        "reading": "Es gibt keinen allgemeinen Richtwert. Ein auffälliger Anstieg gegenüber deinem Normalbereich ist ein guter Grund, mit dem Behandlungsteam zu sprechen.",
+        "influences": "Jahreszeit, Pollen, Erkältungen, Sport und Luftqualität."
+      },
+      "DietaryEnergyConsumed": {
+        "what": "Die Energie aus Essen und Trinken, in Kilokalorien. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt.",
+        "reading": "Der Bedarf ist individuell und hängt von Alter, Körper und Bewegung ab. Einzelne Tage schwanken; der Wochenschnitt ist aussagekräftiger.",
+        "influences": "Mahlzeiten, Wochentag, Anlässe und Genauigkeit des Protokolls."
+      },
+      "DietaryCarbohydrates": {
+        "what": "Die Kohlenhydrate in Gramm: Stärke und Zucker, die dem Körper vor allem Energie liefern. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryProtein": {
+        "what": "Die Eiweissmenge in Gramm. Eiweiss ist ein Baustoff für Muskeln, Gewebe und Enzyme. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryFatTotal": {
+        "what": "Die gesamte Fettmenge in Gramm. Fett liefert Energie und hilft bei der Aufnahme fettlöslicher Vitamine. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryFatSaturated": {
+        "what": "Die gesättigten Fettsäuren in Gramm, die vor allem in tierischen Produkten sowie Kokos- und Palmfett vorkommen. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryFatMonounsaturated": {
+        "what": "Die einfach ungesättigten Fettsäuren in Gramm, etwa in Olivenöl, Rapsöl und Nüssen. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryFatPolyunsaturated": {
+        "what": "Die mehrfach ungesättigten Fettsäuren in Gramm. Dazu gehören auch Omega-3- und Omega-6-Fettsäuren. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryCholesterol": {
+        "what": "Das Cholesterin aus der Nahrung in Milligramm. Es steckt in tierischen Lebensmitteln; der Körper stellt es auch selbst her. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietarySodium": {
+        "what": "Die Natriummenge in Milligramm. Kochsalz besteht zu etwa 40 % aus Natrium; viel davon steckt in verarbeiteten Lebensmitteln. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryFiber": {
+        "what": "Die Ballaststoffe in Gramm: pflanzliche Faserstoffe aus Gemüse, Vollkorn und Hülsenfrüchten, die die Verdauung unterstützen. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietarySugar": {
+        "what": "Die Zuckermenge in Gramm, natürlich vorhandener und zugesetzter Zucker zusammen. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryWater": {
+        "what": "Die Menge Wasser, die du getrunken hast, in Millilitern. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt.",
+        "reading": "Der Bedarf hängt von Hitze, Bewegung und Körper ab. Durst und die Farbe des Urins sind brauchbare Anhaltspunkte.",
+        "influences": "Wetter, Bewegung, Krankheit und andere Getränke."
+      },
+      "DietaryCaffeine": {
+        "what": "Die Koffeinmenge in Milligramm aus Kaffee, Tee, Energy-Drinks und anderen Quellen. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt.",
+        "reading": "Die Wirkung ist individuell. Koffein kann den Puls erhöhen und den Schlaf stören, besonders am Nachmittag und Abend.",
+        "influences": "Getränkegrösse, Zubereitung und persönliche Empfindlichkeit."
+      },
+      "DietaryCalcium": {
+        "what": "Ein Mineral für Knochen und Zähne, wichtig auch für Muskeln und Nerven. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryIron": {
+        "what": "Ein Mineral, das für den Sauerstofftransport im Blut gebraucht wird. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryPotassium": {
+        "what": "Ein Mineral für Nerven, Muskeln und den Wasserhaushalt. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryMagnesium": {
+        "what": "Ein Mineral für Muskeln, Nerven und viele Stoffwechselvorgänge. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryZinc": {
+        "what": "Ein Spurenelement für Immunsystem, Wundheilung und Stoffwechsel. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryVitaminA": {
+        "what": "Ein fettlösliches Vitamin für Sehen, Haut und Immunsystem, angegeben in Mikrogramm. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryVitaminB6": {
+        "what": "Ein Vitamin für den Eiweissstoffwechsel und das Nervensystem. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryVitaminB12": {
+        "what": "Ein Vitamin für Blutbildung und Nervensystem, das vor allem in tierischen Lebensmitteln vorkommt. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryVitaminC": {
+        "what": "Ein wasserlösliches Vitamin, wichtig für das Immunsystem und als Antioxidans. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryVitaminD": {
+        "what": "Ein Vitamin für Knochen und Muskeln. Der Körper bildet es auch selbst, wenn Sonnenlicht auf die Haut trifft. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryVitaminE": {
+        "what": "Ein fettlösliches Vitamin, das Zellen als Antioxidans schützt. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryVitaminK": {
+        "what": "Ein Vitamin für die Blutgerinnung und die Knochen, angegeben in Mikrogramm. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryFolate": {
+        "what": "Ein B-Vitamin für Zellteilung und Blutbildung, angegeben in Mikrogramm. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryBiotin": {
+        "what": "Ein B-Vitamin, das am Stoffwechsel von Fetten, Kohlenhydraten und Eiweissen beteiligt ist. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryChloride": {
+        "what": "Ein Mineral, das zusammen mit Natrium im Kochsalz vorkommt und den Flüssigkeitshaushalt mitregelt. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryChromium": {
+        "what": "Ein Spurenelement, das am Zuckerstoffwechsel beteiligt ist. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryCopper": {
+        "what": "Ein Spurenelement für Blutbildung, Bindegewebe und Enzyme. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryIodine": {
+        "what": "Ein Spurenelement, das die Schilddrüse für ihre Hormone braucht. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryManganese": {
+        "what": "Ein Spurenelement, das für Knochen und Stoffwechselvorgänge gebraucht wird. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryMolybdenum": {
+        "what": "Ein Spurenelement, das Bestandteil einiger Enzyme ist. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryNiacin": {
+        "what": "Vitamin B3, das am Energiestoffwechsel beteiligt ist. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryPantothenicAcid": {
+        "what": "Vitamin B5, das am Energiestoffwechsel beteiligt ist. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryPhosphorus": {
+        "what": "Ein Mineral für Knochen, Zähne und den Energiestoffwechsel. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryRiboflavin": {
+        "what": "Vitamin B2, wichtig für Energiestoffwechsel und Zellen. Es steckt unter anderem in Milchprodukten. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietarySelenium": {
+        "what": "Ein Spurenelement, das Zellen schützt und für die Schilddrüse wichtig ist. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "DietaryThiamin": {
+        "what": "Vitamin B1, wichtig für Energiestoffwechsel und Nerven. Der Wert erscheint nur, wenn eine Ernährungs-App ihn einträgt."
+      },
+      "EnvironmentalAudioExposure": {
+        "what": "Der durchschnittliche Lärmpegel in deiner Umgebung, in dB(A). iPhone und Uhr messen ihn mit dem Mikrofon.",
+        "reading": "Richtwert: Über Stunden hinweg gelten Pegel ab etwa 80 bis 85 dB(A) als gehörschädigend, je lauter, desto kürzer die sichere Zeit. Normales Gespräch liegt bei etwa 60 dB(A).",
+        "influences": "Verkehr, Veranstaltungen, Werkstatt, Sport und Ort der Uhr oder des iPhones."
+      },
+      "HeadphoneAudioExposure": {
+        "what": "Die Lautstärke, mit der du Musik oder Audio über Kopfhörer hörst, in dB(A). Das iPhone schätzt sie aus dem Pegel und der Hörzeit.",
+        "reading": "Richtwert: Ab etwa 80 bis 85 dB(A) über Stunden kann das Gehör Schaden nehmen. Bei weniger Lautstärke ist längeres Hören möglich.",
+        "influences": "Lautstärkeeinstellung, Inhalt, Umgebungslärm und Kopfhörertyp."
+      },
+      "EnvironmentalSoundReduction": {
+        "what": "Um wie viele Dezibel Kopfhörer wie die AirPods Pro den Umgebungslärm gedämpft haben.",
+        "reading": "Ein höherer Wert bedeutet stärkere Dämpfung. Er hilft vor allem, die Musiklautstärke niedriger zu halten.",
+        "influences": "Kopfhörermodus, Sitz im Ohr und Art des Lärms."
+      },
+      "EnvironmentalAudioExposureEvent": {
+        "what": "Ein Hinweis, dass der Umgebungslärm über längere Zeit sehr hoch war.",
+        "reading": "Er ist ein Anstoss, laute Umgebungen zu verlassen oder Gehörschutz zu tragen. Einzelne Ereignisse sind kein Grund zur Sorge.",
+        "influences": "Konzerte, Verkehr, Baustellen und Werkzeuge."
+      },
+      "HeadphoneAudioExposureEvent": {
+        "what": "Ein Hinweis, dass deine Hörbelastung über Kopfhörer in der Woche einen empfohlenen Wert überschritten hat.",
+        "reading": "Er ist ein Anstoss, die Lautstärke zu senken oder Pausen einzulegen. Er sagt nichts über Schäden aus.",
+        "influences": "Lautstärke, Hördauer und Umgebungslärm."
+      },
+      "MindfulSession": {
+        "what": "Eine Einheit, in der du bewusst Achtsamkeit geübt hast, etwa Atemübungen oder Meditation. Sie kommt aus der Achtsamkeit-App oder anderen Apps.",
+        "reading": "Es gibt keine richtige Menge. Regelmässigkeit zählt mehr als Länge; schon wenige Minuten können sich lohnen.",
+        "influences": "Tagesablauf, Zeit und Ruhe, die du dir nimmst."
+      },
+      "SexualActivity": {
+        "what": "Ein privater Eintrag, den du selbst festhältst, zum Beispiel in einer Zyklus-App."
+      },
+      "MenstrualFlow": {
+        "what": "Die Stärke deiner Periodenblutung pro Tag, von leicht bis stark. Aus mehreren Zyklen ergibt sich dein persönliches Muster."
+      },
+      "IntermenstrualBleeding": {
+        "what": "Ein Eintrag zu Blutungen oder Schmierblutungen ausserhalb der Periode."
+      },
+      "CervicalMucusQuality": {
+        "what": "Eine Beschreibung des Zervixschleims, etwa trocken, klebrig, cremig oder wässrig. Er verändert sich im Zyklus und wird bei der Zyklusbeobachtung genutzt."
+      },
+      "OvulationTestResult": {
+        "what": "Das Ergebnis eines Ovulationstests, der den Hormonanstieg vor dem Eisprung anzeigen soll."
+      },
+      "PregnancyTestResult": {
+        "what": "Das Ergebnis eines Schwangerschaftstests, positiv oder negativ, das du einträgst."
+      },
+      "ProgesteroneTestResult": {
+        "what": "Das Ergebnis eines Progesterontests. Progesteron ist ein Hormon, das nach dem Eisprung ansteigt."
+      },
+      "Contraceptive": {
+        "what": "Die Verhütungsmethode, die du anwendest, wenn du sie einträgst."
+      },
+      "Lactation": {
+        "what": "Ein Eintrag, dass du stillst, wenn du ihn festhältst."
+      },
+      "Pregnancy": {
+        "what": "Ein Eintrag, dass du schwanger bist, wenn du ihn festhältst. Er hilft, deine Daten richtig einzuordnen."
+      },
+      "InfrequentMenstrualCycles": {
+        "what": "Ein Hinweis von Apple Health, wenn deine eingetragenen Zyklen über längere Zeit seltener auftraten als üblich. Er ist keine Diagnose.",
+        "reading": "Ein solcher Hinweis kann viele Gründe haben. Bei Fragen oder Unsicherheit ist ein Gespräch mit einer Frauenärztin oder einem Frauenarzt sinnvoll."
+      },
+      "IrregularMenstrualCycles": {
+        "what": "Ein Hinweis von Apple Health, wenn deine eingetragenen Zyklen über längere Zeit unregelmässig waren. Er ist keine Diagnose.",
+        "reading": "Ein solcher Hinweis kann viele Gründe haben. Bei Fragen oder Unsicherheit ist ein Gespräch mit einer Frauenärztin oder einem Frauenarzt sinnvoll."
+      },
+      "PersistentIntermenstrualBleeding": {
+        "what": "Ein Hinweis von Apple Health, wenn über mehrere Zyklen Zwischenblutungen eingetragen wurden. Er ist keine Diagnose.",
+        "reading": "Ein solcher Hinweis kann viele Gründe haben. Bei Fragen oder Unsicherheit ist ein Gespräch mit einer Frauenärztin oder einem Frauenarzt sinnvoll."
+      },
+      "ProlongedMenstrualPeriods": {
+        "what": "Ein Hinweis von Apple Health, wenn deine eingetragenen Perioden über mehrere Zyklen länger dauerten als üblich. Er ist keine Diagnose.",
+        "reading": "Ein solcher Hinweis kann viele Gründe haben. Bei Fragen oder Unsicherheit ist ein Gespräch mit einer Frauenärztin oder einem Frauenarzt sinnvoll."
+      },
+      "AbdominalCramps": {
+        "what": "Ein Eintrag zum Symptom «Bauchkrämpfe»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Acne": {
+        "what": "Ein Eintrag zum Symptom «Akne»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "AppetiteChanges": {
+        "what": "Ein Eintrag zum Symptom «Appetitveränderungen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "BladderIncontinence": {
+        "what": "Ein Eintrag zum Symptom «Blasenschwäche»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Bloating": {
+        "what": "Ein Eintrag zum Symptom «Blähungen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "BreastPain": {
+        "what": "Ein Eintrag zum Symptom «Brustschmerzen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "ChestTightnessOrPain": {
+        "what": "Ein Eintrag zum Symptom «Brustenge oder -schmerzen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst.",
+        "reading": "Bei plötzlichen, starken oder anhaltenden Beschwerden hol umgehend ärztliche Hilfe, im Akutfall den Notruf (144)."
+      },
+      "Chills": {
+        "what": "Ein Eintrag zum Symptom «Schüttelfrost»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Constipation": {
+        "what": "Ein Eintrag zum Symptom «Verstopfung»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Coughing": {
+        "what": "Ein Eintrag zum Symptom «Husten»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Diarrhea": {
+        "what": "Ein Eintrag zum Symptom «Durchfall»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Dizziness": {
+        "what": "Ein Eintrag zum Symptom «Schwindel»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "DrySkin": {
+        "what": "Ein Eintrag zum Symptom «Trockene Haut»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Fainting": {
+        "what": "Ein Eintrag zum Symptom «Ohnmacht»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst.",
+        "reading": "Eine Ohnmacht ohne klare Ursache sollte ärztlich abgeklärt werden."
+      },
+      "Fatigue": {
+        "what": "Ein Eintrag zum Symptom «Müdigkeit»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst. Vergleiche mit Schlaf und Tagesform."
+      },
+      "Fever": {
+        "what": "Ein Eintrag zum Symptom «Fieber»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst. Passende Messwerte findest du unter Körpertemperatur."
+      },
+      "GeneralizedBodyAche": {
+        "what": "Ein Eintrag zum Symptom «Gliederschmerzen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "HairLoss": {
+        "what": "Ein Eintrag zum Symptom «Haarausfall»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Headache": {
+        "what": "Ein Eintrag zum Symptom «Kopfschmerzen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Heartburn": {
+        "what": "Ein Eintrag zum Symptom «Sodbrennen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "HotFlashes": {
+        "what": "Ein Eintrag zum Symptom «Hitzewallungen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "LossOfSmell": {
+        "what": "Ein Eintrag zum Symptom «Geruchsverlust»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "LossOfTaste": {
+        "what": "Ein Eintrag zum Symptom «Geschmacksverlust»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "LowerBackPain": {
+        "what": "Ein Eintrag zum Symptom «Rückenschmerzen unten»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "MemoryLapse": {
+        "what": "Ein Eintrag zum Symptom «Gedächtnislücken»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "MoodChanges": {
+        "what": "Ein Eintrag zum Symptom «Stimmungsschwankungen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Nausea": {
+        "what": "Ein Eintrag zum Symptom «Übelkeit»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "NightSweats": {
+        "what": "Ein Eintrag zum Symptom «Nachtschweiss»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "PelvicPain": {
+        "what": "Ein Eintrag zum Symptom «Beckenschmerzen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "RapidPoundingOrFlutteringHeartbeat": {
+        "what": "Ein Eintrag zum Symptom «Herzrasen oder -flattern»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst. Passende Messwerte findest du unter Herz und Kreislauf.",
+        "reading": "Bei plötzlichen, starken oder anhaltenden Beschwerden hol umgehend ärztliche Hilfe, im Akutfall den Notruf (144)."
+      },
+      "RunnyNose": {
+        "what": "Ein Eintrag zum Symptom «Laufende Nase»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "ShortnessOfBreath": {
+        "what": "Ein Eintrag zum Symptom «Kurzatmigkeit»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst. Vergleiche mit Atemfrequenz und Sauerstoffsättigung.",
+        "reading": "Bei plötzlichen, starken oder anhaltenden Beschwerden hol umgehend ärztliche Hilfe, im Akutfall den Notruf (144)."
+      },
+      "SinusCongestion": {
+        "what": "Ein Eintrag zum Symptom «Verstopfte Nase»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "SkippedHeartbeat": {
+        "what": "Ein Eintrag zum Symptom «Herzaussetzer»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst. Passende Messwerte findest du unter Herz und Kreislauf."
+      },
+      "SleepChanges": {
+        "what": "Ein Eintrag zum Symptom «Schlafveränderungen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst. Vergleiche mit deinen Schlafdaten."
+      },
+      "SoreThroat": {
+        "what": "Ein Eintrag zum Symptom «Halsschmerzen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "VaginalDryness": {
+        "what": "Ein Eintrag zum Symptom «Vaginale Trockenheit»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Vomiting": {
+        "what": "Ein Eintrag zum Symptom «Erbrechen»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "Wheezing": {
+        "what": "Ein Eintrag zum Symptom «Pfeifende Atmung»: wann es aufgetreten ist, meist mit Stärke von leicht bis stark, von dir oder einer App erfasst."
+      },
+      "BloodGlucose": {
+        "what": "Der Zuckergehalt im Blut. Er kommt aus einem Messgerät, einem Sensor oder manueller Eingabe.",
+        "reading": "Bei Menschen ohne Diabetes liegt der Nüchternwert meist unter 5.6 mmol/l bzw. 100 mg/dL (Richtwert). Bei Diabetes gelten individuelle Zielwerte deines Behandlungsteams.",
+        "influences": "Mahlzeiten, Kohlenhydrate, Bewegung, Stress, Krankheit, Medikamente und Tageszeit."
+      },
+      "InsulinDelivery": {
+        "what": "Die abgegebene Insulinmenge in internationalen Einheiten (IE), aus einer Pumpe, einem Pen oder von dir eingetragen.",
+        "reading": "Es gibt keinen allgemeinen Richtwert. Dosierung und Verlauf besprichst du mit deinem Behandlungsteam."
+      },
+      "BloodAlcoholContent": {
+        "what": "Der Alkoholgehalt im Blut, in Prozent (0.05 % entsprechen 0.5 Promille). Er kommt aus einem Messgerät oder manueller Eingabe.",
+        "reading": "Heimgeräte messen oft ungenau; verlass dich am Steuer nicht darauf. Der Wert hilft vor allem, die Wirkung von Alkohol im Verlauf zu verstehen.",
+        "influences": "Trinkmenge, Essen, Körpergewicht, Zeit seit dem Konsum und Messgerät."
+      },
+      "NumberOfAlcoholicBeverages": {
+        "what": "Die Zahl der alkoholischen Getränke, die du eingetragen hast.",
+        "reading": "Aus gesundheitlicher Sicht gilt: weniger ist günstiger. Alkohol senkt oft die HRV und erhöht den Ruhepuls in den Nächten danach; das siehst du in deinen Verläufen.",
+        "influences": "Anlässe, Wochentag, Gewohnheiten und Grösse der Getränke."
+      },
+      "ElectrodermalActivity": {
+        "what": "Die elektrische Leitfähigkeit deiner Haut, in Mikrosiemens, die mit der Schweissdrüsenaktivität zusammenhängt. Sie kommt von speziellen Sensoren.",
+        "reading": "Sie zeigt eine allgemeine Erregung des Körpers an. Absolute Werte sind sehr individuell; nur Veränderungen im eigenen Verlauf sind sinnvoll.",
+        "influences": "Stress, Temperatur, Feuchtigkeit, Bewegung und Hautzustand."
+      },
+      "UVExposure": {
+        "what": "Ein Mass für die UV-Strahlung, der du ausgesetzt warst, abgeleitet aus dem UV-Index oder von einem Sensor.",
+        "reading": "Ein höherer Wert bedeutet mehr UV-Belastung. Bei hohem UV-Index sind Sonnenschutz und Schatten sinnvoll.",
+        "influences": "Jahreszeit, Tageszeit, Höhe, Bewölkung und Aufenthalt im Freien."
+      },
+      "HandwashingEvent": {
+        "what": "Ein Eintrag, wenn die Uhr erkannt hat, dass du dir die Hände gewaschen hast, und dir einen Timer von 20 Sekunden anbietet.",
+        "reading": "Es gibt kein Ziel; es zeigt, ob du dir die Zeit nimmst. 20 Sekunden gelten als übliche Dauer."
+      },
+      "ToothbrushingEvent": {
+        "what": "Ein Eintrag, wenn du dir die Zähne geputzt hast, erfasst von einer vernetzten Zahnbürste oder einer App.",
+        "reading": "Üblich ist zweimal täglich etwa zwei Minuten (Richtwert)."
+      }
+    },
+    "term": {
+      "dailyForm": {
+        "title": "Tagesform",
+        "body": "Die Tagesform ist eine Zahl von 0 bis 100, wobei 50 für «wie üblich» steht. Sie ist das Mittel der Abweichungen von Ruhepuls, HRV, Schlaf und Schritten gegenüber deinem eigenen Schnitt der letzten 28 Tage. Es braucht mindestens zwei Werte. Sie ist eine rein statistische Orientierung, keine medizinische Beurteilung."
+      },
+      "usualRange": {
+        "title": "Üblicher Bereich",
+        "body": "Das graue Band zeigt die mittlere Hälfte deiner eigenen Werte der letzten 28 Tage. Liegt ein Wert darin, ist er für dich üblich. Ausserhalb ist es nicht automatisch ein Problem, aber einen Blick wert, besonders wenn es mehrere Tage anhält."
+      },
+      "delta": {
+        "title": "Abweichung gegenüber Ø 28 Tage",
+        "body": "Zeigt in Prozent, um wie viel ein Wert über oder unter deinem Durchschnitt der letzten 28 Tage liegt. «+10 %» heisst: 10 % höher als sonst. Ob höher oder tiefer besser ist, hängt vom Messwert ab: Beim Ruhepuls ist tiefer meist günstiger, bei der HRV höher."
+      },
+      "trend": {
+        "title": "Trend pro Woche",
+        "body": "Der Trend ist die Steigung einer Ausgleichsgeraden durch deine Werte, also wie stark sich ein Wert im Schnitt pro Woche ändert. Er glättet Tagesschwankungen, braucht aber einige Wochen Daten, sonst ist er unzuverlässig."
+      },
+      "heatmap": {
+        "title": "Kalender-Heatmap",
+        "body": "Jeder Tag ist ein Feld: Je dunkler, desto höher der Wert. Leere Felder bedeuten, dass nichts gemessen wurde. So erkennst du Wochentagsmuster und längere Phasen auf einen Blick."
+      },
+      "trainingLoad": {
+        "title": "Trainingsbelastung",
+        "body": "Eine grobe Schätzung: das Verhältnis deiner Belastung der letzten 7 Tage zum Schnitt der letzten vier Wochen. Werte von etwa 0.8 bis 1.3 gelten als ausgewogen. Deutlich darüber ist die Belastung rasch gestiegen, deutlich darunter hast du weniger trainiert. Es ist eine Orientierung, kein Befund."
+      },
+      "sampleCount": {
+        "title": "Messwerte",
+        "body": "Die Zahl der einzelnen Messungen, nicht der Tage. Ein Wert wie der Puls wird oft hunderte Male pro Tag gemessen, der Gewichtswert vielleicht einmal. Viele Messwerte stützen den Mittelwert, sagen aber nichts über seine Qualität."
+      },
+      "sources": {
+        "title": "Mehrere Quellen",
+        "body": "iPhone, Uhr, Waage und Apps liefern teils dieselben Werte. Damit nichts doppelt gezählt wird, gilt pro Tag eine primäre Quelle. Die Auswahl erfolgt automatisch; deshalb können Summen leicht von anderen Apps abweichen."
+      }
+    }
+  }
+}

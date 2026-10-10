@@ -1,0 +1,820 @@
+{
+  "glossary": {
+    "group": {
+      "heart": {
+        "title": "Heart and circulation",
+        "intro": "Here you find pulse, resting pulse, heart rate variability (HRV), the fitness estimate VO₂max, oxygen saturation and blood pressure. They show how your body works at rest and under load and how well you recover.",
+        "how": "Your own usual range matters more than a single number. Look at the trend over weeks; single days vary with sleep, stress, alcohol and training. Values from different devices are not directly comparable.",
+        "watch": "With chest pain, sudden shortness of breath, fainting or lasting palpitations, get medical help, and in an emergency call 144. Lasting changes in your values are also a reason to talk to a doctor."
+      },
+      "activity": {
+        "title": "Activity",
+        "intro": "Steps, distances, energy, exercise minutes and standing time show how much you move in everyday life and during workouts. This helps you spot habits and changes over weeks.",
+        "how": "Look at weeks rather than single days: weekends, holidays and office days differ clearly. Energy values are estimates. When iPhone and watch deliver the same values, one primary source counts per day.",
+        "watch": "If movement feels unusually hard, or chest tightness, dizziness or severe shortness of breath occur during exertion, have it checked by a doctor."
+      },
+      "sleep": {
+        "title": "Sleep",
+        "intro": "Sleep duration, sleep stages and overnight measurements such as wrist temperature and breathing disturbances. They show how regular and restful your nights are.",
+        "how": "Regularity across several nights matters, not a single bad night. Sleep stages are estimates from movement and pulse, not a sleep lab. Without the watch on your wrist, nights are missing or only roughly recorded.",
+        "watch": "If you sleep badly for a longer time, are very tired during the day, or others notice pauses in your breathing while you sleep, talk to a doctor."
+      },
+      "body": {
+        "title": "Body",
+        "intro": "Weight, height, BMI, body fat and temperature. These values change slowly and show developments over weeks and months rather than single days.",
+        "how": "Weight fluctuates by a kilo or two during the day. Measure under similar conditions, for example in the morning after getting up, and watch the trend. Scales from different makers are not comparable.",
+        "watch": "Unintended, marked weight loss or gain over weeks, or fever lasting more than a few days, should be checked by a doctor."
+      },
+      "mobility": {
+        "title": "Mobility",
+        "intro": "Walking pace, step length, walking steadiness and stair climbing, estimated by the iPhone from your movement. They give a picture of how safe and mobile you are on the move.",
+        "how": "The values only arise when you carry your iPhone while walking; bag, shoes and surface affect them. The trend over weeks counts, not a single walk.",
+        "watch": "If you feel increasingly unsteady when walking, stumble more often or have fallen, have it checked by a doctor."
+      },
+      "respiratory": {
+        "title": "Respiratory",
+        "intro": "Respiratory rate, lung function values such as FEV1 and peak flow, and inhaler use. Some values come from the watch, others only if you use a measuring device or enter them yourself.",
+        "how": "Lung function values depend strongly on technique; always measure the same way and compare with your own trend. The watch measures respiratory rate at rest, mainly at night.",
+        "watch": "With increasing shortness of breath, wheezing or a cough that does not go away, seek medical advice; with sudden severe shortness of breath call 144."
+      },
+      "nutrition": {
+        "title": "Nutrition",
+        "intro": "Energy, nutrients, water and caffeine, as a nutrition app records them in Apple Health. Without a log these values stay empty.",
+        "how": "The values are only as complete as your log: meals not recorded are missing, and amounts in apps are estimates. A single day says little; the weekly average is more reliable.",
+        "watch": "With unintended marked weight changes, lasting loss of appetite, or if logging weighs on you, talk to a professional."
+      },
+      "audio": {
+        "title": "Hearing",
+        "intro": "Environmental noise and headphone volume, measured with iPhone, watch and headphones. This shows how much your hearing is strained in everyday life.",
+        "how": "Volume and duration together are what counts: the louder, the shorter the safe time. The values are estimates; the watch only measures noise when it is on your wrist and not covered.",
+        "watch": "With sudden hearing loss, lasting ringing in the ears or a feeling of pressure in the ear, seek medical advice, ideally the same day."
+      },
+      "mindfulness": {
+        "title": "Mindfulness",
+        "intro": "Here you see when and for how long you took time for mindfulness, breathing exercises or meditation, as far as an app records these sessions in Apple Health.",
+        "how": "There is no right amount. Regularity counts more than length. The entries only reflect what apps record.",
+        "watch": "If tension, low mood or worries weigh on you for a longer time, it makes sense to talk about it with someone you trust or a professional."
+      },
+      "reproductive": {
+        "title": "Cycle and reproductive",
+        "intro": "Entries around cycle, period, tests, contraception and pregnancy that you or a cycle app record. They help you spot patterns across several cycles.",
+        "how": "A single cycle can deviate; several cycles are what count. The entries are only as complete as your record and are not suitable as a method of contraception.",
+        "watch": "With very heavy or very long bleeding, severe pain, bleeding after menopause, or if your period stays away for a longer time, seek medical advice."
+      },
+      "symptoms": {
+        "title": "Symptoms",
+        "intro": "Complaints you record in Apple Health, such as headache, fatigue or cough, usually with a severity from mild to severe. A symptom diary helps you see patterns and report precisely at a doctor's visit.",
+        "how": "Look at how often and how strongly a symptom occurs and what happened at the same time, such as poor sleep, stress or illness. The entries are only as complete as you record them and are not a diagnosis.",
+        "watch": "With severe, sudden or lasting complaints, seek medical advice. With chest pain, shortness of breath, fainting or paralysis call 144 immediately."
+      },
+      "other": {
+        "title": "Other",
+        "intro": "Blood glucose, insulin, alcohol, UV exposure, skin conductance as well as handwashing and toothbrushing events. These values often come from special devices or apps that write to Apple Health.",
+        "how": "The values have different sources and units; that is why they read best for you over time. Gaps usually mean nothing was measured.",
+        "watch": "Blood glucose and insulin values belong in the hands of your care team; discuss strong deviations or uncertainty with them."
+      }
+    },
+    "metric": {
+      "HeartRate": {
+        "what": "The number of heartbeats per minute. Your watch measures it with an optical sensor on the wrist, throughout the day and during workouts.",
+        "reading": "In adults the resting pulse is usually between 60 and 100 per minute (guideline), often lower in trained people. During exertion it normally rises clearly.",
+        "influences": "Movement, caffeine, stress, heat, fever, alcohol and fitness."
+      },
+      "RestingHeartRate": {
+        "what": "Your lowest pulse while calm, estimated by the watch from measurements across the day.",
+        "reading": "In adults usually 60 to 100 per minute (guideline), often lower in endurance athletes. Lower is usually more favourable. A rise lasting several days above your usual range can signal strain.",
+        "influences": "Sleep, stress, alcohol, training, illness, fever and heat."
+      },
+      "HeartRateVariabilitySDNN": {
+        "what": "How much the time between your heartbeats varies, in milliseconds (SDNN). The watch measures it at rest and during sleep.",
+        "reading": "HRV is very individual, so only the comparison with your own average is meaningful. Higher than usual generally points to good recovery. Values from different devices are not comparable.",
+        "influences": "Sleep, stress, alcohol, training, illness, age and time of day."
+      },
+      "WalkingHeartRateAverage": {
+        "what": "Your average pulse while walking at a normal pace, calculated per day by the watch.",
+        "reading": "At the same pace, lower generally means better fitness. Compare with your own usual range, not with other people.",
+        "influences": "Walking pace, slopes, heat, caffeine, fitness, sleep and illness."
+      },
+      "HeartRateRecoveryOneMinute": {
+        "what": "How many beats per minute your pulse drops in the first minute after hard exercise. The watch measures it after a workout.",
+        "reading": "A larger drop is generally seen as a sign of good fitness. Your own trend matters; single values depend heavily on the workout.",
+        "influences": "Workout intensity, resting or walking on afterwards, heat, tiredness and fitness."
+      },
+      "VO2Max": {
+        "what": "The maximum oxygen uptake in ml per kg of body weight per minute, a measure of endurance. The watch estimates it from outdoor walking, running and hiking.",
+        "reading": "It is a watch estimate, not a lab test. Higher generally means better endurance. The value declines with age; mainly watch the trend.",
+        "influences": "Endurance training, age, weight, altitude, heat and the quality of GPS and heart rate data."
+      },
+      "OxygenSaturation": {
+        "what": "The share of your blood that carries oxygen. The watch measures it with light on the wrist, mostly at rest.",
+        "reading": "In healthy people usually 95 to 100% (guideline). Wrist readings are less precise than a finger clip; single outliers are common.",
+        "influences": "Altitude, cold hands, movement, how the watch fits, tattoos and respiratory illness."
+      },
+      "BloodPressureSystolic": {
+        "what": "The upper blood pressure value: the pressure in your vessels as the heart contracts. You enter it yourself or it comes from a connected device.",
+        "reading": "Guideline for adults at rest: below 120 mmHg is considered optimal, from 140 mmHg it is considered raised. Single readings vary a lot; several under the same conditions are more telling.",
+        "influences": "Time of day, stress, exercise, caffeine, salt, sleep and using the right cuff."
+      },
+      "BloodPressureDiastolic": {
+        "what": "The lower blood pressure value: the pressure in your vessels as the heart relaxes between beats. You enter it yourself or it comes from a device.",
+        "reading": "Guideline for adults at rest: below 80 mmHg is considered optimal, from 90 mmHg it is considered raised. Repeated readings under the same conditions matter, not a single value.",
+        "influences": "Time of day, stress, exercise, caffeine, salt, sleep and measuring technique."
+      },
+      "AtrialFibrillationBurden": {
+        "what": "The estimated share of time in which the watch detected an irregular rhythm for people with known atrial fibrillation, in percent.",
+        "reading": "It is meant for people with a diagnosis and belongs in the conversation with your care team. A rising or falling trend says more there than here.",
+        "influences": "Alcohol, lack of sleep, stress, illness and treatment."
+      },
+      "PeripheralPerfusionIndex": {
+        "what": "A technical auxiliary value from the light sensor: how strongly blood flow pulses at the measuring spot, in percent.",
+        "reading": "It is not a health goal and says little in everyday life. Mainly it shows how well the measurement worked.",
+        "influences": "Cold, how the watch fits, posture and skin circulation."
+      },
+      "HighHeartRateEvent": {
+        "what": "A watch notification when your pulse stayed above a value you chose for a while without movement.",
+        "reading": "It is a prompt to take a look, not a diagnosis. If it fits stress, caffeine or fever, that is usually explainable; with symptoms or repeats, have it checked.",
+        "influences": "Stress, caffeine, fever, alcohol and heat."
+      },
+      "LowHeartRateEvent": {
+        "what": "A watch notification when your pulse stayed below a value you chose for a while.",
+        "reading": "In trained people a low pulse is often normal. With dizziness, weakness or fainting, have it checked by a doctor.",
+        "influences": "Fitness, sleep, medication and recovery."
+      },
+      "IrregularHeartRhythmEvent": {
+        "what": "A watch notification when it repeatedly noticed an irregular heart rhythm that may point to atrial fibrillation.",
+        "reading": "It is an alert, not a diagnosis. Seeing a doctor is sensible here, especially with palpitations, dizziness or shortness of breath."
+      },
+      "LowCardioFitnessEvent": {
+        "what": "A watch notification when your estimated VO₂max falls into the low range for your age and sex.",
+        "reading": "The estimate is uncertain; more movement and regular endurance training usually improve it over weeks. With symptoms, seek medical advice first.",
+        "influences": "Accuracy of the estimate, amount of training, age and weight."
+      },
+      "StepCount": {
+        "what": "The number of your steps. iPhone and watch count them with motion sensors.",
+        "reading": "The mark of 10,000 is a rule of thumb, not a medical limit; even fewer steps help many people. Compare with your own average, over weeks.",
+        "influences": "Workday or weekend, weather, holidays, workouts and whether you carry your iPhone."
+      },
+      "DistanceWalkingRunning": {
+        "what": "The distance you cover on foot or running. iPhone and watch estimate it from steps and stride length, the watch also uses GPS outdoors.",
+        "reading": "A higher value means more movement. With GPS the distance is more accurate than from step count alone.",
+        "influences": "Pace, stride length, GPS reception and amount of training."
+      },
+      "DistanceCycling": {
+        "what": "The distance you cover by bike, recorded via GPS during cycling workouts.",
+        "reading": "A higher value means more time on the bike; a good value depends on your routine. Compare with your own average.",
+        "influences": "Weather, season, route profile and training plan."
+      },
+      "DistanceSwimming": {
+        "what": "The distance you swim in the water. The watch calculates it from pool lengths and strokes during swim workouts.",
+        "reading": "A higher value means more swimming. Accuracy depends on whether you set the pool length correctly.",
+        "influences": "Training plan, pool length and swimming style."
+      },
+      "DistanceWheelchair": {
+        "what": "The distance you cover in a wheelchair. The watch estimates it from your pushes when wheelchair mode is active.",
+        "reading": "A higher value means more movement. Your own trend over weeks is what counts.",
+        "influences": "Surface, slopes, speed and amount of training."
+      },
+      "DistanceDownhillSnowSports": {
+        "what": "The distance you cover going downhill while skiing or snowboarding, recorded by the watch in matching workouts.",
+        "reading": "A higher value means more distance that day. It mostly says something about your winter days.",
+        "influences": "Snow conditions, breaks, lifts and fitness."
+      },
+      "PushCount": {
+        "what": "The number of pushes you use to propel the wheelchair, counted by the watch in wheelchair mode.",
+        "reading": "A higher value means more activity. Compare with your own average, not with others.",
+        "influences": "Daily routine, surface, slopes and workouts."
+      },
+      "SwimmingStrokeCount": {
+        "what": "The number of swim strokes the watch detects during swim workouts.",
+        "reading": "Fewer strokes per length at the same pace usually point to a more efficient technique. The trend matters.",
+        "influences": "Swim style, technique, pool length, fatigue and pace."
+      },
+      "FlightsClimbed": {
+        "what": "The number of flights of stairs you climbed. iPhone and watch measure them with a barometric sensor; one flight is about 3 metres of height.",
+        "reading": "A higher value means more climbing and stairs. Compare with your own average.",
+        "influences": "Where you live and work, lift or stairs, hikes and elevation during workouts."
+      },
+      "ActiveEnergyBurned": {
+        "what": "The energy you use through movement, in kilocalories. It is estimated from motion and pulse and forms the Move ring.",
+        "reading": "It is an estimate with noticeable uncertainty. Trends and comparison with your own average say more than absolute numbers.",
+        "influences": "Body weight, fitness, type and intensity of exercise and how long you wear the watch."
+      },
+      "BasalEnergyBurned": {
+        "what": "The energy your body uses at rest, in kilocalories. It is calculated from age, height, weight and sex, not measured directly.",
+        "reading": "The value is a calculated figure and hardly changes. It mainly serves as the basis for total energy.",
+        "influences": "Weight, age, muscle mass and height."
+      },
+      "AppleExerciseTime": {
+        "what": "The minutes in which you move at least as briskly as on a fast walk. The watch detects this from motion and pulse; it forms the Exercise ring.",
+        "reading": "The WHO recommends at least 150 minutes of moderate activity per week for adults (guideline). That is roughly 20 to 30 minutes per day.",
+        "influences": "Workouts, brisk walks, weather and daily routine."
+      },
+      "AppleMoveTime": {
+        "what": "The minutes in which you were moving. Depending on settings, for example in child profiles, they replace the calorie goal of the Move ring.",
+        "reading": "A higher value means more movement during the day. There is no general ideal; your own goal and average matter.",
+        "influences": "Daily routine, weather and workouts."
+      },
+      "AppleStandTime": {
+        "what": "The minutes in which the watch detected you standing or moving rather than sitting.",
+        "reading": "A higher value means less uninterrupted sitting. It complements stand hours; your own average matters.",
+        "influences": "Workplace, working from home, travel and how long you wear the watch."
+      },
+      "PhysicalEffort": {
+        "what": "An estimate of how strenuous an activity is for you, in kcal per kg per hour. It is calculated from motion and pulse.",
+        "reading": "A higher value means a more intense activity. It depends on your fitness; compare with your own values.",
+        "influences": "Pace, slope, weight, fitness and heat."
+      },
+      "TimeInDaylight": {
+        "what": "The minutes you spent in daylight. The watch's light sensor detects whether you are outdoors.",
+        "reading": "Spending regular time outdoors is thought to support the day-night rhythm. Your own average is the best yardstick.",
+        "influences": "Season, weather, workplace, holidays and whether you wear the watch during the day."
+      },
+      "CyclingSpeed": {
+        "what": "Your speed while cycling, in metres per second (3.6 m/s equals 13 km/h). It comes from the watch or connected sensors.",
+        "reading": "Faster at the same pulse points to better form. Wind, terrain and bike strongly affect it; compare the same routes.",
+        "influences": "Wind, slope, surface, bike and fitness."
+      },
+      "CyclingPower": {
+        "what": "The power you produce while cycling, in watts. It comes from a power meter on the bike or from the watch.",
+        "reading": "Higher means more power. Values from different devices differ slightly; compare only with the same device.",
+        "influences": "Fitness, form of the day, slope, wind and measuring device."
+      },
+      "CyclingCadence": {
+        "what": "The number of crank revolutions per minute, recorded by a sensor on the bike or the watch.",
+        "reading": "There is no universally best value; it depends on terrain and riding style. What matters is what feels good for you.",
+        "influences": "Terrain, gear, riding style and fatigue."
+      },
+      "CyclingFunctionalThresholdPower": {
+        "what": "The power in watts you could hold for roughly an hour. The watch estimates it from your cycling workouts.",
+        "reading": "It is an estimate. If it rises over time, your cycling fitness has usually improved.",
+        "influences": "Training volume, intensity, recovery and measuring device."
+      },
+      "RunningSpeed": {
+        "what": "Your speed while running, in metres per second (3 m/s equals 10.8 km/h), recorded by the watch.",
+        "reading": "Faster at the same pulse points to better form. Compare similar routes and conditions.",
+        "influences": "Fitness, terrain, weather, fatigue and shoes."
+      },
+      "RunningPower": {
+        "what": "The power you produce while running, in watts, estimated by the watch from pace, slope and weight.",
+        "reading": "It is a calculated value, not measured directly. It is useful for comparing similar runs with each other.",
+        "influences": "Pace, slope, weight and wind."
+      },
+      "RunningStrideLength": {
+        "what": "The length of one running stride, in metres, calculated by the watch from pace and step rate.",
+        "reading": "Strides get longer at higher speed. There is no generally right value; it depends on height and pace.",
+        "influences": "Pace, height, slope and fatigue."
+      },
+      "RunningVerticalOscillation": {
+        "what": "How much your body moves up and down while running, in centimetres. The watch measures it with motion sensors.",
+        "reading": "Less bounce usually means more efficient running. Compare with your own runs at a similar pace.",
+        "influences": "Pace, technique, fatigue and terrain."
+      },
+      "RunningGroundContactTime": {
+        "what": "The time per step during which your foot touches the ground while running, in milliseconds.",
+        "reading": "Shorter ground contact times usually go with faster, more efficient running. They drop as pace rises; compare similar runs.",
+        "influences": "Pace, technique, shoes, fatigue and terrain."
+      },
+      "UnderwaterDepth": {
+        "what": "The depth at which you are underwater, in metres. It requires a suitably equipped watch while diving.",
+        "reading": "The value serves safety and dive planning. There is no good or bad, only your dives.",
+        "influences": "Dive site, training and dive plan."
+      },
+      "WaterTemperature": {
+        "what": "The temperature of the water you swim or dive in, in degrees Celsius, recorded by suitable watches.",
+        "reading": "It only shows the water temperature, not a measure of you. Cold water strains the body faster than you notice.",
+        "influences": "Season, depth, body of water and sunshine."
+      },
+      "AppleStandHour": {
+        "what": "The hours in which you stood and moved for at least a minute. The watch counts them for the Stand ring.",
+        "reading": "The usual daily goal is 12 stand hours. The point is to interrupt long sitting regularly.",
+        "influences": "Daily routine, meetings, travel and how long you wear the watch."
+      },
+      "ActivityRings": {
+        "what": "The three rings of the watch: Move (active energy), Exercise (brisk minutes) and Stand (hours with movement). They show how much of your daily goal you reached.",
+        "reading": "A closed ring means the daily goal was reached. You set the goals yourself; they are motivation, not medical limits. The usual Exercise goal is 30 minutes.",
+        "influences": "Workday, weather, workouts, illness and how long you wear the watch."
+      },
+      "AppleSleepingWristTemperature": {
+        "what": "Your wrist temperature during sleep, measured by the watch at night. It is not your core body temperature.",
+        "reading": "Only the deviation from your own baseline across several nights is meaningful, not an absolute value.",
+        "influences": "Alcohol, illness, cycle phase, room temperature, bedding and how the watch fits."
+      },
+      "AppleSleepingBreathingDisturbances": {
+        "what": "A measure of how often your breathing was briefly disturbed during sleep. The watch estimates it from fine wrist movements.",
+        "reading": "It is not a diagnosis. Persistently raised values are a reason to talk to a doctor about your sleep.",
+        "influences": "Sleeping on the back, alcohol, colds, weight and how the watch fits."
+      },
+      "SleepAnalysis": {
+        "what": "When and how long you slept, with stages such as core, deep and REM sleep and awake time. The watch estimates them from movement and pulse.",
+        "reading": "Adults usually need 7 to 9 hours of sleep (guideline). The stages are estimates, not a sleep lab; regularity counts more than single nights.",
+        "influences": "Alcohol, late meals, stress, screen time, room temperature and irregular schedules."
+      },
+      "SleepDuration": {
+        "what": "The total time you slept per night, excluding awake time in bed.",
+        "reading": "Adults usually need 7 to 9 hours (guideline). Single short nights are normal; watch for longer stretches below your usual range.",
+        "influences": "Alcohol, stress, work hours, screen time and weekends."
+      },
+      "BodyMass": {
+        "what": "Your body weight. It comes from a connected scale or manual entry.",
+        "reading": "It fluctuates by a kilo or two during the day. The trend over weeks, measured under the same conditions, for example in the morning after getting up, is what counts.",
+        "influences": "Fluids, meals, salt, cycle, training and time of day."
+      },
+      "Height": {
+        "what": "Your height, entered by you.",
+        "reading": "In adults it hardly changes. It serves as the basis for BMI and estimated values.",
+        "influences": "Measuring method, time of day (slightly shorter in the evening) and age."
+      },
+      "BodyMassIndex": {
+        "what": "The ratio of weight to height (kg per m²). It is calculated from both values.",
+        "reading": "As a guideline for adults, 18.5 to 24.9 is considered normal. BMI ignores muscle mass and build and is judged differently for children.",
+        "influences": "Weight and height."
+      },
+      "BodyFatPercentage": {
+        "what": "The share of body fat in your body weight, in percent. It comes from a body-analysis scale or manual entry.",
+        "reading": "It is an estimate that varies widely between devices. Only compare values from the same device under the same conditions.",
+        "influences": "Hydration, time of day, meals, exercise and the scale."
+      },
+      "LeanBodyMass": {
+        "what": "Your weight without body fat, meaning muscle, bone, organs and water. It usually comes from a body-analysis scale.",
+        "reading": "It is an estimate. Look at the trend with the same device, not the absolute value.",
+        "influences": "Hydration, training, diet and the scale."
+      },
+      "WaistCircumference": {
+        "what": "Your waist circumference, in metres, measured with a tape and entered by you.",
+        "reading": "As a guideline for adults of European descent, risk of metabolic disease is raised from about 94 cm (men) or 80 cm (women). The trend is what matters.",
+        "influences": "Meals, time of day, weight and measuring spot."
+      },
+      "BodyTemperature": {
+        "what": "Your body temperature in degrees Celsius, entered by you or from a connected thermometer.",
+        "reading": "In adults it is usually about 36.1 to 37.2 °C (guideline); fever starts from about 38 °C. Measuring site and device affect the value.",
+        "influences": "Time of day, measuring site, exercise, illness and cycle phase."
+      },
+      "BasalBodyTemperature": {
+        "what": "Your temperature right after waking, at rest, as used in cycle tracking.",
+        "reading": "It changes by only a few tenths of a degree; the pattern over several days and cycles matters, not a single value.",
+        "influences": "Sleep duration, alcohol, illness, time of measuring and cycle phase."
+      },
+      "WalkingSpeed": {
+        "what": "Your walking pace in metres per second (1.4 m/s is about 5 km/h). The iPhone estimates it from your movement when you carry it.",
+        "reading": "Healthy adults usually walk about 1.2 to 1.4 m/s in daily life (guideline). Pace falls with age; a clear drop from your usual range is worth noticing.",
+        "influences": "Age, surface, shoes, luggage, tiredness, complaints and hurry."
+      },
+      "WalkingStepLength": {
+        "what": "The length of one step while walking, in metres, estimated by the iPhone from your movement.",
+        "reading": "It depends on height and pace. It is noteworthy when it shortens over weeks at the same pace.",
+        "influences": "Height, pace, surface, shoes, age and complaints."
+      },
+      "WalkingAsymmetryPercentage": {
+        "what": "The share of steps in which the timing of left and right foot differs, in percent. The iPhone estimates it while you walk.",
+        "reading": "Lower means a more even gait. A long-lasting increase above your usual range is a reason to take a closer look.",
+        "influences": "Where you carry the iPhone, bags carried on one side, shoes, injuries and tiredness."
+      },
+      "WalkingDoubleSupportPercentage": {
+        "what": "The share of a gait cycle in which both feet touch the ground at the same time, in percent. The iPhone estimates it from movement.",
+        "reading": "Lower usually means smoother, steadier walking. People who walk more carefully tend to have a higher share.",
+        "influences": "Pace, age, surface, slipperiness and unsteadiness."
+      },
+      "AppleWalkingSteadiness": {
+        "what": "An assessment by Apple of how steady your walking is, in percent. It takes balance and gait into account and is calculated by the iPhone.",
+        "reading": "Higher is better. Apple groups it into «OK», «Low» and «Very low»; low levels can be linked to a higher risk of falls.",
+        "influences": "Age, strength, balance, shoes, tiredness and complaints."
+      },
+      "StairAscentSpeed": {
+        "what": "How fast you climb stairs, in metres per second, estimated by the iPhone from movement.",
+        "reading": "A drop from your usual range may point to declining strength or endurance. The trend over weeks is what counts.",
+        "influences": "Type of stairs, luggage, fitness, age and tiredness."
+      },
+      "StairDescentSpeed": {
+        "what": "How fast you walk down stairs, in metres per second, estimated by the iPhone from movement.",
+        "reading": "Compare with your own usual range. A persistently slower descent can relate to unsteadiness or complaints.",
+        "influences": "Type of stairs, handrail, shoes, strength and caution."
+      },
+      "SixMinuteWalkTestDistance": {
+        "what": "The distance you could walk in six minutes, in metres. It is an estimate from your everyday movement, not a real test.",
+        "reading": "Higher is usually better and depends on age, height and fitness. Watch the trend over months.",
+        "influences": "Fitness, age, height, airways, heart and weight."
+      },
+      "NumberOfTimesFallen": {
+        "what": "The number of falls the watch noticed with fall detection enabled, or that you entered.",
+        "reading": "No falls is the aim. After a fall with injury or repeated falls, medical advice makes sense.",
+        "influences": "Surface, slipperiness, shoes, balance, tiredness and medication."
+      },
+      "RespiratoryRate": {
+        "what": "The number of breaths you take per minute. The watch estimates it mainly during sleep from fine movements.",
+        "reading": "In adults at rest usually 12 to 20 breaths per minute (guideline). Your own usual range matters; a rise over days can point to strain or illness.",
+        "influences": "Sleep, fever, colds, altitude, alcohol, stress and fitness."
+      },
+      "ForcedVitalCapacity": {
+        "what": "The amount of air in litres you can exhale as forcefully and completely as possible after a deep breath. It comes from a spirometer or manual entry.",
+        "reading": "Normal values depend on age, sex and height; interpreting them is for your doctor. Here your own trend with the same technique counts.",
+        "influences": "Technique, effort, posture, airway diseases and form of the day."
+      },
+      "ForcedExpiratoryVolume1": {
+        "what": "The amount of air in litres you blow out in the first second of a forceful exhalation (FEV1). It comes from a spirometer or manual entry.",
+        "reading": "Higher is usually better. How far it deviates from the expected value is judged by your doctor; for you the trend counts.",
+        "influences": "Technique, effort, asthma, colds and irritants such as smoke."
+      },
+      "PeakExpiratoryFlowRate": {
+        "what": "The highest speed at which you can blow air out, in litres per minute. It is determined with a peak flow meter.",
+        "reading": "Many compare the value with their personal best; agreements on that are made with your care team. Single values vary with technique and time of day.",
+        "influences": "Technique, time of day, airway irritation, colds and allergies."
+      },
+      "InhalerUsage": {
+        "what": "How often you used your inhaler, entered by you or recorded by a connected device.",
+        "reading": "There is no general guideline. A noticeable rise above your usual range is a good reason to talk to your care team.",
+        "influences": "Season, pollen, colds, sport and air quality."
+      },
+      "DietaryEnergyConsumed": {
+        "what": "The energy from food and drink, in kilocalories. The value only appears if a nutrition app records it.",
+        "reading": "Your needs are individual and depend on age, body and activity. Single days vary; the weekly average says more.",
+        "influences": "Meals, weekday, occasions and how accurate your log is."
+      },
+      "DietaryCarbohydrates": {
+        "what": "Carbohydrates in grams: starch and sugars, which mainly supply the body with energy. The value only appears if a nutrition app records it."
+      },
+      "DietaryProtein": {
+        "what": "The amount of protein in grams. Protein is a building block for muscles, tissue and enzymes. The value only appears if a nutrition app records it."
+      },
+      "DietaryFatTotal": {
+        "what": "The total amount of fat in grams. Fat supplies energy and helps absorb fat-soluble vitamins. The value only appears if a nutrition app records it."
+      },
+      "DietaryFatSaturated": {
+        "what": "Saturated fatty acids in grams, found mainly in animal products as well as coconut and palm fat. The value only appears if a nutrition app records it."
+      },
+      "DietaryFatMonounsaturated": {
+        "what": "Monounsaturated fatty acids in grams, for example in olive oil, rapeseed oil and nuts. The value only appears if a nutrition app records it."
+      },
+      "DietaryFatPolyunsaturated": {
+        "what": "Polyunsaturated fatty acids in grams. They include omega-3 and omega-6 fatty acids. The value only appears if a nutrition app records it."
+      },
+      "DietaryCholesterol": {
+        "what": "Cholesterol from food in milligrams. It is found in animal foods; the body also makes it itself. The value only appears if a nutrition app records it."
+      },
+      "DietarySodium": {
+        "what": "The amount of sodium in milligrams. Table salt is about 40% sodium; a lot of it is in processed foods. The value only appears if a nutrition app records it."
+      },
+      "DietaryFiber": {
+        "what": "Fibre in grams: plant fibres from vegetables, wholegrain and legumes that support digestion. The value only appears if a nutrition app records it."
+      },
+      "DietarySugar": {
+        "what": "The amount of sugar in grams, naturally occurring and added sugars together. The value only appears if a nutrition app records it."
+      },
+      "DietaryWater": {
+        "what": "The amount of water you drank, in millilitres. The value only appears if a nutrition app records it.",
+        "reading": "Needs depend on heat, activity and body. Thirst and the colour of your urine are useful cues.",
+        "influences": "Weather, activity, illness and other drinks."
+      },
+      "DietaryCaffeine": {
+        "what": "The amount of caffeine in milligrams from coffee, tea, energy drinks and other sources. The value only appears if a nutrition app records it.",
+        "reading": "The effect is individual. Caffeine can raise your pulse and disturb sleep, especially in the afternoon and evening.",
+        "influences": "Drink size, preparation and personal sensitivity."
+      },
+      "DietaryCalcium": {
+        "what": "A mineral for bones and teeth, also important for muscles and nerves. The value only appears if a nutrition app records it."
+      },
+      "DietaryIron": {
+        "what": "A mineral needed to transport oxygen in the blood. The value only appears if a nutrition app records it."
+      },
+      "DietaryPotassium": {
+        "what": "A mineral for nerves, muscles and fluid balance. The value only appears if a nutrition app records it."
+      },
+      "DietaryMagnesium": {
+        "what": "A mineral for muscles, nerves and many metabolic processes. The value only appears if a nutrition app records it."
+      },
+      "DietaryZinc": {
+        "what": "A trace element for the immune system, wound healing and metabolism. The value only appears if a nutrition app records it."
+      },
+      "DietaryVitaminA": {
+        "what": "A fat-soluble vitamin for vision, skin and the immune system, given in micrograms. The value only appears if a nutrition app records it."
+      },
+      "DietaryVitaminB6": {
+        "what": "A vitamin for protein metabolism and the nervous system. The value only appears if a nutrition app records it."
+      },
+      "DietaryVitaminB12": {
+        "what": "A vitamin for blood formation and the nervous system, found mainly in animal foods. The value only appears if a nutrition app records it."
+      },
+      "DietaryVitaminC": {
+        "what": "A water-soluble vitamin, important for the immune system and as an antioxidant. The value only appears if a nutrition app records it."
+      },
+      "DietaryVitaminD": {
+        "what": "A vitamin for bones and muscles. The body also makes it itself when sunlight hits the skin. The value only appears if a nutrition app records it."
+      },
+      "DietaryVitaminE": {
+        "what": "A fat-soluble vitamin that protects cells as an antioxidant. The value only appears if a nutrition app records it."
+      },
+      "DietaryVitaminK": {
+        "what": "A vitamin for blood clotting and bones, given in micrograms. The value only appears if a nutrition app records it."
+      },
+      "DietaryFolate": {
+        "what": "A B vitamin for cell division and blood formation, given in micrograms. The value only appears if a nutrition app records it."
+      },
+      "DietaryBiotin": {
+        "what": "A B vitamin involved in the metabolism of fats, carbohydrates and proteins. The value only appears if a nutrition app records it."
+      },
+      "DietaryChloride": {
+        "what": "A mineral that occurs with sodium in table salt and helps regulate fluid balance. The value only appears if a nutrition app records it."
+      },
+      "DietaryChromium": {
+        "what": "A trace element involved in sugar metabolism. The value only appears if a nutrition app records it."
+      },
+      "DietaryCopper": {
+        "what": "A trace element for blood formation, connective tissue and enzymes. The value only appears if a nutrition app records it."
+      },
+      "DietaryIodine": {
+        "what": "A trace element that the thyroid needs to make its hormones. The value only appears if a nutrition app records it."
+      },
+      "DietaryManganese": {
+        "what": "A trace element needed for bones and metabolic processes. The value only appears if a nutrition app records it."
+      },
+      "DietaryMolybdenum": {
+        "what": "A trace element that is part of some enzymes. The value only appears if a nutrition app records it."
+      },
+      "DietaryNiacin": {
+        "what": "Vitamin B3, which is involved in energy metabolism. The value only appears if a nutrition app records it."
+      },
+      "DietaryPantothenicAcid": {
+        "what": "Vitamin B5, which is involved in energy metabolism. The value only appears if a nutrition app records it."
+      },
+      "DietaryPhosphorus": {
+        "what": "A mineral for bones, teeth and energy metabolism. The value only appears if a nutrition app records it."
+      },
+      "DietaryRiboflavin": {
+        "what": "Vitamin B2, important for energy metabolism and cells. It is found in dairy products, among others. The value only appears if a nutrition app records it."
+      },
+      "DietarySelenium": {
+        "what": "A trace element that protects cells and is important for the thyroid. The value only appears if a nutrition app records it."
+      },
+      "DietaryThiamin": {
+        "what": "Vitamin B1, important for energy metabolism and nerves. The value only appears if a nutrition app records it."
+      },
+      "EnvironmentalAudioExposure": {
+        "what": "The average noise level around you, in dB(A). iPhone and watch measure it with the microphone.",
+        "reading": "Guideline: over hours, levels from about 80 to 85 dB(A) can harm hearing; the louder, the shorter the safe time. A normal conversation is about 60 dB(A).",
+        "influences": "Traffic, events, workshop, sport and the position of the watch or iPhone."
+      },
+      "HeadphoneAudioExposure": {
+        "what": "The volume at which you listen to music or audio over headphones, in dB(A). The iPhone estimates it from level and listening time.",
+        "reading": "Guideline: from about 80 to 85 dB(A) over hours, hearing can be damaged. At lower volume longer listening is possible.",
+        "influences": "Volume setting, content, ambient noise and headphone type."
+      },
+      "EnvironmentalSoundReduction": {
+        "what": "By how many decibels headphones such as AirPods Pro dampened the noise around you.",
+        "reading": "A higher value means more reduction. It mainly helps keep music volume lower.",
+        "influences": "Headphone mode, fit in the ear and type of noise."
+      },
+      "EnvironmentalAudioExposureEvent": {
+        "what": "A notification that the noise around you was very high for a longer time.",
+        "reading": "It is a prompt to leave loud environments or wear hearing protection. Single events are no cause for concern.",
+        "influences": "Concerts, traffic, building sites and tools."
+      },
+      "HeadphoneAudioExposureEvent": {
+        "what": "A notification that your weekly headphone listening exposure exceeded a recommended value.",
+        "reading": "It is a prompt to lower the volume or take breaks. It says nothing about actual damage.",
+        "influences": "Volume, listening time and ambient noise."
+      },
+      "MindfulSession": {
+        "what": "A session in which you deliberately practised mindfulness, such as breathing exercises or meditation. It comes from the Mindfulness app or other apps.",
+        "reading": "There is no right amount. Regularity counts more than length; even a few minutes can be worthwhile.",
+        "influences": "Daily routine, and the time and calm you give yourself."
+      },
+      "SexualActivity": {
+        "what": "A private entry that you record yourself, for example in a cycle app."
+      },
+      "MenstrualFlow": {
+        "what": "The strength of your period flow per day, from light to heavy. Several cycles together show your personal pattern."
+      },
+      "IntermenstrualBleeding": {
+        "what": "An entry for bleeding or spotting outside your period."
+      },
+      "CervicalMucusQuality": {
+        "what": "A description of cervical mucus, for example dry, sticky, creamy or watery. It changes during the cycle and is used in cycle tracking."
+      },
+      "OvulationTestResult": {
+        "what": "The result of an ovulation test, which is meant to show the hormone rise before ovulation."
+      },
+      "PregnancyTestResult": {
+        "what": "The result of a pregnancy test, positive or negative, that you enter."
+      },
+      "ProgesteroneTestResult": {
+        "what": "The result of a progesterone test. Progesterone is a hormone that rises after ovulation."
+      },
+      "Contraceptive": {
+        "what": "The contraceptive method you use, if you enter it."
+      },
+      "Lactation": {
+        "what": "An entry that you are breastfeeding, if you record it."
+      },
+      "Pregnancy": {
+        "what": "An entry that you are pregnant, if you record it. It helps put your data in the right context."
+      },
+      "InfrequentMenstrualCycles": {
+        "what": "A note from Apple Health when your recorded cycles were less frequent than usual over a longer time. It is not a diagnosis.",
+        "reading": "Such a notification can have many reasons. If you have questions or are unsure, talking to a gynaecologist makes sense."
+      },
+      "IrregularMenstrualCycles": {
+        "what": "A note from Apple Health when your recorded cycles were irregular over a longer time. It is not a diagnosis.",
+        "reading": "Such a notification can have many reasons. If you have questions or are unsure, talking to a gynaecologist makes sense."
+      },
+      "PersistentIntermenstrualBleeding": {
+        "what": "A note from Apple Health when intermenstrual bleeding was recorded over several cycles. It is not a diagnosis.",
+        "reading": "Such a notification can have many reasons. If you have questions or are unsure, talking to a gynaecologist makes sense."
+      },
+      "ProlongedMenstrualPeriods": {
+        "what": "A note from Apple Health when your recorded periods lasted longer than usual over several cycles. It is not a diagnosis.",
+        "reading": "Such a notification can have many reasons. If you have questions or are unsure, talking to a gynaecologist makes sense."
+      },
+      "AbdominalCramps": {
+        "what": "An entry for the symptom «Abdominal cramps»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Acne": {
+        "what": "An entry for the symptom «Acne»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "AppetiteChanges": {
+        "what": "An entry for the symptom «Appetite changes»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "BladderIncontinence": {
+        "what": "An entry for the symptom «Bladder incontinence»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Bloating": {
+        "what": "An entry for the symptom «Bloating»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "BreastPain": {
+        "what": "An entry for the symptom «Breast pain»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "ChestTightnessOrPain": {
+        "what": "An entry for the symptom «Chest tightness or pain»: when it occurred, usually with a severity from mild to severe, recorded by you or an app.",
+        "reading": "With sudden, severe or lasting symptoms, get medical help promptly, and in an emergency call the emergency number (144)."
+      },
+      "Chills": {
+        "what": "An entry for the symptom «Chills»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Constipation": {
+        "what": "An entry for the symptom «Constipation»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Coughing": {
+        "what": "An entry for the symptom «Coughing»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Diarrhea": {
+        "what": "An entry for the symptom «Diarrhea»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Dizziness": {
+        "what": "An entry for the symptom «Dizziness»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "DrySkin": {
+        "what": "An entry for the symptom «Dry skin»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Fainting": {
+        "what": "An entry for the symptom «Fainting»: when it occurred, usually with a severity from mild to severe, recorded by you or an app.",
+        "reading": "A fainting episode without a clear cause should be checked by a doctor."
+      },
+      "Fatigue": {
+        "what": "An entry for the symptom «Fatigue»: when it occurred, usually with a severity from mild to severe, recorded by you or an app. Compare with sleep and daily form."
+      },
+      "Fever": {
+        "what": "An entry for the symptom «Fever»: when it occurred, usually with a severity from mild to severe, recorded by you or an app. Matching measurements are under Body temperature."
+      },
+      "GeneralizedBodyAche": {
+        "what": "An entry for the symptom «Generalized body ache»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "HairLoss": {
+        "what": "An entry for the symptom «Hair loss»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Headache": {
+        "what": "An entry for the symptom «Headache»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Heartburn": {
+        "what": "An entry for the symptom «Heartburn»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "HotFlashes": {
+        "what": "An entry for the symptom «Hot flashes»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "LossOfSmell": {
+        "what": "An entry for the symptom «Loss of smell»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "LossOfTaste": {
+        "what": "An entry for the symptom «Loss of taste»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "LowerBackPain": {
+        "what": "An entry for the symptom «Lower back pain»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "MemoryLapse": {
+        "what": "An entry for the symptom «Memory lapse»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "MoodChanges": {
+        "what": "An entry for the symptom «Mood changes»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Nausea": {
+        "what": "An entry for the symptom «Nausea»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "NightSweats": {
+        "what": "An entry for the symptom «Night sweats»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "PelvicPain": {
+        "what": "An entry for the symptom «Pelvic pain»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "RapidPoundingOrFlutteringHeartbeat": {
+        "what": "An entry for the symptom «Rapid, pounding, or fluttering heartbeat»: when it occurred, usually with a severity from mild to severe, recorded by you or an app. Matching measurements are under Heart and circulation.",
+        "reading": "With sudden, severe or lasting symptoms, get medical help promptly, and in an emergency call the emergency number (144)."
+      },
+      "RunnyNose": {
+        "what": "An entry for the symptom «Runny nose»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "ShortnessOfBreath": {
+        "what": "An entry for the symptom «Shortness of breath»: when it occurred, usually with a severity from mild to severe, recorded by you or an app. Compare with respiratory rate and oxygen saturation.",
+        "reading": "With sudden, severe or lasting symptoms, get medical help promptly, and in an emergency call the emergency number (144)."
+      },
+      "SinusCongestion": {
+        "what": "An entry for the symptom «Sinus congestion»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "SkippedHeartbeat": {
+        "what": "An entry for the symptom «Skipped heartbeat»: when it occurred, usually with a severity from mild to severe, recorded by you or an app. Matching measurements are under Heart and circulation."
+      },
+      "SleepChanges": {
+        "what": "An entry for the symptom «Sleep changes»: when it occurred, usually with a severity from mild to severe, recorded by you or an app. Compare with your sleep data."
+      },
+      "SoreThroat": {
+        "what": "An entry for the symptom «Sore throat»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "VaginalDryness": {
+        "what": "An entry for the symptom «Vaginal dryness»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Vomiting": {
+        "what": "An entry for the symptom «Vomiting»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "Wheezing": {
+        "what": "An entry for the symptom «Wheezing»: when it occurred, usually with a severity from mild to severe, recorded by you or an app."
+      },
+      "BloodGlucose": {
+        "what": "The sugar level in your blood. It comes from a meter, a sensor or manual entry.",
+        "reading": "In people without diabetes the fasting value is usually below 5.6 mmol/l or 100 mg/dL (guideline). With diabetes, individual target values from your care team apply.",
+        "influences": "Meals, carbohydrates, exercise, stress, illness, medication and time of day."
+      },
+      "InsulinDelivery": {
+        "what": "The amount of insulin delivered, in international units (IU), from a pump, a pen or entered by you.",
+        "reading": "There is no general guideline. Dosing and trends are for you to discuss with your care team."
+      },
+      "BloodAlcoholContent": {
+        "what": "The alcohol content of your blood, in percent (0.05% equals 0.5 per mille). It comes from a device or manual entry.",
+        "reading": "Home devices are often inaccurate; do not rely on them when driving. The value mainly helps understand the effect of alcohol over time.",
+        "influences": "Amount drunk, food, body weight, time since drinking and the device."
+      },
+      "NumberOfAlcoholicBeverages": {
+        "what": "The number of alcoholic drinks you entered.",
+        "reading": "From a health perspective, less is more favourable. Alcohol often lowers HRV and raises resting pulse in the nights after; you can see this in your trends.",
+        "influences": "Occasions, weekday, habits and size of the drinks."
+      },
+      "ElectrodermalActivity": {
+        "what": "The electrical conductivity of your skin, in microsiemens, linked to sweat gland activity. It comes from special sensors.",
+        "reading": "It indicates general arousal of the body. Absolute values are very individual; only changes within your own trend are meaningful.",
+        "influences": "Stress, temperature, humidity, movement and skin condition."
+      },
+      "UVExposure": {
+        "what": "A measure of the UV radiation you were exposed to, derived from the UV index or a sensor.",
+        "reading": "A higher value means more UV exposure. With a high UV index, sun protection and shade make sense.",
+        "influences": "Season, time of day, altitude, cloud cover and time spent outdoors."
+      },
+      "HandwashingEvent": {
+        "what": "An entry when the watch detected that you washed your hands and offers a 20-second timer.",
+        "reading": "There is no target; it shows whether you take the time. 20 seconds is the usual duration."
+      },
+      "ToothbrushingEvent": {
+        "what": "An entry when you brushed your teeth, recorded by a connected toothbrush or an app.",
+        "reading": "Twice a day for about two minutes is common (guideline)."
+      }
+    },
+    "term": {
+      "dailyForm": {
+        "title": "Daily form",
+        "body": "Daily form is a number from 0 to 100, where 50 means «as usual». It is the average of the deviations in resting pulse, HRV, sleep and steps from your own average of the last 28 days. At least two values are needed. It is a purely statistical orientation, not a medical assessment."
+      },
+      "usualRange": {
+        "title": "Usual range",
+        "body": "The grey band shows the middle half of your own values from the last 28 days. A value inside it is usual for you. Outside is not automatically a problem, but worth a look, especially if it lasts several days."
+      },
+      "delta": {
+        "title": "Deviation from 28-day average",
+        "body": "Shows in percent how much a value is above or below your average of the last 28 days. «+10%» means 10% higher than usual. Whether higher or lower is better depends on the measure: for resting pulse lower is usually more favourable, for HRV higher."
+      },
+      "trend": {
+        "title": "Trend per week",
+        "body": "The trend is the slope of a best-fit line through your values, meaning how much a value changes per week on average. It smooths out daily fluctuations, but needs a few weeks of data, otherwise it is unreliable."
+      },
+      "heatmap": {
+        "title": "Calendar heatmap",
+        "body": "Each day is a cell: the darker, the higher the value. Empty cells mean nothing was measured. This lets you spot weekday patterns and longer phases at a glance."
+      },
+      "trainingLoad": {
+        "title": "Training load",
+        "body": "A rough estimate: the ratio of your load over the last 7 days to your average of the last four weeks. Values of about 0.8 to 1.3 are considered balanced. Clearly above means the load rose quickly, clearly below means you trained less. It is an orientation, not a finding."
+      },
+      "sampleCount": {
+        "title": "Samples",
+        "body": "The number of individual measurements, not of days. A value such as pulse is often measured hundreds of times a day, weight perhaps once. Many samples support the average, but say nothing about its quality."
+      },
+      "sources": {
+        "title": "Multiple sources",
+        "body": "iPhone, watch, scale and apps sometimes deliver the same values. So that nothing is counted twice, one primary source counts per day. The selection is automatic; that is why sums can differ slightly from other apps."
+      }
+    }
+  }
+}

@@ -15,6 +15,14 @@ export const series = (type: string, base: number) => ({
   type, unit: "count", aggregation: "sum", bucket: "day",
   points: [6, 5, 3, 2, 1, 0].map((n, i) => ({ bucket: day(n), count: 5, days: 1, sum: base + i * 100, min: base, max: base + 200, avg: base + i * 50, duration_s: null })),
 });
+/** 40 Tage Beispielverlauf für Listen mit Verläufen (Sammelabruf). */
+export const longSeries = (type: string, base: number) => ({
+  type, unit: "count", aggregation: type.includes("StepCount") ? "sum" : "avg", bucket: "day",
+  points: Array.from({ length: 40 }, (_, i) => 39 - i).map((n, i) => {
+    const v = base + Math.sin(i / 3) * base * 0.08 + (i % 5) * base * 0.01;
+    return { bucket: day(n), count: 5, days: 1, sum: v * 3, min: v * 0.9, max: v * 1.1, avg: v, duration_s: null };
+  }),
+});
 export const ZONES = [1, 2, 3, 4, 5].map((z) => ({ zone: z, label: `Z${z}`, from_bpm: 90 + z * 10, to_bpm: z < 5 ? 100 + z * 10 : null, seconds: z * 60 }));
 export const WORKOUTS = [
   { id: "w1", activity_type: 37, activity_name: "running", start_at: "2026-10-08T05:30:00Z", end_at: "2026-10-08T06:15:00Z", duration_s: 2700, distance_m: 8500, energy_kcal: 600, elevation_gain_m: 80, avg_hr: 150, max_hr: 175, indoor: false, source_name: "Apple Watch", has_route: true },
@@ -54,6 +62,10 @@ export async function mockApi(page: Page, opts: { authed?: boolean } = {}) {
     if (p === "/dashboards") return ok([DASHBOARD]);
     if (p === "/data/types") return ok([{ type: `${H}StepCount`, count: 900, first_at: "2025-01-01T00:00:00Z", last_at: "2026-10-09T10:00:00Z" }, { type: `${H}BodyMass`, count: 12, first_at: "2025-01-01T00:00:00Z", last_at: "2026-10-01T07:00:00Z" }]);
     if (p === "/data/series") return ok(series(url.searchParams.get("type")!, 4000));
+    if (p === "/data/sparklines") {
+      const ts = (url.searchParams.get("types") ?? "").split(",").filter(Boolean);
+      return ok(ts.map((t) => longSeries(t, t.includes("Heart") ? 58 : t.includes("BodyMass") ? 78 : 4000)));
+    }
     if (p === "/data/latest") return ok([{ type: `${H}BodyMass`, value: 78.4, unit: "kg", category_value: null, at: "2026-10-01T05:30:00Z", source_name: "Waage" }]);
     if (p === "/config") return ok({ map: { tiles: [], attribution: "" } });
     if (p === "/workouts/summary") return ok({ group: "none", rows: [], totals: [{ activity: "running", count: 2, duration_s: 5400, distance_m: 15000, energy_kcal: 1000, ascent_m: 100 }] });

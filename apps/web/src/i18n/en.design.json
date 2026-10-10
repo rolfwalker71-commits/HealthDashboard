@@ -1,0 +1,104 @@
+{
+  "panel": {
+    "back": "Back",
+    "fullPage": "Full page"
+  },
+  "spark": {
+    "vsBaseline": "compared with the average of the last 28 days",
+    "partialToday": "Today so far"
+  },
+  "explain": {
+    "metricTitle": "What does this mean?",
+    "what": "What is measured",
+    "reading": "How to read the value",
+    "influences": "What affects it",
+    "howToRead": "How to read the charts",
+    "whenDoctor": "When to see a doctor",
+    "inCategory": "What belongs here",
+    "none": "There is no explanation for this yet.",
+    "category": "Category",
+    "term": "Term"
+  },
+  "coach": {
+    "name": "Coach",
+    "eyebrow": "Your health coach",
+    "open": "Open coach",
+    "ask": "Ask the coach",
+    "askShort": "Ask coach",
+    "intro": "Ask me what your values mean, how you are doing today, or what makes sense now.",
+    "context": "You are looking at: {{name}}",
+    "new": "New conversation",
+    "allChats": "All conversations",
+    "startersIntro": "You can start with:",
+    "thinking": "The coach is looking at your data …",
+    "placeholder": "Ask the coach something …",
+    "tileIntro": "Your coach knows your values of the last weeks and explains what they mean.",
+    "openFree": "Own question",
+    "starter": {
+      "form": "How is my form today?",
+      "recovery": "What can I do for my recovery today?",
+      "week": "Explain my week in three sentences.",
+      "training": "How much training suits me right now?",
+      "metricMeaning": "What does “{{name}}” mean and how do you rate my value?",
+      "metricTrend": "How has “{{name}}” developed over the last 90 days?",
+      "metricLinks": "Is “{{name}}” linked to my sleep or training?"
+    },
+    "prompt": {
+      "metric": "What does “{{name}}” mean and how do you rate my current value?",
+      "group": "Explain the category “{{name}}” and put my current values into context.",
+      "term": "Explain the term “{{name}}” using my data.",
+      "health": "Which of my values stand out right now, and what do they mean?"
+    },
+    "disabled": {
+      "title": "The coach is not set up yet",
+      "body": "The coach uses the AI feature. It is off by default and has to be set up by the administration first."
+    },
+    "quick": {
+      "today": "How is my form today?",
+      "recovery": "What helps my recovery today?",
+      "week": "Explain my week."
+    }
+  },
+  "health": {
+    "open": "Open {{name}} details",
+    "spark": "Trend {{name}}",
+    "layout": "Layout",
+    "layoutTiles": "Tiles",
+    "layoutRows": "Rows",
+    "sort": "Sort",
+    "sortGroup": "By area",
+    "sortUnusual": "By unusual",
+    "unusual": "Unusual today",
+    "unusualHelp": "What does “unusual” mean?",
+    "groupHelp": "Explanation of “{{name}}”",
+    "metricCount_one": "{{count}} measure",
+    "metricCount_other": "{{count}} measures",
+    "metricCount": "{{count}} measures"
+  },
+  "form": {
+    "help": "What is the daily form?",
+    "and": "and",
+    "story": {
+      "down": "{{names}} pull your form down the most.",
+      "up": "Better than usual: {{names}}.",
+      "even": "All values are close to your average."
+    }
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Good morning",
+      "day": "Hello",
+      "evening": "Good evening"
+    }
+  },
+  "week": {
+    "toPrevWeek": "vs previous week"
+  },
+  "ai": {
+    "tool": {
+      "get_daily_form": "Daily form retrieved",
+      "get_training_load": "Training load retrieved",
+      "get_weekly_summary": "Weekly summary retrieved"
+    }
+  }
+}

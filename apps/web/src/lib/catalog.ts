@@ -35,6 +35,14 @@ export function formatValue(type: CatalogType | undefined, id: string, v: number
   return `${formatNumber(value, digits)}${unit ? ` ${unit}` : ""}`;
 }
 
+/** Zahl und Einheit getrennt (für grosse Kennzahlen mit kleiner Einheit). */
+export function valueParts(type: CatalogType | undefined, id: string, v: number | null | undefined): { num: string; unit: string } {
+  if (v === null || v === undefined) return { num: "–", unit: "" };
+  const { value, unit } = displayValue(type, id, v);
+  const digits = Number.isInteger(value) || Math.abs(value) >= 100 ? 0 : Math.abs(value) >= 10 ? 1 : 2;
+  return { num: formatNumber(value, digits), unit };
+}
+
 export type Stat = "sum" | "avg" | "min" | "max" | "latest";
 
 export function pointValue(p: SeriesPoint, stat: Stat): number | null {

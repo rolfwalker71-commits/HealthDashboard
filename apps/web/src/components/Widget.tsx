@@ -9,7 +9,9 @@ import { formatPace, sportIcon } from "../lib/sport";
 import type { Ring, SleepOverview, WorkoutSummary } from "../lib/types";
 import { MetricChart } from "./MetricChart";
 import { Chart } from "./Chart";
-import { toneColor } from "../lib/colors";
+import { solidColor, toneColor } from "../lib/colors";
+import { usePanels } from "./Panels";
+import { toneOfType } from "../lib/spark";
 import { changePct, previousPeriod, useAnnotations } from "../lib/insights";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { GoalWidget } from "./reports/GoalWidget";
@@ -41,16 +43,22 @@ export function WidgetCard({ widget, timeZone, rangeOverride = null, compare = f
   const range = rangeOverride ?? (widget.config.range as RangeKey | undefined) ?? "30d";
   const bucket = (rangeOverride ? undefined : (widget.config.bucket as Bucket | undefined)) ?? defaultBucket(range);
   const title = widget.kind === "goal" && !widget.title ? t("widget.kind.goal") : widgetTitle(widget, name);
-  const tone = toneColor(widget.kind === "sleep" ? "sleep" : widget.kind === "goal" ? "goals" : widget.kind === "activity_rings" || widget.kind === "workouts" ? "activity" : spec?.group);
+  const toneKey = widget.kind === "sleep" ? "sleep" : widget.kind === "goal" ? "goals" : widget.kind === "activity_rings" || widget.kind === "workouts" ? "activity" : toneOfType(type, spec?.group);
+  const solid = widget.kind === "number" || widget.kind === "trend" || widget.kind === "bar" || widget.kind === "sleep";
+  const tone = solid ? "#ffffff" : toneColor(toneKey);
+  const { openMetric } = usePanels();
+  const link = "panel-link shrink-0";
 
-  return (
-    <Card className="panel-tone flex h-full min-h-36 flex-col gap-2 !p-3" style={{ "--tone": tone } as React.CSSProperties}>
-      <div className="flex items-start justify-between gap-2">
-        <h2 className="panel-title truncate">{title}</h2>
-        {widget.kind === "workouts" && <Link to="/aktivitaeten" className="panel-link shrink-0">{t("common.details")}</Link>}
-        {widget.kind === "sleep" && <Link to="/gesundheit/schlaf" className="panel-link shrink-0">{t("common.details")}</Link>}
-        {type && <Link to={`/gesundheit/${encodeURIComponent(type)}`} className="panel-link shrink-0">{t("common.details")}</Link>}
-      </div>
+  const head = (
+    <div className="flex items-start justify-between gap-2">
+      <h2 className={`panel-title truncate ${solid ? "!text-white" : ""}`}>{title}</h2>
+      {widget.kind === "workouts" && <Link to="/aktivitaeten" className={link}>{t("common.details")}</Link>}
+      {widget.kind === "sleep" && <Link to="/gesundheit/schlaf" className={link}>{t("common.details")}</Link>}
+      {type && <button type="button" onClick={() => openMetric(type)} className={link}>{t("common.details")}</button>}
+    </div>
+  );
+  const body = (
+    <>
       {widget.kind === "number" && stat === "latest" ? <LatestBody type={type} timeZone={timeZone} tone={tone} /> : null}
       {widget.kind === "number" && stat !== "latest" ? <StatBody type={type} stat={stat} range={range} tone={tone} compare={compare} /> : null}
       {(widget.kind === "trend" || widget.kind === "bar") && (
@@ -61,7 +69,12 @@ export function WidgetCard({ widget, timeZone, rangeOverride = null, compare = f
       {widget.kind === "workouts" && <WorkoutsBody timeZone={timeZone} />}
       {widget.kind === "goal" && <GoalWidget goalId={String(widget.config.goal_id ?? "")} />}
       {!["number", "trend", "bar", "activity_rings", "sleep", "workouts", "goal"].includes(widget.kind) && <Empty>{t("widget.unavailable")}</Empty>}
-    </Card>
+    </>
+  );
+  return solid ? (
+    <div className="tile flex h-full min-h-36 flex-col gap-2" style={{ "--fill": solidColor(toneKey) } as React.CSSProperties}>{head}{body}</div>
+  ) : (
+    <Card className="flex h-full min-h-36 flex-col gap-2 !p-4" style={{ "--tone": tone } as React.CSSProperties}>{head}{body}</Card>
   );
 }
 
@@ -131,7 +144,7 @@ function SeriesBody({ type, kind, stat, range, bucket, height, tone, compare }: 
   if (!data || !data.points.length) return <Empty>{t("common.noData")}</Empty>;
   return (
     <div className="min-h-0 flex-1">
-      <MetricChart series={data} type={map.get(type)} stat={stat} kind={kind} height={Math.max(height, 150)} color={tone} compare={prev ? pq.data : undefined} compareShiftDays={prev?.shiftDays ?? 0} annotations={ann.data} />
+      <MetricChart series={data} type={map.get(type)} stat={stat} kind={kind} height={Math.max(height, 150)} color={tone} onColor={tone === "#ffffff"} compare={prev ? pq.data : undefined} compareShiftDays={prev?.shiftDays ?? 0} annotations={ann.data} />
       {stale && <p className="muted text-xs">{t("widget.offlineStand", { date: formatDateTime(stale) })}</p>}
     </div>
   );
@@ -140,7 +153,7 @@ function SeriesBody({ type, kind, stat, range, bucket, height, tone, compare }: 
 function BigNumber({ value, sub, spark, chip }: { value: string; sub?: string; spark?: React.ReactNode; chip?: React.ReactNode }) {
   return (
     <div className="mt-auto flex flex-col gap-1">
-      <div className="stat-value text-5xl" style={{ color: "var(--tone, var(--accent))" }}>{value}</div>
+      <div className="stat-value text-6xl">{value}</div>
       {sub && <div className="muted text-xs">{sub}</div>}
       {chip}
       {spark}
@@ -200,8 +213,8 @@ function SleepBody() {
   const seg = (v: number, c: string) => <div style={{ width: `${(v / total) * 100}%`, background: c }} />;
   return (
     <div className="mt-auto space-y-2">
-      <div className="stat-value text-5xl" style={{ color: "var(--tone, var(--accent))" }}>{formatDuration(n.asleep_s)}</div>
-      <div className="flex h-2 gap-0.5 overflow-hidden rounded-full">{seg(n.deep_s, "#4338ca")}{seg(n.core_s, "#6366f1")}{seg(n.rem_s, "#a855f7")}{seg(n.unspecified_s, "#94a3b8")}{seg(n.awake_s, "#f59e0b")}</div>
+      <div className="stat-value text-6xl">{formatDuration(n.asleep_s)}</div>
+      <div className="flex h-2 gap-0.5 overflow-hidden rounded-full">{seg(n.deep_s, "#ffffff")}{seg(n.core_s, "rgba(255,255,255,.72)")}{seg(n.rem_s, "rgba(255,255,255,.5)")}{seg(n.unspecified_s, "rgba(255,255,255,.3)")}{seg(n.awake_s, "#ffd166")}</div>
       <div className="muted text-xs">{formatDate(`${n.date}T12:00:00`)}{n.efficiency ? ` · ${t("sleep.eff", { v: formatNumber(n.efficiency * 100, 0) })}` : ""}</div>
     </div>
   );

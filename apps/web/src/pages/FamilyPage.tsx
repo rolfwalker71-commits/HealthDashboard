@@ -6,7 +6,7 @@ import { ScoreRing, levelKey, scoreColor } from "../components/insights/FormScor
 import { Button, Card, Empty, PageHeader, Spinner } from "../components/ui";
 import { api, setViewAs } from "../lib/api";
 import { formatNumber } from "../lib/format";
-import { toneColor } from "../lib/colors";
+import { inkColor, toneColor } from "../lib/colors";
 import type { DailyForm, WeeklySummary } from "../lib/insights";
 
 interface Shared { owner: { id: string; display_name: string }; categories: string[] }
@@ -37,9 +37,9 @@ function Person({ s }: { s: Shared }) {
         <div className="flex flex-wrap items-center gap-5">
           {score !== null && <div className="text-center"><ScoreRing score={score} size={96} /><div className="muted text-xs">{t("family.form")} · {t(`form.level.${levelKey(score)}`)}</div></div>}
           <dl className="grid flex-1 grid-cols-3 gap-3 text-center">
-            {w?.steps_avg != null && <div><dt className="muted text-[11px]">{t("week.steps")}</dt><dd className="stat-value text-3xl" style={{ color: toneColor("activity") }}>{formatNumber(w.steps_avg, 0)}</dd></div>}
-            {w?.sleep_avg_h != null && <div><dt className="muted text-[11px]">{t("week.sleep")}</dt><dd className="stat-value text-3xl" style={{ color: toneColor("sleep") }}>{Math.floor(w.sleep_avg_h)}:{String(Math.round((w.sleep_avg_h % 1) * 60)).padStart(2, "0")}</dd></div>}
-            {w?.resting_hr_avg != null && <div><dt className="muted text-[11px]">{t("week.hr")}</dt><dd className="stat-value text-3xl" style={{ color: toneColor("heart") }}>{formatNumber(w.resting_hr_avg, 0)}</dd></div>}
+            {w?.steps_avg != null && <div><dt className="muted text-[11px]">{t("week.steps")}</dt><dd className="stat-value text-3xl" style={{ color: inkColor("activity") }}>{formatNumber(w.steps_avg, 0)}</dd></div>}
+            {w?.sleep_avg_h != null && <div><dt className="muted text-[11px]">{t("week.sleep")}</dt><dd className="stat-value text-3xl" style={{ color: inkColor("sleep") }}>{Math.floor(w.sleep_avg_h)}:{String(Math.round((w.sleep_avg_h % 1) * 60)).padStart(2, "0")}</dd></div>}
+            {w?.resting_hr_avg != null && <div><dt className="muted text-[11px]">{t("week.hr")}</dt><dd className="stat-value text-3xl" style={{ color: inkColor("heart") }}>{formatNumber(w.resting_hr_avg, 0)}</dd></div>}
           </dl>
           {score === null && !w?.steps_avg && !w?.sleep_avg_h && !w?.resting_hr_avg && <p className="muted text-sm">{form.isError && week.isError ? t("family.noAccess") : t("family.noData")}</p>}
         </div>

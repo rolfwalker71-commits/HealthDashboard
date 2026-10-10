@@ -8,8 +8,8 @@ import { formatDay, formatNumber } from "../lib/format";
 import type { CatalogType, Series } from "../lib/types";
 
 /** Linien-/Balkendiagramm einer Zeitreihe. Fehlende Tage bleiben Lücken (keine Nullwerte). */
-export function MetricChart({ series, type, stat, kind, height, color: colorProp, compare, compareShiftDays = 0, annotations, band = true, outliers = false }: {
-  series: Series; type: CatalogType | undefined; stat: Stat; kind: "line" | "bar"; height?: number; color?: string;
+export function MetricChart({ series, type, stat, kind, height, color: colorProp, compare, compareShiftDays = 0, annotations, band = true, outliers = false, onColor = false }: {
+  series: Series; type: CatalogType | undefined; stat: Stat; kind: "line" | "bar"; height?: number; color?: string; onColor?: boolean;
   /** Vorperiode, wird um `compareShiftDays` nach rechts geschoben und gestrichelt gezeichnet. */
   compare?: Series; compareShiftDays?: number; annotations?: Annotation[]; band?: boolean; outliers?: boolean;
 }) {
@@ -60,7 +60,7 @@ export function MetricChart({ series, type, stat, kind, height, color: colorProp
   const unit = displayValue(type, series.type, 1).unit;
   return (
     <>
-      <Chart option={option} height={height} ariaLabel={t("health.chartLabel", { name: type?.name.de ?? series.type, count: series.points.length })} />
+      <Chart option={option} height={height} onColor={onColor} ariaLabel={t("health.chartLabel", { name: type?.name.de ?? series.type, count: series.points.length })} />
       {(ref || outliers) && <p className="muted mt-1 text-[11px]">{ref ? t("band.ref", { low: ref.low, high: ref.high, unit }) : ""}{ref && outliers ? " · " : ""}{outliers ? t("band.outliers") : ""}</p>}
     </>
   );

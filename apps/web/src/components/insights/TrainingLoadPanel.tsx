@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Chart } from "../Chart";
 import { Card } from "../ui";
 import { formatDay, formatNumber } from "../../lib/format";
-import { toneColor } from "../../lib/colors";
+import { inkColor, toneColor } from "../../lib/colors";
 import { useTrainingLoad, type TrainingLoad } from "../../lib/insights";
 
 const STATUS_COLOR: Record<TrainingLoad["status"], string> = { unknown: "#8b92a1", low: "#4c9aff", optimal: "#3fcf8e", high: "#f5a524", very_high: "#ff6b7a" };
@@ -44,9 +44,9 @@ export function TrainingLoadPanel() {
         </div>
         <div className="space-y-3">
           <dl className="grid grid-cols-3 gap-2 text-center">
-            <div><dt className="muted text-[11px]">{t("load.acute")}</dt><dd className="stat-value text-3xl" style={{ color: tone }}>{d!.acute_load}</dd></div>
-            <div><dt className="muted text-[11px]">{t("load.chronic")}</dt><dd className="stat-value text-3xl" style={{ color: tone }}>{d!.chronic_load}</dd></div>
-            <div><dt className="muted text-[11px]">{t("load.rest")}</dt><dd className="stat-value text-3xl" style={{ color: tone }}>{d!.rest_days_7d}</dd></div>
+            <div><dt className="muted text-[11px]">{t("load.acute")}</dt><dd className="stat-value text-3xl" style={{ color: inkColor("activity") }}>{d!.acute_load}</dd></div>
+            <div><dt className="muted text-[11px]">{t("load.chronic")}</dt><dd className="stat-value text-3xl" style={{ color: inkColor("activity") }}>{d!.chronic_load}</dd></div>
+            <div><dt className="muted text-[11px]">{t("load.rest")}</dt><dd className="stat-value text-3xl" style={{ color: inkColor("activity") }}>{d!.rest_days_7d}</dd></div>
           </dl>
           <div>
             <div className="flex items-baseline justify-between"><span className="muted text-xs">{t("load.ratio")}</span>

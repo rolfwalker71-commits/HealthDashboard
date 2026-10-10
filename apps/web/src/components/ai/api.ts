@@ -6,6 +6,9 @@ export interface AiConsent { general: boolean; sensitive: boolean; version: stri
 export interface AiModelInfo { id: string; name: string; provider_kind: ProviderKind }
 export interface AiStatus { enabled: boolean; consent: AiConsent; models: AiModelInfo[]; default_model_id: string | null }
 export type ProviderKind = "openai" | "anthropic" | "ollama";
+/** Coach = freundliche Persona des Assistenten; der Kontext trägt nur Kennungen (Messgrösse, Gruppe, Bildschirm), nie Werte. */
+export type AiPersona = "assistant" | "coach";
+export interface AiContext { metric?: string; group?: string; screen?: string }
 
 export interface ToolTraceEntry { name: string; arguments: Record<string, unknown>; ok: boolean; code?: string }
 export interface AiMessage { id: string; role: "user" | "assistant"; content: string; tool_calls: ToolTraceEntry[] | null; created_at: string }
@@ -39,10 +42,11 @@ export function useConsentMutations() {
 export function useSendMessage() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (v: { conversationId: string | null; content: string; modelId: string | null; lang: "de" | "en" }) => {
+    mutationFn: async (v: { conversationId: string | null; content: string; modelId: string | null; lang: "de" | "en"; persona?: AiPersona; context?: AiContext }) => {
       let id = v.conversationId;
       if (!id) id = (await api<AiConversation>("/ai/conversations", { body: { model_id: v.modelId } })).id;
-      const r = await api<SendResult>(`/ai/conversations/${id}/messages`, { body: { content: v.content, model_id: v.modelId, lang: v.lang } });
+      const extra = v.persona === "coach" ? { persona: "coach", ...(v.context && Object.keys(v.context).length ? { context: v.context } : {}) } : {};
+      const r = await api<SendResult>(`/ai/conversations/${id}/messages`, { body: { content: v.content, model_id: v.modelId, lang: v.lang, ...extra } });
       return { ...r, conversationId: id };
     },
     onSettled: (_r, _e, v) => {

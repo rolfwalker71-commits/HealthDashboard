@@ -1,76 +1,95 @@
-import { ArrowDown, ArrowUp, Minus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useDailyForm, type FormComponent } from "../../lib/insights";
 import { formatNumber } from "../../lib/format";
-import { toneColor } from "../../lib/colors";
-import { Card } from "../ui";
+import { DeltaChip } from "../DeltaChip";
+import { HelpButton } from "../Explain";
+import { usePanels } from "../Panels";
 
-const COMP_TONE: Record<FormComponent["key"], string> = { resting_hr: "heart", hrv: "mindfulness", sleep: "sleep", steps: "activity" };
+const UNIT: Record<FormComponent["key"], string> = { resting_hr: "/min", hrv: "ms", sleep: "h", steps: "" };
 
-/** Ring 0–100: 50 = wie üblich. Farbe wandert von Korall (tief) über Bernstein zu Grün (gut). */
+/** Farbfeld der Tagesform: tief = Orange, wie üblich = Schiefer, gut = Grün (weisse Schrift, Kontrast >= 4.5:1). */
+export function scoreFill(score: number): string {
+  return score < 40 ? "#b4440e" : score <= 60 ? "#3d4a63" : score <= 75 ? "#0a7a50" : "#066a45";
+}
+/** Kompatibel zu früheren Verwendungen (Textfarbe auf hellem Grund). */
 export function scoreColor(score: number): string {
   const dark = document.documentElement.classList.contains("dark");
   return score < 35 ? (dark ? "#ff6b7a" : "#e5484d") : score < 45 ? (dark ? "#ff9f5a" : "#d9731a") : score <= 60 ? (dark ? "#f5c04d" : "#c99400") : (dark ? "#3fcf8e" : "#12a06a");
 }
 export const levelKey = (s: number) => (s < 40 ? "low" : s <= 60 ? "mid" : s <= 75 ? "good" : "high");
 
+/** Welche Einzelwerte ziehen die Form nach unten bzw. heben sie (Einzelwert-Score unter 40 bzw. über 60). */
+export function formDrivers(components: Pick<FormComponent, "key" | "score">[]) {
+  const sorted = [...components].sort((a, b) => a.score - b.score);
+  return { down: sorted.filter((c) => c.score < 40).slice(0, 2).map((c) => c.key), up: [...sorted].reverse().filter((c) => c.score > 60).slice(0, 2).map((c) => c.key) };
+}
+
 export function ScoreRing({ score, size = 132 }: { score: number; size?: number }) {
-  const r = (size - 14) / 2, c = 2 * Math.PI * r, col = scoreColor(score);
+  const r = (size - 14) / 2, c = 2 * Math.PI * r;
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${score} / 100`}>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--border)" strokeWidth={10} />
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={col} strokeWidth={10} strokeLinecap="round"
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,.25)" strokeWidth={10} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round"
         strokeDasharray={`${(c * score) / 100} ${c}`} transform={`rotate(-90 ${size / 2} ${size / 2})`} style={{ transition: "stroke-dasharray .8s ease" }} />
-      <text x="50%" y="50%" textAnchor="middle" dominantBaseline="central" className="stat-value" style={{ fontSize: size * 0.36, fill: col }}>{score}</text>
     </svg>
   );
 }
 
-function Delta({ pct }: { pct: number | null }) {
-  const { t } = useTranslation();
-  if (pct === null) return null;
-  const Icon = Math.abs(pct) < 0.5 ? Minus : pct > 0 ? ArrowUp : ArrowDown;
-  return <span className="muted inline-flex items-center gap-0.5 text-xs"><Icon className="size-3" aria-hidden />{t("form.vsAvg", { pct: `${pct > 0 ? "+" : ""}${formatNumber(pct, 0)} %` })}</span>;
-}
-
-export function FormScore() {
+export function FormScore({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
   const q = useDailyForm();
+  const { openTerm, openMetric } = usePanels();
   if (q.isError) return null; // Server ohne diese Funktion oder keine Freigabe: still ausblenden
-  if (q.isPending) return <Card className="h-44 animate-pulse" aria-hidden />;
+  if (q.isPending) return <div className={`tile min-h-72 animate-pulse ${className}`} aria-hidden />;
   const d = q.data;
   const diff = d.score !== null && d.previous_score !== null ? d.score - d.previous_score : null;
+  const fill = d.score !== null ? scoreFill(d.score) : "#3d4a63";
+  const drivers = formDrivers(d.components);
+  const names = (keys: string[]) => keys.map((k) => t(`form.c.${k}`)).join(` ${t("form.and")} `);
   return (
-    <Card className="panel-tone" style={{ "--tone": d.score !== null ? scoreColor(d.score) : toneColor("accent") } as React.CSSProperties}>
-      <div className="flex items-center justify-between gap-2"><h2 className="panel-title">{t("form.title")}</h2><span className="muted text-xs">{t("form.hint")}</span></div>
-      {d.score === null ? <p className="muted mt-3 text-sm">{t("form.noData")}</p> : (
-        <div className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <div className="flex items-center gap-4">
-            <ScoreRing score={d.score} />
-            <div>
-              <div className="text-lg font-semibold" style={{ color: scoreColor(d.score) }}>{t(`form.level.${levelKey(d.score)}`)}</div>
-              <div className="muted text-xs">{diff === null ? "" : diff === 0 ? t("form.same") : t("form.vsYesterday", { delta: `${diff > 0 ? "+" : ""}${diff}` })}</div>
+    <section className={`tile flex flex-col gap-4 ${className}`} style={{ "--fill": fill } as React.CSSProperties} aria-label={t("form.title")}>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-base font-bold">{t("form.title")}</h2>
+        <HelpButton label={t("form.help")} onClick={() => openTerm("dailyForm")} onColor />
+      </div>
+      {d.score === null ? <p className="tile-muted text-sm">{t("form.noData")}</p> : (
+        <>
+          <div className="flex flex-wrap items-end gap-x-6 gap-y-1">
+            <span role="img" className="stat-value text-[8.5rem] leading-[.8] sm:text-[11rem]" aria-label={`${d.score} / 100`}>{d.score}</span>
+            <div className="pb-2">
+              <div className="text-2xl font-bold">{t(`form.level.${levelKey(d.score)}`)}</div>
+              <div className="tile-muted text-sm">{diff === null ? "" : diff === 0 ? t("form.same") : t("form.vsYesterday", { delta: `${diff > 0 ? "+" : "−"}${Math.abs(diff)}` })}</div>
             </div>
           </div>
-          <ul className="grid min-w-60 flex-1 gap-2 sm:grid-cols-2">
+          <p className="max-w-[46ch] text-[15px] font-medium leading-snug">
+            {drivers.down.length > 0 ? t("form.story.down", { names: names(drivers.down) }) : drivers.up.length === 0 ? t("form.story.even") : ""}
+            {drivers.up.length > 0 && ` ${t("form.story.up", { names: names(drivers.up) })}`}
+          </p>
+          <ul className="mt-auto grid grid-cols-2 gap-2">
             {d.components.map((c) => (
-              <li key={c.key} className="rounded-md border p-2.5" style={{ borderColor: "var(--border)", borderLeft: `3px solid ${toneColor(COMP_TONE[c.key])}` }}>
-                <div className="muted text-xs">{t(`form.c.${c.key}`)}</div>
-                <div className="flex items-baseline gap-2"><span className="stat-value text-3xl" style={{ color: toneColor(COMP_TONE[c.key]) }}>{formatNumber(c.value, c.key === "steps" ? 0 : 1)}</span><Delta pct={c.delta_pct} /></div>
+              <li key={c.key}>
+                <button type="button" onClick={() => openMetric(c.type)} className="block w-full rounded-2xl p-3 text-left transition hover:bg-white/25" style={{ background: "rgba(255,255,255,.15)" }}>
+                  <span className="tile-muted block text-xs font-semibold">{t(`form.c.${c.key}`)}</span>
+                  <span className="mt-0.5 flex items-baseline justify-between gap-2">
+                    <span className="stat-value text-3xl">{formatNumber(c.value, c.key === "steps" ? 0 : 1)}<span className="ml-1 text-xs font-semibold opacity-80">{UNIT[c.key]}</span></span>
+                    <DeltaChip pct={c.delta_pct} onColor />
+                  </span>
+                </button>
               </li>
             ))}
           </ul>
-        </div>
+        </>
       )}
       {d.signals.length > 0 && (
-        <div className="mt-3 border-t pt-3" style={{ borderColor: "var(--border)" }}>
-          <div className="muted mb-1 text-xs font-medium">{t("form.signals")}</div>
-          <ul className="flex flex-wrap gap-2">{d.signals.map((s) => (
-            <li key={s.metric} className="rounded-full border px-2.5 py-0.5 text-xs" style={{ borderColor: "var(--border-strong)" }}>{t(`form.signal.${s.direction}`, { metric: t(`form.c.${s.metric === "weight" ? "steps" : s.metric}`, { defaultValue: s.metric }) })}</li>
-          ))}</ul>
-        </div>
+        <ul className="flex flex-wrap gap-2" aria-label={t("form.signals")}>
+          {d.signals.map((s) => (
+            <li key={s.metric} className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "rgba(255,255,255,.18)" }}>
+              {t(`form.signal.${s.direction}`, { metric: t(`form.c.${s.metric === "weight" ? "steps" : s.metric}`, { defaultValue: s.metric }) })}
+            </li>
+          ))}
+        </ul>
       )}
-      <p className="muted mt-3 text-[11px]">{t("form.note")}</p>
-    </Card>
+      <p className="tile-muted text-[11px]">{t("form.note")}</p>
+    </section>
   );
 }

@@ -19,11 +19,20 @@ test("geschützte Seiten leiten ohne Sitzung auf die Anmeldung", async ({ page }
   await expect(page).toHaveURL(/\/login$/);
 });
 
-test("Gesundheitsdaten: Liste und Detailansicht", async ({ page }) => {
+test("Gesundheitsdaten: Liste mit Verläufen, Fly-in und Detailseite", async ({ page }) => {
   await mockApi(page, { authed: true });
   await page.goto("/gesundheit");
   await expect(page.getByRole("heading", { name: "Aktivität" })).toBeVisible();
-  await page.getByRole("link", { name: /Schritte/ }).click();
+  await expect(page.getByRole("img", { name: "Verlauf Schritte" })).toBeVisible(); // Verlauf ohne Aufklappen
+  await page.getByRole("button", { name: "Schritte im Detail öffnen" }).click();
+  const panel = page.getByRole("dialog", { name: "Schritte" });
+  await expect(panel.getByRole("img", { name: /Diagramm/ })).toBeVisible();
+  await expect(panel.getByRole("heading", { name: "Was bedeutet das?" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await page.getByRole("button", { name: "Schritte im Detail öffnen" }).click();
+  await page.getByRole("dialog", { name: "Schritte" }).getByRole("link", { name: /Vollständige Seite/ }).click();
+  await expect(page).toHaveURL(/\/gesundheit\/HKQuantityTypeIdentifierStepCount$/);
   await expect(page.getByRole("heading", { name: "Schritte" })).toBeVisible();
   await expect(page.getByText(/Tage ohne Messung bleiben leer/)).toBeVisible();
   await expect(page.getByRole("img", { name: /Diagramm/ })).toBeVisible();

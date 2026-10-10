@@ -8,16 +8,17 @@ test("Dashboard: Tagesform, Wochenrückblick und Vergleich mit der Vorperiode", 
   await mockApi(page, { authed: true });
   const m = await mockInsightsApi(page);
   await page.goto("/");
-  const form = page.locator("div.panel", { has: page.getByRole("heading", { name: "Tagesform" }) });
+  const form = page.getByRole("region", { name: "Tagesform" });
   await expect(form.getByRole("img", { name: "72 / 100" })).toBeVisible();
   await expect(form.getByText("besser als üblich")).toBeVisible();
   await expect(form.getByText("+7 gegenüber gestern")).toBeVisible();
   await expect(form.getByText("Ruhepuls", { exact: true })).toBeVisible();
-  await expect(form.getByText("-6 % gegenüber Ø 28 Tage")).toBeVisible();
+  await expect(form.getByText("−6 %")).toBeVisible();
+  await expect(form.getByText(/Besser als sonst: HRV und Ruhepuls/)).toBeVisible();
   await expect(form.getByText(/Ruhepuls: 7-Tage-Mittel ungewöhnlich tief/)).toBeVisible();
   await expect(form.getByText(/keine medizinische Beurteilung/)).toBeVisible();
 
-  const week = page.locator("div.panel", { has: page.getByRole("heading", { name: "Wochenrückblick" }) });
+  const week = page.getByRole("region", { name: "Wochenrückblick" });
   await expect(week.getByText("28.09.2026 – 04.10.2026")).toBeVisible();
   await expect(week.getByText("9’000")).toBeVisible();
   await expect(week.getByText("+13 % zur Vorwoche")).toBeVisible();

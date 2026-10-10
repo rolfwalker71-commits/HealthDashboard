@@ -1,0 +1,104 @@
+{
+  "panel": {
+    "back": "Zurück",
+    "fullPage": "Vollständige Seite"
+  },
+  "spark": {
+    "vsBaseline": "gegenüber Ø der letzten 28 Tage",
+    "partialToday": "Heute bisher"
+  },
+  "explain": {
+    "metricTitle": "Was bedeutet das?",
+    "what": "Was wird gemessen",
+    "reading": "Wie du den Wert liest",
+    "influences": "Was ihn beeinflusst",
+    "howToRead": "So liest du die Verläufe",
+    "whenDoctor": "Wann ärztlicher Rat sinnvoll ist",
+    "inCategory": "Das gehört dazu",
+    "none": "Dazu gibt es noch keine Erklärung.",
+    "category": "Kategorie",
+    "term": "Begriff"
+  },
+  "coach": {
+    "name": "Coach",
+    "eyebrow": "Dein Gesundheitscoach",
+    "open": "Coach öffnen",
+    "ask": "Den Coach fragen",
+    "askShort": "Coach fragen",
+    "intro": "Frag mich, was deine Werte bedeuten, wie du dich heute fühlst oder was jetzt sinnvoll ist.",
+    "context": "Du schaust gerade: {{name}}",
+    "new": "Neues Gespräch",
+    "allChats": "Alle Gespräche",
+    "startersIntro": "Damit kannst du starten:",
+    "thinking": "Der Coach wertet deine Daten aus …",
+    "placeholder": "Frag den Coach etwas …",
+    "tileIntro": "Dein Coach kennt deine Werte der letzten Wochen und erklärt dir, was sie bedeuten.",
+    "openFree": "Eigene Frage",
+    "starter": {
+      "form": "Wie steht es heute um meine Form?",
+      "recovery": "Was kann ich heute für meine Erholung tun?",
+      "week": "Erkläre mir meine Woche in drei Sätzen.",
+      "training": "Wie viel Training passt gerade zu mir?",
+      "metricMeaning": "Was bedeutet «{{name}}» und wie ordnest du meinen Wert ein?",
+      "metricTrend": "Wie hat sich «{{name}}» in den letzten 90 Tagen entwickelt?",
+      "metricLinks": "Gibt es bei «{{name}}» Zusammenhänge mit meinem Schlaf oder Training?"
+    },
+    "prompt": {
+      "metric": "Was bedeutet «{{name}}» und wie ordnest du meinen aktuellen Wert ein?",
+      "group": "Erkläre mir die Kategorie «{{name}}» und ordne meine aktuellen Werte ein.",
+      "term": "Erkläre mir den Begriff «{{name}}» anhand meiner Daten.",
+      "health": "Welche meiner Werte sind gerade auffällig, und was bedeuten sie?"
+    },
+    "disabled": {
+      "title": "Der Coach ist noch nicht eingerichtet",
+      "body": "Der Coach nutzt die KI-Funktion. Sie ist standardmässig ausgeschaltet und muss zuerst durch die Administration eingerichtet werden."
+    },
+    "quick": {
+      "today": "Wie steht es heute um meine Form?",
+      "recovery": "Was hilft meiner Erholung heute?",
+      "week": "Erkläre mir meine Woche."
+    }
+  },
+  "health": {
+    "open": "{{name}} im Detail öffnen",
+    "spark": "Verlauf {{name}}",
+    "layout": "Darstellung",
+    "layoutTiles": "Kacheln",
+    "layoutRows": "Zeilen",
+    "sort": "Sortierung",
+    "sortGroup": "Nach Bereich",
+    "sortUnusual": "Nach Auffälligkeit",
+    "unusual": "Heute ungewöhnlich",
+    "unusualHelp": "Was bedeutet «ungewöhnlich»?",
+    "groupHelp": "Erklärung zu «{{name}}»",
+    "metricCount_one": "{{count}} Messgrösse",
+    "metricCount_other": "{{count}} Messgrössen",
+    "metricCount": "{{count}} Messgrössen"
+  },
+  "form": {
+    "help": "Was ist die Tagesform?",
+    "and": "und",
+    "story": {
+      "down": "Am meisten zieht {{names}} deine Form nach unten.",
+      "up": "Besser als sonst: {{names}}.",
+      "even": "Alle Werte liegen nah an deinem Schnitt."
+    }
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Guten Morgen",
+      "day": "Guten Tag",
+      "evening": "Guten Abend"
+    }
+  },
+  "week": {
+    "toPrevWeek": "zur Vorwoche"
+  },
+  "ai": {
+    "tool": {
+      "get_daily_form": "Tagesform abgerufen",
+      "get_training_load": "Trainingsbelastung abgerufen",
+      "get_weekly_summary": "Wochenrückblick abgerufen"
+    }
+  }
+}

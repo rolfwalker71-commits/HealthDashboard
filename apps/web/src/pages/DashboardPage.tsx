@@ -16,6 +16,7 @@ import { cycleHeight, cycleWidth, heightClass, widthClass } from "../lib/layout"
 import { RANGES, type RangeKey } from "../lib/range";
 import { FormScore } from "../components/insights/FormScore";
 import { WeeklyCard } from "../components/insights/WeeklyCard";
+import { CoachTile } from "../components/coach/CoachTile";
 import { TEMPLATES, templateWidgets, type TemplateId } from "../lib/templates";
 import { useCatalogMap, useDashboards, useTypesWithData } from "../lib/queries";
 import type { Dashboard, Widget } from "../lib/types";
@@ -72,7 +73,7 @@ export function DashboardPage() {
   return (
     <div>
       <PageHeader
-        title={t("nav.dashboard")}
+        title={<Greeting name={user?.display_name} />}
         actions={editing ? (
           <>
             <Button variant="secondary" onClick={() => setEditing(false)}>{t("common.cancel")}</Button>
@@ -86,15 +87,20 @@ export function DashboardPage() {
         {list.data.map((d) => (
           <button key={d.id} role="tab" aria-selected={d.id === active.id} disabled={editing}
             onClick={() => setActiveId(d.id)}
-            className={clsx("min-h-9 rounded-md px-3.5 text-[13px] font-medium", d.id === active.id ? "btn-grad" : "surface hover-bg")}>{d.name}</button>
+            className={clsx("min-h-10 rounded-full px-4 text-sm font-semibold", d.id === active.id ? "btn-grad" : "panel hover-bg !rounded-full")}>{d.name}</button>
         ))}
         {!editing && <Button variant="ghost" className="min-h-9" onClick={() => setPicking(true)}><Plus className="size-4" aria-hidden />{t("dashboard.new")}</Button>}
       </div>
 
       {!editing && (
-        <div className="mb-4 space-y-3">
-          {active.id === list.data[0]?.id && <FormScore />}
-          {active.id === list.data[0]?.id && <WeeklyCard />}
+        <div className="mb-4 space-y-4">
+          {active.id === list.data[0]?.id && (
+            <div className="grid gap-3 lg:grid-cols-2 xl:grid-cols-4">
+              <FormScore className="lg:row-span-2 xl:col-span-2" />
+              <CoachTile className="xl:col-span-2" />
+              <WeeklyCard className="xl:col-span-2" />
+            </div>
+          )}
           <div className="flex flex-wrap items-center gap-3">
             <Segmented label={t("cmp.global")} value={globalRange} onChange={setGlobalRange}
               options={[{ value: "own", label: t("cmp.own") }, ...(["7d", "30d", "90d", "1y"] as RangeKey[]).map((r) => ({ value: r, label: t(`range.${r}`) }))]} />
@@ -220,4 +226,13 @@ function TemplateDialog({ onClose, onPick }: { onClose: () => void; onPick: (t: 
       </Card>
     </div>
   );
+}
+
+/** Persönliche Begrüssung nach Tageszeit als Seitentitel; «Dashboard» bleibt für Hilfsmittel erhalten. */
+function Greeting({ name }: { name?: string }) {
+  const { t } = useTranslation();
+  const h = new Date().getHours();
+  const key = h < 11 ? "morning" : h < 17 ? "day" : "evening";
+  const first = name?.trim().split(/\s+/)[0];
+  return <>{t(`dashboard.greeting.${key}`)}{first ? `, ${first}` : ""}.<span className="sr-only"> – {t("nav.dashboard")}</span></>;
 }

@@ -11,7 +11,8 @@ echarts.use([LegacyGridContainLabel, LineChart, BarChart, GridComponent, Tooltip
 const isDark = () => document.documentElement.classList.contains("dark");
 
 /** Dünner ECharts-Wrapper: passt sich Grösse und Farbschema an. */
-export function Chart({ option, height = 220, ariaLabel }: { option: EChartsCoreOption; height?: number; ariaLabel: string }) {
+/** `onColor`: Diagramm liegt auf einem Farbfeld (weisse Schrift und Linien). */
+export function Chart({ option, height = 220, ariaLabel, onColor = false }: { option: EChartsCoreOption; height?: number; ariaLabel: string; onColor?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const chart = useRef<echarts.ECharts | null>(null);
 
@@ -20,7 +21,7 @@ export function Chart({ option, height = 220, ariaLabel }: { option: EChartsCore
     const make = () => {
       chart.current?.dispose();
       chart.current = echarts.init(ref.current!, undefined, { renderer: "canvas" });
-      chart.current.setOption(withTheme(option));
+      chart.current.setOption(withTheme(option, onColor));
     };
     make();
     const ro = new ResizeObserver(() => chart.current?.resize());
@@ -31,7 +32,7 @@ export function Chart({ option, height = 220, ariaLabel }: { option: EChartsCore
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => { chart.current?.setOption(withTheme(option), true); }, [option]);
+  useEffect(() => { chart.current?.setOption(withTheme(option, onColor), true); }, [option, onColor]);
 
   return <div ref={ref} role="img" aria-label={ariaLabel} style={{ height, width: "100%" }} />;
 }
@@ -41,10 +42,10 @@ export const SERIES_LIGHT = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba
 export const SERIES_DARK = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#008300", "#9085e9", "#e66767"];
 export const seriesColors = () => (isDark() ? SERIES_DARK : SERIES_LIGHT);
 
-export function withTheme(option: EChartsCoreOption): EChartsCoreOption {
+export function withTheme(option: EChartsCoreOption, onColor = false): EChartsCoreOption {
   const dark = isDark();
-  const text = dark ? "#8b92a1" : "#646d7e";
-  const line = dark ? "#262a32" : "#e7eaf0";
+  const text = onColor ? "rgba(255,255,255,0.88)" : dark ? "#a1a7b5" : "#535a69";
+  const line = onColor ? "rgba(255,255,255,0.22)" : dark ? "#272a33" : "#e3e6ec";
   const panel = dark ? "#1d2025" : "#ffffff";
   const edge = dark ? "#3a3f4a" : "#c9ced8";
   const o = option as Record<string, unknown>;
@@ -68,5 +69,12 @@ export function withTheme(option: EChartsCoreOption): EChartsCoreOption {
 
 /** Achsen dürfen ein Objekt oder ein Array (mehrere Achsen) sein; Standardfarben gelten für jede. */
 function withDefaults(axis: unknown, defaults: object): object | object[] {
-  return Array.isArray(axis) ? axis.map((a) => ({ ...defaults, ...(a as object) })) : { ...defaults, ...((axis as object) ?? {}) };
+  const merge = (a: Record<string, unknown>) => {
+    const d = defaults as Record<string, unknown>;
+    // Verschachtelte Stile (axisLabel, axisLine …) ergänzen sich, damit eine Teilangabe die Farbe nicht verliert.
+    const out: Record<string, unknown> = { ...d, ...a };
+    for (const k of Object.keys(d)) if (d[k] && typeof d[k] === "object" && a[k] && typeof a[k] === "object") out[k] = { ...(d[k] as object), ...(a[k] as object) };
+    return out;
+  };
+  return Array.isArray(axis) ? axis.map((a) => merge(a as Record<string, unknown>)) : merge((axis as Record<string, unknown>) ?? {});
 }

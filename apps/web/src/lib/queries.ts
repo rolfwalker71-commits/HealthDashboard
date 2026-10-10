@@ -1,9 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { currentLang } from "../i18n";
 import type { Catalog, CatalogType, Dashboard, Latest, Series, TypeSummary } from "./types";
 import type { Bucket } from "./range";
 import { typeName } from "./catalog";
+import { useMemo } from "react";
 
 export const useCatalog = () =>
   useQuery({ queryKey: ["catalog"], queryFn: () => api<Catalog>("/sync/catalog"), staleTime: Infinity });
@@ -36,3 +37,22 @@ export const useDashboards = () =>
 
 export interface AppConfig { map: { provider: "apple" | "osm"; tiles: string[]; attribution: string } }
 export const useAppConfig = () => useQuery({ queryKey: ["config"], queryFn: () => api<AppConfig>("/config"), staleTime: Infinity });
+
+/** Tagesverläufe vieler Messwerte in wenigen Abfragen (höchstens 60 je Aufruf). Antwort: Typ -> Reihe. */
+export function useSparklines(types: string[], from: string, to: string) {
+  const chunks: string[][] = [];
+  for (let i = 0; i < types.length; i += 60) chunks.push(types.slice(i, i + 60));
+  const results = useQueries({
+    queries: chunks.map((c) => ({
+      queryKey: ["data", "sparklines", c.join(","), from, to],
+      queryFn: () => api<Series[]>(`/data/sparklines?types=${c.map(encodeURIComponent).join(",")}&from=${from}&to=${to}&bucket=day`),
+      staleTime: 60_000,
+    })),
+  });
+  const pending = results.some((r) => r.isPending);
+  const error = results.find((r) => r.isError)?.error ?? null;
+  const key = results.map((r) => r.dataUpdatedAt).join(",");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const data = useMemo(() => new Map<string, Series>(results.flatMap((r) => r.data ?? []).map((s) => [s.type, s])), [key]);
+  return { data, pending, error };
+}
