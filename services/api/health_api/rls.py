@@ -46,7 +46,8 @@ def policy_sql(table: str) -> list[str]:
 def _bind_on_begin(session: Session, transaction: object, connection) -> None:  # noqa: ANN001
     uid = session.info.get("rls_user")
     if uid and connection.dialect.name == "postgresql":
-        connection.exec_driver_sql("SELECT set_config('app.user_id', %s, true)", (uid,))
+        # Mit Platzhalter des SQLAlchemy-Dialekts (nicht «%s»): asyncpg versteht nur seine eigene Schreibweise.
+        connection.execute(text("SELECT set_config('app.user_id', :u, true)"), {"u": uid})
 
 
 async def bind_user(db: AsyncSession, user_id: uuid.UUID) -> None:

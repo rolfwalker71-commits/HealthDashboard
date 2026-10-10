@@ -89,6 +89,27 @@ async def test_api_works_normally_under_rls_and_isolates_users(rls_env):
         assert (await c.get("/api/v1/workouts", headers=bearer(tb))).json() == []
 
 
+async def test_requests_with_several_transactions_stay_bound_under_rls(rls_env):
+    """Regression: Nach einem commit() beginnt in derselben Anfrage eine neue Transaktion, die erneut an den Benutzer gebunden
+    werden muss. Der Platzhalter dort war «%s» und scheiterte mit asyncpg (HTTP 500, z. B. bei der KI-Zustimmung)."""
+    async with await _client() as c:
+        await make_user("a@example.com")
+        await make_user("b@example.com")
+        ta = (await login(c, "a@example.com", device={"name": "A", "platform": "web"})).json()
+        tb = (await login(c, "b@example.com", device={"name": "B", "platform": "web"})).json()
+        r = await c.post("/api/v1/ai/consent", headers=bearer(ta), json={"general": True, "sensitive": False})
+        assert r.status_code == 200, r.text
+        assert r.json()["general"] is True
+        # commit, danach Lesen in neuer Transaktion; eigene Zustimmung sichtbar, fremde nicht
+        assert (await c.get("/api/v1/ai/status", headers=bearer(ta))).json()["consent"]["general"] is True
+        assert (await c.get("/api/v1/ai/status", headers=bearer(tb))).json()["consent"]["general"] is False
+        r = await c.post("/api/v1/annotations", headers=bearer(ta), json={"day": "2026-05-01", "title": "Test"})
+        assert r.status_code in (200, 201), r.text
+        assert len((await c.get("/api/v1/annotations", headers=bearer(ta))).json()) == 1
+        assert (await c.get("/api/v1/annotations", headers=bearer(tb))).json() == []
+        assert (await c.delete("/api/v1/ai/consent", headers=bearer(ta))).json()["general"] is False
+
+
 async def test_database_blocks_foreign_rows_even_without_where_clause(rls_env, engine):
     async with await _client() as c:
         users = {}
