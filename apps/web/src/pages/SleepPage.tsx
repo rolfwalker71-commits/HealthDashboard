@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { Chart } from "../components/Chart";
+import { SleepHypnogram } from "../components/SleepHypnogram";
 import { Card, Empty, ErrorBox, PageHeader, Segmented, Spinner } from "../components/ui";
 import { api } from "../lib/api";
 import { useAuth } from "../lib/auth";
@@ -76,22 +77,7 @@ export function SleepNightPage() {
   const { day = "" } = useParams();
   const { user } = useAuth();
   const q = useQuery({ queryKey: ["sleep", "night", day], queryFn: () => api<SleepNight>(`/sleep/nights/${day}`) });
-  const option = useMemo(() => {
-    const segs = q.data?.segments ?? [];
-    const order = [2, 5, 3, 1, 4, 0]; // oben wach, unten tief
-    const names: Record<number, string> = { 0: t("sleep.inBed"), 1: t("sleep.unspecified"), 2: t("sleep.awake"), 3: t("sleep.core"), 4: t("sleep.deep"), 5: t("sleep.rem") };
-    const colors: Record<number, string> = { 0: "#cbd5e1", 1: "#94a3b8", 2: STAGE.awake, 3: STAGE.core, 4: STAGE.deep, 5: STAGE.rem };
-    const stages = order.filter((s) => segs.some((x) => x.stage === s));
-    return {
-      tooltip: { trigger: "item", formatter: (p: { data: { value: [number, number, number, number] } }) => `${names[stages[p.data.value[0]] ?? 0]}<br/>${formatTime(new Date(p.data.value[1]), user?.timezone)}–${formatTime(new Date(p.data.value[2]), user?.timezone)}` },
-      xAxis: { type: "time", axisLabel: { formatter: (v: number) => formatTime(new Date(v), user?.timezone) } },
-      yAxis: { type: "category", data: stages.map((s) => names[s]), inverse: false },
-      series: [{ type: "custom", renderItem: (_p: unknown, api: { value: (i: number) => number; coord: (v: [number, number]) => [number, number]; size: (v: [number, number]) => [number, number] }) => {
-        const idx = api.value(0), start = api.coord([api.value(1), idx]), end = api.coord([api.value(2), idx]), h = api.size([0, 1])[1] * 0.6;
-        return { type: "rect", shape: { x: start[0], y: start[1] - h / 2, width: Math.max(1, end[0] - start[0]), height: h }, style: { fill: colors[stages[idx]] } };
-      }, encode: { x: [1, 2], y: 0 }, data: segs.map((s) => ({ value: [stages.indexOf(s.stage), new Date(s.start).getTime(), new Date(s.end).getTime(), s.stage] })) }],
-    };
-  }, [q.data, t, user?.timezone]);
+  const names: Record<number, string> = { 0: t("sleep.inBed"), 1: t("sleep.unspecified"), 2: t("sleep.awake"), 3: t("sleep.core"), 4: t("sleep.deep"), 5: t("sleep.rem") };
   if (q.isPending) return <Spinner />;
   if (q.isError) return <ErrorBox error={q.error} />;
   const n = q.data;
@@ -108,7 +94,7 @@ export function SleepNightPage() {
       <PageHeader title={`${t("sleep.night")} ${formatDate(`${day}T12:00:00`, user?.timezone)}`} />
       <p className="muted -mt-3 text-sm">{t("sleep.source", { source: n.source ?? "–" })}</p>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">{rows.map(([k, v]) => <Card key={k} className="panel-tone"><dt className="muted text-xs">{k}</dt><dd className="stat-value mt-1 text-4xl text-[var(--tone,var(--accent))]">{v}</dd></Card>)}</dl>
-      <Card><h2 className="mb-2 font-medium">{t("sleep.stages")}</h2><Chart option={option} height={240} ariaLabel={t("sleep.stages")} /></Card>
+      <Card><h2 className="mb-2 font-medium">{t("sleep.stages")}</h2><SleepHypnogram segments={n.segments} timeZone={user?.timezone} names={names} label={t("sleep.stages")} /></Card>
     </div>
   );
 }

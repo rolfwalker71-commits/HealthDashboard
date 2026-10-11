@@ -4,6 +4,8 @@ import { defineConfig } from "vitest/config";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  // Zeitpunkt des Builds: zeigt in den Einstellungen, welche Version im Browser läuft (Service-Worker-Cache).
+  define: { __APP_BUILD__: JSON.stringify(new Date().toISOString()) },
   plugins: [
     react(),
     tailwindcss(),

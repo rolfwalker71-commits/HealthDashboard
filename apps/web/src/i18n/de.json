@@ -156,7 +156,8 @@
     "offlineTitle": "Offline-Speicher",
     "offlineHelp": "Standardmässig speichert dieser Browser keine Gesundheitsdaten. Wenn du es aktivierst, werden nur bereits geladene Dashboard-Zeitreihen (aggregierte Werte) lokal gespeichert, damit sie offline sichtbar bleiben.",
     "offlineToggle": "Dashboard-Daten offline verfügbar halten",
-    "privacyNote": "Beim Abmelden wird der lokale Speicher vollständig gelöscht. Es werden nie Rohdaten oder GPS-Routen lokal gespeichert."
+    "privacyNote": "Beim Abmelden wird der lokale Speicher vollständig gelöscht. Es werden nie Rohdaten oder GPS-Routen lokal gespeichert.",
+    "build": "Web-App gebaut am {{at}}"
   },
   "sync": {
     "total": "Messwerte gesamt",
@@ -281,7 +282,8 @@
     "night": "Nacht auf",
     "source": "Quelle: {{source}}",
     "stages": "Schlafphasen",
-    "linkHint": "Nächte, Phasen, Regelmässigkeit"
+    "linkHint": "Nächte, Phasen, Regelmässigkeit",
+    "noStages": "Für diese Nacht liegen keine Schlafphasen vor."
   },
   "analysis": {
     "series": "Messreihen",

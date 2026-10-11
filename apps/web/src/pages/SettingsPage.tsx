@@ -38,6 +38,7 @@ export function SettingsPage() {
       {tab === "sharing" && <SharingPanel />}
       {tab === "ai" && <AiSettingsTab />}
       {tab === "admin" && <div className="space-y-6"><AdminPanel /><AdminAiPanel /></div>}
+      <p className="muted text-xs" data-testid="app-build">{t("settings.build", { at: formatDateTime(__APP_BUILD__, user?.timezone) })}</p>
     </div>
   );
 }

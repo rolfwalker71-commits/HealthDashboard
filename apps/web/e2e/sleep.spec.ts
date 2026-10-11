@@ -1,25 +1,27 @@
 import { expect, test } from "@playwright/test";
 import { mockApi } from "./helpers";
 
-test("Nachtansicht: Schlafphasen werden als Balken gezeichnet (nicht nur die Achsenbeschriftung)", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") errors.push(m.text()); });
+test("Nachtansicht: Schlafphasen werden als Balken gezeichnet, mit Zeilen je Phase und Uhrzeiten", async ({ page }) => {
   await mockApi(page, { authed: true });
   await page.goto("/gesundheit/schlaf/2026-10-09");
   const chart = page.getByRole("img", { name: "Schlafphasen" });
   await expect(chart).toBeVisible();
-  await expect.poll(async () => chart.locator("canvas").count()).toBeGreaterThan(0);
-  // Kernschlaf (#6366f1) und Tiefschlaf (#4338ca) müssen als Pixel vorkommen
-  await expect.poll(async () => page.evaluate(() => {
-    const c = document.querySelector('[aria-label="Schlafphasen"] canvas') as HTMLCanvasElement | null;
-    if (!c) return 0;
-    const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
-    let n = 0;
-    for (let i = 0; i < d.length; i += 4) {
-      const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
-      if ((Math.abs(r - 99) < 6 && Math.abs(g - 102) < 6 && Math.abs(b - 241) < 6) || (Math.abs(r - 67) < 6 && Math.abs(g - 56) < 6 && Math.abs(b - 202) < 6)) n++;
-    }
-    return n;
-  })).toBeGreaterThan(500);
-  expect(errors.filter((e) => /not exists|forget to import/i.test(e))).toEqual([]);
+  await expect(chart.locator("rect[data-stage]")).toHaveCount(2);
+  await expect(chart.locator('rect[data-stage="3"]')).toBeVisible(); // Kernschlaf
+  await expect(chart.locator('rect[data-stage="4"]')).toBeVisible(); // Tiefschlaf
+  const box = await chart.locator('rect[data-stage="3"]').boundingBox();
+  expect(box!.width).toBeGreaterThan(20);
+  await expect(chart.locator("li", { hasText: "Kernschlaf" })).toBeVisible();
+  await expect(chart.locator("title").first()).toHaveText(/Kernschlaf \d\d:\d\d–\d\d:\d\d \(1 h 50 min\)/);
+});
+
+test("Nachtansicht ohne Phasen meldet das, statt eine leere Fläche zu zeigen", async ({ page }) => {
+  await mockApi(page, { authed: true });
+  await page.route("**/api/v1/sleep/nights/2026-10-09", (r) => r.fulfill({
+    status: 200, contentType: "application/json",
+    body: JSON.stringify({ date: "2026-10-09", source: "Uhr", bed_start: null, bed_end: null, sleep_start: null, wake: null, in_bed_s: 0, asleep_s: 0,
+      awake_s: 0, core_s: 0, deep_s: 0, rem_s: 0, unspecified_s: 0, efficiency: null, nap_s: 0, segments: [] }),
+  }));
+  await page.goto("/gesundheit/schlaf/2026-10-09");
+  await expect(page.getByText("Für diese Nacht liegen keine Schlafphasen vor.")).toBeVisible();
 });

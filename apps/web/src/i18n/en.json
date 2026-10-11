@@ -156,7 +156,8 @@
     "offlineTitle": "Offline storage",
     "offlineHelp": "By default this browser stores no health data. If you enable it, only already loaded dashboard series (aggregated values) are saved locally so they stay visible offline.",
     "offlineToggle": "Keep dashboard data available offline",
-    "privacyNote": "Signing out deletes the local storage completely. Raw data and GPS routes are never stored locally."
+    "privacyNote": "Signing out deletes the local storage completely. Raw data and GPS routes are never stored locally.",
+    "build": "Web app built on {{at}}"
   },
   "sync": {
     "total": "Total samples",
@@ -281,7 +282,8 @@
     "night": "Night of",
     "source": "Source: {{source}}",
     "stages": "Sleep stages",
-    "linkHint": "Nights, stages, regularity"
+    "linkHint": "Nights, stages, regularity",
+    "noStages": "There are no sleep stages for this night."
   },
   "analysis": {
     "series": "Series",
