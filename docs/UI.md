@@ -19,6 +19,18 @@ Begrüssung nach Tageszeit, Tagesform als grosses Farbfeld (Farbe folgt dem Wert
 Abklärung, «Das läuft gut» und die Zahl der ausgewerteten Messwerte. Mehr als vier Befunde klappen auf. Mit aktiver KI führt «Mit dem Coach besprechen»
 in den Coach. Ohne ausgewertete Daten entfällt die Karte; sie funktioniert ohne KI-Anbieter.
 
+## Coach: Figur, Grafiken, Sprachausgabe
+
+- **Figur:** Eine animierte SVG-Figur oben im Coach atmet und blinzelt, schaut beim Auswerten nach oben (mit drei Punkten) und bewegt beim Vorlesen den Mund.
+  Die Mundbewegung läuft, solange gesprochen wird; sie ist **keine Lippensynchronisation**. Bei «weniger Bewegung» im Betriebssystem steht sie still.
+- **Grafiken:** Fünf Erklärgrafiken (Tagesform-Tacho, Erholungsbilanz, HRV, Schlafphasen, Belastungszonen) erscheinen in der Antwort, wenn der Coach sie
+  einblendet (`docs/AI.md`, «Erklärgrafiken»). Sie sind mit den eigenen Werten beschriftet, haben eine Textbeschreibung für Screenreader und passen sich dem
+  Dunkelmodus an. Die Schlafphasen zeigen ein Schema, keine Aufzeichnung der Nacht.
+- **Sprachausgabe:** «Vorlesen» je Antwort und «Antworten automatisch vorlesen» (Einstellung im Browser). Die Stimme ist die des Browsers (Web Speech API):
+  kostenlos, **lokal, kein Text verlässt das Gerät**. Gewählt wird bevorzugt eine Schweizer, sonst deutsche (bzw. britische/US-englische) Stimme; Tempo
+  langsam/normal/schnell. Markdown, Marker und Webadressen werden nicht gesprochen, «/min» und «%» ausgeschrieben, lange Texte stückweise gelesen.
+  Auf iOS erlaubt der Browser Sprache erst nach einer Geste; das Absenden der Frage schaltet sie frei. Ohne Sprachausgabe im Browser fehlen die Bedienelemente.
+
 ## Gesundheit
 
 - Jede Messgrösse zeigt Wert, Abweichung und einen kleinen Verlauf mit üblichem Bereich, ohne aufklappen.

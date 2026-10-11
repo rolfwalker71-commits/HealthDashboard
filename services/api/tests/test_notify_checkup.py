@@ -1,13 +1,17 @@
 """Check-up als Mitteilung: gebündelt, einmal am Tag, mit Wartezeit je Befund, ohne Messwerte."""
+import json
 import random
 from datetime import UTC, date, datetime, timedelta
 
+import httpx
 from sqlalchemy import select
 
 from health_api.db import session_maker
+from health_api.models_ai import AiUsage
 from health_api.models_notify import Notification, NotificationEvent
 from health_api.notify import jobs
 
+from .ai_helpers import FakeAi, configure, consent, openai_reply
 from .helpers_reports import HRV, RHR, seed_daily, user_headers
 
 N = "/api/v1/notifications"
@@ -111,3 +115,67 @@ async def test_checkup_is_a_notification_kind(client):
     _, h = await user_headers(client)
     kinds = [k["kind"] for k in (await client.get(f"{N}/settings", headers=h)).json()["kinds"]]
     assert "checkup" in kinds
+
+
+# ---- KI-Bericht (Opt-in) ------------------------------------------------------------------------------------------
+
+async def opt_in(client, h, push=False):
+    r = await client.put(f"{N}/settings", headers=h, json={"kinds": [{"kind": "checkup_report", "enabled": True, "push": push}]})
+    assert r.status_code == 200, r.text
+
+
+async def test_ai_report_is_opt_in_and_off_by_default(client, monkeypatch):
+    u, h = await user_headers(client)
+    kinds = {k["kind"]: k for k in (await client.get(f"{N}/settings", headers=h)).json()["kinds"]}
+    assert kinds["checkup_report"]["enabled"] is False and kinds["checkup"]["enabled"] is True
+    await strain(u.id)
+    fake = FakeAi().install(monkeypatch)
+    assert await jobs.run_checkup(NOW) == 1
+    assert fake.requests == []  # ohne Opt-in kein Aufruf des Anbieters
+    assert len(await notes(client, h)) == 1
+
+
+async def test_ai_report_replaces_template_text_and_sends_only_findings(client, monkeypatch):
+    _, ha = await user_headers(client, "admin@example.com", role="admin")
+    u, h = await user_headers(client, "a@example.com")
+    await configure(client, ha)
+    await consent(client, h)
+    await strain(u.id)
+    await seed_daily(u.id, SPO2, {d: 0.90 for d in span(0, 5)})
+    await opt_in(client, h)
+    fake = FakeAi().push(openai_reply("**Dein Körper** braucht Erholung. [[viz:recovery]]\n- Schlaf zuerst.")).install(monkeypatch)
+    assert await jobs.run_checkup(NOW) == 1
+    sent = json.dumps(fake.body(0), ensure_ascii=False)
+    assert "Sauerstoffsättigung" in sent and "recovery_strain" in sent and "a@example.com" not in sent
+    assert "Swiss Standard German" in sent and len(fake.requests) == 1
+    assert (await notes(client, h)) == []  # kein zusätzlicher fester Text am gleichen Tag
+    report = [x for x in (await client.get(N, headers=h)).json() if x["kind"] == "checkup_report"]
+    assert len(report) == 1
+    body = report[0]["body"]
+    assert body.startswith("Dein Körper braucht Erholung.") and "[[" not in body and "**" not in body
+    assert "Ärztin oder einem Arzt" in body and "keine medizinische Beurteilung" in body  # see_doctor wird ergänzt
+    assert report[0]["data"]["ai"] is True and report[0]["title"] == "Dein Check-up-Bericht"
+    assert await jobs.run_checkup(NOW + timedelta(hours=2)) == 0  # einmal je Tag
+    async with session_maker()() as db:
+        assert [u.purpose for u in await db.scalars(select(AiUsage))] == ["checkup_report"]
+
+
+async def test_ai_report_falls_back_to_template_when_ai_is_unavailable(client, monkeypatch):
+    _, ha = await user_headers(client, "admin@example.com", role="admin")
+    u, h = await user_headers(client, "a@example.com")
+    await strain(u.id)
+    await opt_in(client, h)
+    fake = FakeAi().install(monkeypatch)
+    assert await jobs.run_checkup(NOW.replace(hour=5)) == 0  # zu früh
+    assert await jobs.run_checkup(NOW) == 1  # KI aus: fester Text
+    assert fake.requests == [] and len(await notes(client, h)) == 1
+    # mit Anbieter, aber Fehler: ebenfalls fester Text (neuer Tag)
+    await configure(client, ha)
+    await consent(client, h)
+    FakeAi().push(httpx.Response(500, json={})).install(monkeypatch)
+    async with session_maker()() as db:  # Wartezeit des Befunds zurücksetzen
+        for e in (await db.scalars(select(NotificationEvent).where(NotificationEvent.key.like("checkup:pattern:%")))).all():
+            await db.delete(e)
+        await db.commit()
+    assert await jobs.run_checkup(NOW + timedelta(days=1)) == 1
+    assert len(await notes(client, h)) == 2

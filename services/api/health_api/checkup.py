@@ -312,6 +312,20 @@ def _gaps(series: dict[str, Series], today: date) -> list[dict]:
     return out
 
 
+def localize_checkup(res: dict, lang: str, findings: list[dict] | None = None) -> dict:
+    """Befunde für KI und Coach-Werkzeug: Messwertnamen statt Kürzel, Hilfen als englische Hinweise (die KI formuliert in der Sprache der Person).
+    Die Kennungen (`types`) bleiben erhalten, damit der Coach Reihen gezielt abfragen kann."""
+    out = []
+    for f in (res["findings"] if findings is None else findings):
+        g = dict(f)
+        g["metrics"] = [metric_name(BY_KEY[k].type, lang) for k in f["metrics"] if k in BY_KEY]
+        g["advice"] = [dict(key=k, hint=ADVICE[k]) for k in f["advice"] if k in ADVICE]
+        if f["id"].startswith("gap:") and f["id"].split(":", 1)[1] in BY_KEY:
+            g["evidence"] = {**f["evidence"], "metric": metric_name(BY_KEY[f["id"].split(":", 1)[1]].type, lang)}
+        out.append(g)
+    return {**{k: v for k, v in res.items() if k != "note"}, "findings": out}
+
+
 async def build_checkup(db: AsyncSession, scope: Scope, today: date | None = None) -> dict:
     """Befunde über alle nicht sensiblen Bereiche. Fehlende Daten sind fehlend, nicht null; Bereiche ohne Daten werden nicht bewertet."""
     user = scope.user

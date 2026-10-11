@@ -16,12 +16,13 @@ from .texts import nt
 log = logging.getLogger("health_api.notify")
 
 KINDS = ("sync_problem", "import_error", "report_ready", "goal_progress", "goal_achieved", "trend", "admin_message", "weekly_summary",
-         "checkup")
-PUSH_URL = {"weekly_summary": "/", "checkup": "/", "report_ready": "/berichte", "goal_progress": "/ziele", "goal_achieved": "/ziele"}
+         "checkup", "checkup_report")
+OPT_IN = {"checkup_report"}  # ohne ausdrückliche Wahl aus (kostet KI-Aufrufe und sendet Auszüge an den Anbieter)
+PUSH_URL = {"weekly_summary": "/", "checkup": "/", "checkup_report": "/", "report_ready": "/berichte", "goal_progress": "/ziele", "goal_achieved": "/ziele"}
 
 
 async def load_settings(db: AsyncSession, user_id) -> dict[str, dict[str, bool]]:
-    out = {k: dict(enabled=True, push=True) for k in KINDS}
+    out = {k: dict(enabled=k not in OPT_IN, push=True) for k in KINDS}
     for r in await db.scalars(select(NotificationSetting).where(NotificationSetting.user_id == user_id)):
         if r.kind in out:
             out[r.kind] = dict(enabled=r.enabled, push=r.push)

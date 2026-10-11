@@ -11,12 +11,13 @@ from datetime import date, datetime, timedelta
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ..checkup import build_checkup, metric_name
+from ..ai.checkup_report import generate_checkup_report
+from ..checkup import build_checkup, localize_checkup, metric_name
 from ..models import User
 from ..models_notify import NotificationEvent
 from ..reporting.fmt import lang_of, tz_of
 from ..sharing import Scope
-from .service import claim, notify
+from .service import claim, load_settings, notify
 from .texts import NOTE_DE, NOTE_EN, T, nt
 
 SEND_FROM_HOUR = 8
@@ -50,6 +51,11 @@ def _item_text(lang: str, f: dict) -> str:
     return nt(lang, key, metrics=names)
 
 
+async def _report_sent(db: AsyncSession, user: User, today: date) -> bool:
+    """Der Tag ist verbraucht (Bericht oder fester Text schon gesendet bzw. Art abgeschaltet): kein zweiter Versand."""
+    return await _last_sent(db, user.id, "checkup:day:") == today
+
+
 async def send_checkup(db: AsyncSession, user: User, now: datetime) -> int:
     local = now.astimezone(tz_of(user))
     if local.hour < SEND_FROM_HOUR:
@@ -71,16 +77,29 @@ async def send_checkup(db: AsyncSession, user: User, now: datetime) -> int:
     if not fresh:
         return 0
     lang = lang_of(user)
-    lines = [nt(lang, "checkup.intro", count=len(fresh))]
-    lines += [f"• {_item_text(lang, f)}" for f in fresh[:MAX_ITEMS]]
-    if len(fresh) > MAX_ITEMS:
-        lines.append(nt(lang, "checkup.more", count=len(fresh) - MAX_ITEMS))
-    if any(f["see_doctor"] for f in fresh):
-        lines.append(nt(lang, "checkup.doctor"))
-    lines.append(NOTE_DE if lang == "de" else NOTE_EN)
-    n = await notify(db, user, "checkup", nt(lang, "checkup.title"), "\n".join(lines),
-                     data=dict(ids=[f["id"] for f in fresh], max_severity=fresh[0]["severity"]),
-                     dedupe_key=f"checkup:day:{today.isoformat()}")
+    data = dict(ids=[f["id"] for f in fresh], max_severity=fresh[0]["severity"])
+    day_key = f"checkup:day:{today.isoformat()}"
+    n = None
+    if (await load_settings(db, user.id))["checkup_report"]["enabled"]:
+        positives = [f for f in result["findings"] if f["severity"] == "positive"][:2]
+        payload = localize_checkup(result, lang, fresh + positives)
+        payload.pop("coverage", None)
+        text = await generate_checkup_report(db, user, payload, lang)
+        if text:
+            if any(f["see_doctor"] for f in fresh) and "arzt" not in text.lower() and "doctor" not in text.lower():
+                text += "\n\n" + nt(lang, "checkup.doctor")
+            note = NOTE_DE if lang == "de" else NOTE_EN
+            n = await notify(db, user, "checkup_report", nt(lang, "checkup_report.title"), f"{text}\n\n{note}",
+                             data={**data, "ai": True}, dedupe_key=day_key)
+    if n is None and not await _report_sent(db, user, today):
+        lines = [nt(lang, "checkup.intro", count=len(fresh))]
+        lines += [f"• {_item_text(lang, f)}" for f in fresh[:MAX_ITEMS]]
+        if len(fresh) > MAX_ITEMS:
+            lines.append(nt(lang, "checkup.more", count=len(fresh) - MAX_ITEMS))
+        if any(f["see_doctor"] for f in fresh):
+            lines.append(nt(lang, "checkup.doctor"))
+        lines.append(NOTE_DE if lang == "de" else NOTE_EN)
+        n = await notify(db, user, "checkup", nt(lang, "checkup.title"), "\n".join(lines), data=data, dedupe_key=day_key)
     if n is None:  # Art abgeschaltet oder heute schon gemeldet: Befunde bleiben «neu»
         return 0
     for f in fresh:

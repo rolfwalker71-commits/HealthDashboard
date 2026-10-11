@@ -5,11 +5,13 @@
   "notifications": {
     "kind": {
       "weekly_summary": "Weekly recap",
-      "checkup": "Check-up"
+      "checkup": "Check-up",
+      "checkup_report": "AI check-up report"
     },
     "kindHint": {
       "weekly_summary": "Mondays from 07:00: summary of the last week (once a week).",
-      "checkup": "Daily from 08:00 when the check-up finds new findings (no health values in the push text)."
+      "checkup": "Daily from 08:00 when the check-up finds new findings (no health values in the push text).",
+      "checkup_report": "Opt-in: instead of bullet points the AI writes the check-up as a short personal report. Needs your AI consent; excerpts of the findings (no raw data) go to the AI provider."
     }
   },
   "form": {

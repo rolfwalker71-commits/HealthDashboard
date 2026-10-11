@@ -1,10 +1,12 @@
-import { Loader2, Send } from "lucide-react";
+import { Loader2, Send, Square, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button, ErrorBox, Select } from "../ui";
+import { CoachAvatar, type AvatarState } from "../coach/CoachAvatar";
 import { currentLang } from "../../i18n";
 import { ApiError } from "../../lib/api";
+import { RATES, useSpeech, useSpeechPrefs } from "../../lib/speech";
 import { useAuth } from "../../lib/auth";
 import { formatDateTime } from "../../lib/format";
 import { aiKeys, useConversation, useSendMessage, type AiContext, type AiMessage, type AiPersona, type AiStatus } from "./api";
@@ -12,7 +14,10 @@ import { EXAMPLE_KEYS } from "./logic";
 import { Markdown } from "./Markdown";
 import { ToolTrace } from "./ToolTrace";
 
-function Bubble({ m, tz, coach }: { m: AiMessage; tz?: string; coach?: boolean }) {
+function Bubble({ m, tz, coach, speech }: {
+  m: AiMessage; tz?: string; coach?: boolean;
+  speech?: { supported: boolean; activeId: string | null; speak: (text: string, id: string) => void; stop: () => void };
+}) {
   const { t } = useTranslation();
   const mine = m.role === "user";
   return (
@@ -22,6 +27,17 @@ function Bubble({ m, tz, coach }: { m: AiMessage; tz?: string; coach?: boolean }
         <span className="sr-only">{mine ? t("ai.chat.you") : t(coach ? "coach.name" : "ai.chat.assistant")}: </span>
         {mine ? <p className="whitespace-pre-line break-words text-sm">{m.content}</p> : <Markdown text={m.content} />}
         {!mine && m.tool_calls && <ToolTrace calls={m.tool_calls} />}
+        {!mine && speech?.supported && m.id !== "pending" && (
+          speech.activeId === m.id ? (
+            <button type="button" onClick={speech.stop} className="hover-bg mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold">
+              <Square className="size-3.5" aria-hidden />{t("coach.speech.stop")}
+            </button>
+          ) : (
+            <button type="button" onClick={() => speech.speak(m.content, m.id)} className="hover-bg mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold">
+              <Volume2 className="size-3.5" aria-hidden />{t("coach.speech.read")}
+            </button>
+          )
+        )}
         {m.created_at && <p className={`mt-1 text-[11px] ${mine ? "opacity-70" : "muted"}`}>{formatDateTime(m.created_at, tz)}</p>}
       </div>
     </li>
@@ -51,6 +67,8 @@ export function Chat({ status, conversationId, onSelect, persona = "assistant", 
   const [modelId, setModelId] = useState<string>(status.default_model_id ?? status.models[0]?.id ?? "");
   const [pending, setPending] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
+  const prefs = useSpeechPrefs();
+  const speech = useSpeech(currentLang(), prefs.rate);
   const sentNonce = useRef<number | null>(null);
   const messages = detail.data?.messages ?? [];
   const coach = persona === "coach";
@@ -67,8 +85,14 @@ export function Chat({ status, conversationId, onSelect, persona = "assistant", 
     if (!c || send.isPending) return;
     setPending(c);
     setText("");
+    speech.stop();
+    if (coach && prefs.auto) speech.unlock(); // iOS: Sprache braucht eine Geste, das Absenden ist sie
     send.mutate({ conversationId, content: c, modelId: modelId || null, lang: currentLang(), persona, context }, {
-      onSuccess: (r) => { setPending(null); if (!conversationId) onSelect(r.conversationId); },
+      onSuccess: (r) => {
+        setPending(null);
+        if (!conversationId) onSelect(r.conversationId);
+        if (coach && prefs.auto) speech.speak(r.assistant_message.content, r.assistant_message.id);
+      },
       onError: (e) => {
         setPending(null);
         setText(c); // Eingabe nicht verlieren
@@ -90,12 +114,39 @@ export function Chat({ status, conversationId, onSelect, persona = "assistant", 
   };
   const empty = !messages.length && !pending;
   const startList = starters ?? EXAMPLE_KEYS.map((k) => t(`ai.examples.${k}`));
+  const avatar: AvatarState = send.isPending ? "thinking" : speech.speaking ? "speaking" : "idle";
 
   return (
     <div className={`flex flex-col gap-3 ${panel ? "min-h-full" : "min-h-[60vh]"}`}>
       <p className="rounded-2xl px-3.5 py-2.5 text-xs" style={{ background: "color-mix(in srgb, var(--warn) 14%, var(--surface))", color: "var(--text)" }}>
         <strong>{t("ai.noDiagnosis")}</strong> {t("ai.disclaimer")}
       </p>
+      {coach && (
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl p-3" style={{ background: "var(--surface-2)" }}>
+          <CoachAvatar state={avatar} />
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <p role="status" className="text-sm font-semibold">{t(`coach.avatar.${avatar}`)}</p>
+            {speech.supported ? (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <label className="flex min-h-9 items-center gap-2 text-xs">
+                  <input type="checkbox" checked={prefs.auto} onChange={(e) => { prefs.setAuto(e.target.checked); if (!e.target.checked) speech.stop(); }}
+                    className="size-4 accent-[var(--accent)]" />{t("coach.speech.auto")}
+                </label>
+                <label className="flex min-h-9 items-center gap-2 text-xs">
+                  {t("coach.speech.rate")}
+                  <select value={prefs.rate} onChange={(e) => prefs.setRate(Number(e.target.value))} className="rounded-lg border bg-[var(--surface)] px-2 py-1 text-xs"
+                    style={{ borderColor: "var(--border)" }}>
+                    {RATES.map((r, i) => <option key={r} value={r}>{t(`coach.speech.${["slow", "normal", "fast"][i]}`)}</option>)}
+                  </select>
+                </label>
+              </div>
+            ) : <p className="muted text-xs">{t("coach.speech.unsupported")}</p>}
+          </div>
+          {speech.speaking && (
+            <Button type="button" variant="secondary" onClick={speech.stop}><Square className="size-4" aria-hidden />{t("coach.speech.stop")}</Button>
+          )}
+        </div>
+      )}
       <div className="min-h-0 flex-1 space-y-3">
         {detail.isError && <ErrorBox error={detail.error} />}
         {empty && !(conversationId && detail.isPending) && (
@@ -114,7 +165,7 @@ export function Chat({ status, conversationId, onSelect, persona = "assistant", 
           </div>
         )}
         <ol role="log" aria-live="polite" aria-label={t("ai.chat.log")} className="space-y-3">
-          {messages.map((m) => <Bubble key={m.id} m={m} tz={user?.timezone} coach={coach} />)}
+          {messages.map((m) => <Bubble key={m.id} m={m} tz={user?.timezone} coach={coach} speech={speech} />)}
           {pending && <Bubble m={{ id: "pending", role: "user", content: pending, tool_calls: null, created_at: "" }} coach={coach} />}
         </ol>
         {send.isPending && (

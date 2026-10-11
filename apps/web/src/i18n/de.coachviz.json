@@ -1,0 +1,61 @@
+{
+  "coach": {
+    "avatar": {
+      "idle": "Coach bereit",
+      "thinking": "Coach wertet aus",
+      "speaking": "Coach spricht"
+    },
+    "speech": {
+      "read": "Vorlesen",
+      "stop": "Stopp",
+      "auto": "Antworten automatisch vorlesen",
+      "rate": "Sprechtempo",
+      "slow": "langsam",
+      "normal": "normal",
+      "fast": "schnell",
+      "unsupported": "Dein Browser hat keine Sprachausgabe.",
+      "hint": "Die Stimme kommt aus deinem Browser; es wird nichts an einen Dienst gesendet."
+    },
+    "viz": {
+      "nodata": "Dafür fehlen noch Daten.",
+      "better": "besser",
+      "worse": "schlechter",
+      "usual": "wie üblich",
+      "form": {
+        "title": "Deine Tagesform",
+        "caption": "Die Nadel zeigt, wie dein Tag im Vergleich zu deinem eigenen Durchschnitt der letzten 28 Tage aussieht: 50 heisst wie üblich. Es ist eine statistische Orientierung, keine medizinische Beurteilung."
+      },
+      "recovery": {
+        "title": "Erholungsbilanz",
+        "caption": "Balken nach rechts sind besser als dein Normalbereich, nach links schlechter. Beim Ruhepuls zählt ein tieferer Wert als besser."
+      },
+      "hrv": {
+        "title": "Was die HRV bedeutet",
+        "aria": "Zwei Herzschlagreihen: erholt mit schwankenden Abständen, belastet mit gleichmässigen Abständen.",
+        "relaxed": "Erholt: Die Abstände schwanken stärker",
+        "strained": "Belastet: Die Abstände sind gleichmässig",
+        "caption": "Die HRV misst, wie stark die Abstände zwischen zwei Herzschlägen schwanken (in Millisekunden). Mehr Schwankung heisst meist, dass dein Körper gut erholt ist. Wichtig ist der Vergleich mit deinem eigenen Wert, nicht mit dem anderer.",
+        "mine": "Dein Wert: {{value}} ms, üblich {{baseline}} ms"
+      },
+      "sleep": {
+        "title": "Schlafphasen einer Nacht",
+        "aria": "Schema einer Nacht mit Wach-, REM-, Kern- und Tiefschlafphasen in mehreren Zyklen.",
+        "stage": {
+          "wake": "Wach",
+          "rem": "REM",
+          "core": "Kern",
+          "deep": "Tief"
+        },
+        "start": "Einschlafen",
+        "end": "Aufwachen",
+        "caption": "Eine Nacht besteht aus mehreren Zyklen von rund 90 Minuten. Tiefschlaf kommt vor allem in der ersten Nachthälfte, REM-Schlaf eher gegen Morgen. Das Bild ist ein Schema und keine Aufzeichnung deiner Nacht.",
+        "mine": "Dein Schnitt der letzten 14 Tage: Schlaf {{asleep}} h, tief {{deep}} h, REM {{rem}} h"
+      },
+      "load": {
+        "title": "Trainingsbelastung",
+        "caption": "Verhältnis der letzten 7 Tage zu deinem Wochenschnitt der letzten 28 Tage. Zwischen 0,8 und 1,3 passt die Belastung zu dem, was dein Körper gewohnt ist. Grobe Schätzung aus Dauer und Puls.",
+        "mine": "Letzte 7 Tage: {{acute}}, Ø pro Woche: {{chronic}}"
+      }
+    }
+  }
+}

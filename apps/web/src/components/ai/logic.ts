@@ -42,20 +42,31 @@ export const toolStatusKey = (call: ToolTraceEntry): "ok" | "notReleased" | "fai
   call.ok ? "ok" : call.code === "not_released" ? "notReleased" : "failed";
 
 /** Sehr kleiner, sicherer Markdown-Teil: Absätze, Listen, **fett**. Kein HTML. */
-export type Block = { kind: "p"; text: string } | { kind: "ul"; items: string[] } | { kind: "ol"; items: string[] };
+export type Block = { kind: "p"; text: string } | { kind: "ul"; items: string[] } | { kind: "ol"; items: string[] } | { kind: "viz"; id: string };
+/** Erklärgrafiken, die der Coach mit [[viz:<id>]] einblenden darf (Liste wie in `components/coach/visuals/Viz.tsx`). */
+const VIZ_MARKERS = ["form", "recovery", "hrv", "sleep", "load"];
+export const MAX_VIZ = 2;
 export function parseBlocks(src: string): Block[] {
   const blocks: Block[] = [];
   let para: string | null = null;
   let list: { kind: "ul" | "ol"; items: string[] } | null = null;
+  const pending: string[] = [];
+  const seen = new Set<string>();
   const flush = () => {
     if (para !== null) blocks.push({ kind: "p", text: para });
     if (list) blocks.push(list);
     para = null; list = null;
   };
+  const emitViz = () => { for (const id of pending.splice(0)) blocks.push({ kind: "viz", id }); };
   for (const raw of src.replace(/\r/g, "").split("\n")) {
-    const line = raw.trimEnd();
+    // Marker herauslösen: bekannte Kennungen (höchstens MAX_VIZ, je einmal) werden Grafiken, alles andere verschwindet.
+    const line = raw.replace(/\[\[viz:([A-Za-z0-9_-]{1,24})\]\]/g, (_m, id: string) => {
+      if (VIZ_MARKERS.includes(id) && !seen.has(id) && seen.size < MAX_VIZ) { seen.add(id); pending.push(id); }
+      return "";
+    }).replace(/\[\[[^\]]*\]\]/g, "").trimEnd();
+    if (raw.trim() && !line.trim()) { flush(); emitViz(); continue; }
     const ul = /^\s*[-*•]\s+(.*)$/.exec(line), ol = /^\s*\d+[.)]\s+(.*)$/.exec(line);
-    if (!line.trim()) { flush(); continue; }
+    if (!line.trim()) { flush(); emitViz(); continue; }
     const m = ul ?? ol;
     if (m) {
       const kind = ul ? "ul" : "ol";
@@ -65,6 +76,7 @@ export function parseBlocks(src: string): Block[] {
     else { flush(); para = line.trim(); }
   }
   flush();
+  emitViz();
   return blocks;
 }
 

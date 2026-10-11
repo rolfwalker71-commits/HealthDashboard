@@ -31,9 +31,11 @@ Nicht getestet: echte KI-Anbieter, Web Push auf einem echten iPhone, Apple Karte
 - **Check-up:** `GET /insights/checkup` wertet 26 nicht sensible Messwerte und die Trainingsbelastung bereichsübergreifend aus (Entwicklungen, Richtwerte, Muster wie «Erholungslücke», Ereignisse, Datenlücken) mit Schweregrad, Belegen und Hilfestellungen. Regelbasiert, ohne KI-Anbieter. Doku: `docs/INSIGHTS.md`, Entscheidung 43.
 - **Coach:** neues Werkzeug `get_health_checkup`, Prompt für den proaktiven Check-up («Wie geht es mir?»); Dashboard-Karte «Check-up» mit Sprung in den Coach.
 - **Mitteilung:** Art `checkup` (Worker stündlich, ab 08:00 Ortszeit, gebündelt, einmal je Tag, Wartezeit je Befund, ohne Messwerte). Der Text ist ein fester Baustein, kein KI-Text. Doku: `docs/REPORTS_NOTIFICATIONS.md`, Entscheidung 44.
-- **Geprüft:** 251 Backend-Tests (6 übersprungen), Ruff; 98 Web-Unit-Tests, 100 E2E-Läufe (SQLite, Playwright).
-- **Nicht geprüft:** Qualität der Coach-Antworten mit echtem KI-Anbieter; Richtwerte und Hilfetexte durch eine Fachperson; Web Push des Check-ups auf einem echten Gerät.
-- **Nicht umgesetzt:** von der KI geschriebener Check-up-Bericht (Planung), Erklärgrafiken und Sprachausgabe im Coach.
+- **Geprüft:** 254 Backend-Tests (6 übersprungen), Ruff; 105 Web-Unit-Tests, 104 E2E-Läufe (SQLite, Playwright); Grafiken per Screenshot gesichtet.
+- **Nicht geprüft:** Qualität der Coach-Antworten und des KI-Berichts mit echtem KI-Anbieter; ob der Coach die Marker sinnvoll setzt; Richtwerte und Hilfetexte durch eine Fachperson; Web Push des Check-ups auf einem echten Gerät; echte Browser-Stimmen (Tests nutzen eine Attrappe), iOS-Safari-Verhalten der Sprachausgabe.
+- **KI-Bericht:** Art `checkup_report` (Opt-in) lässt die KI den Check-up als kurzen persönlichen Bericht formulieren, mit festem Text als Rückfall. Doku: `docs/AI.md`, Entscheidung 45.
+- **Coach:** fünf Erklärgrafiken per Marker (Entscheidung 46), animierte Figur und Vorlesen über die Browser-Stimme (Entscheidung 47). Doku: `docs/UI.md`.
+- **Nicht umgesetzt:** Cloud-Stimme, Lippensynchronisation, Eingabe per Sprache.
 
 ## Phase 3 – Web-PWA (abgeschlossen)
 

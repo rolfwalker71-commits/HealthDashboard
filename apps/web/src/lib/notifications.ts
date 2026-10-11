@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 
-export const NOTIFICATION_KINDS = ["sync_problem", "import_error", "report_ready", "goal_progress", "goal_achieved", "trend", "admin_message", "weekly_summary", "checkup"] as const;
+export const NOTIFICATION_KINDS = ["sync_problem", "import_error", "report_ready", "goal_progress", "goal_achieved", "trend", "admin_message", "weekly_summary", "checkup", "checkup_report"] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
 export interface AppNotification {
@@ -36,7 +36,8 @@ export function notificationLink(n: Pick<AppNotification, "kind" | "data">): str
     case "sync_problem":
     case "import_error": return "/einstellungen";
     case "weekly_summary":
-    case "checkup": return "/";
+    case "checkup":
+    case "checkup_report": return "/";
     default: return null;
   }
 }

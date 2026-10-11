@@ -18,9 +18,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..aggregate import user_tz
 from ..catalog import load_catalog, types_by_id
-from ..checkup import ADVICE as CHECKUP_ADVICE
-from ..checkup import BY_KEY, build_checkup
 from ..checkup import METRICS as CHECKUP_METRICS
+from ..checkup import build_checkup, localize_checkup
 from ..insights import FORM_COMPONENTS, _monday, daily_form, training_load, trend_signals, weekly_summary
 from ..models import ActivitySummary, HealthSample, User, Workout, as_utc
 from ..notify.watch import TREND_METRICS
@@ -535,13 +534,7 @@ async def get_daily_form(ctx: ToolContext, a: dict) -> dict:
 
 async def get_health_checkup(ctx: ToolContext, a: dict) -> dict:
     _require_released(ctx, [m.type for m in CHECKUP_METRICS])
-    res = await build_checkup(ctx.db, _own_scope(ctx), ctx.today_local())
-    for f in res["findings"]:
-        f["metrics"] = [name_of(BY_KEY[k].type, ctx.lang) for k in f["metrics"] if k in BY_KEY]
-        f["advice"] = [dict(key=k, hint=CHECKUP_ADVICE[k]) for k in f["advice"] if k in CHECKUP_ADVICE]
-        if f["id"].startswith("gap:"):
-            f["evidence"]["metric"] = name_of(BY_KEY[f["id"].split(":", 1)[1]].type, ctx.lang)
-    res.pop("note", None)
+    res = localize_checkup(await build_checkup(ctx.db, _own_scope(ctx), ctx.today_local()), ctx.lang)
     return dict(
         **res,
         explanation="findings are sorted by severity (attention > notice > info > positive). kind trend_* compares the last days "

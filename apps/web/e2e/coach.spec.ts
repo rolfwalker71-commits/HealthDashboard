@@ -55,3 +55,73 @@ test("Coach ohne eingerichtete KI erklärt, warum er nicht antwortet", async ({ 
   await page.getByRole("button", { name: "Coach öffnen" }).click();
   await expect(page.getByRole("dialog", { name: "Coach" }).getByText("Der Coach ist noch nicht eingerichtet")).toBeVisible();
 });
+
+const REPLY = "Deine Form ist **gut**, der Ruhepuls liegt bei 52 /min.\n[[viz:form]]\n\nBelastung ist ausgewogen. [[viz:load]] [[viz:evil]]";
+
+/** Ersetzt die Browser-Sprachausgabe: merkt sich gesprochene Texte; `__finish()` beendet die laufende Ausgabe. */
+async function fakeSpeech(page: import("@playwright/test").Page) {
+  await page.addInitScript(() => {
+    const w = window as unknown as Record<string, unknown>;
+    w.__spoken = [] as string[];
+    let queue: Array<{ text: string; onstart?: () => void; onend?: () => void }> = [];
+    class U { text: string; lang = ""; rate = 1; volume = 1; voice = null; onstart: (() => void) | null = null; onend: (() => void) | null = null; onerror: (() => void) | null = null;
+      constructor(t: string) { this.text = t; } }
+    w.SpeechSynthesisUtterance = U;
+    const synth = {
+      getVoices: () => [{ lang: "de-CH", name: "Test", localService: true }],
+      addEventListener() {}, removeEventListener() {},
+      cancel() { queue = []; },
+      speak(u: U) {
+        if (u.volume === 0) return; // «Aufwecken» auf iOS
+        (w.__spoken as string[]).push(u.text);
+        queue.push(u as never);
+        if (queue.length === 1) setTimeout(() => u.onstart?.(), 0);
+      },
+    };
+    Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
+    w.__finish = () => { const q = queue; queue = []; q.forEach((u) => u.onend?.()); };
+  });
+}
+
+test("Coach: Erklärgrafiken aus Markern, unbekannte Marker erscheinen nicht", async ({ page }) => {
+  await mockApi(page, { authed: true });
+  await mockInsightsApi(page);
+  await mockAi(page, { enabled: true, general: true, reply: REPLY });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Coach öffnen" }).click();
+  const panel = page.getByRole("dialog", { name: "Coach" });
+  await panel.getByRole("button", { name: "Wie steht es heute um meine Form?" }).click();
+  const form = panel.locator('figure[data-viz="form"]');
+  await expect(form.getByRole("img", { name: /Tagesform: 72 \/ 100, besser als üblich/ })).toBeVisible();
+  await expect(panel.locator('figure[data-viz="load"]').getByRole("img", { name: /Verhältnis: 1\.2, ausgewogen/ })).toBeVisible();
+  await expect(panel.locator("figure")).toHaveCount(2);
+  await expect(panel.getByText(/\[\[/)).toHaveCount(0);
+});
+
+test("Coach: Figur und Vorlesen (Browser-Stimme, ohne Marker und Markdown)", async ({ page }) => {
+  await fakeSpeech(page);
+  await mockApi(page, { authed: true });
+  await mockInsightsApi(page);
+  await mockAi(page, { enabled: true, general: true, reply: REPLY });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Coach öffnen" }).click();
+  const panel = page.getByRole("dialog", { name: "Coach" });
+  await expect(panel.getByRole("img", { name: "Coach bereit" })).toBeVisible();
+  await panel.getByLabel("Antworten automatisch vorlesen").check();
+  await panel.getByRole("button", { name: "Wie steht es heute um meine Form?" }).click();
+  await expect(panel.getByRole("img", { name: "Coach spricht" })).toBeVisible();
+  const spoken = await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken.join(" "));
+  expect(spoken).toContain("Deine Form ist gut, der Ruhepuls liegt bei 52 pro Minute.");
+  expect(spoken).not.toMatch(/\*|\[\[|viz/);
+  await page.evaluate(() => (window as unknown as { __finish: () => void }).__finish());
+  await expect(panel.getByRole("img", { name: "Coach bereit" })).toBeVisible();
+  // einzelne Nachricht erneut vorlesen und mit Stopp abbrechen
+  await panel.getByRole("button", { name: "Vorlesen" }).click();
+  await expect(panel.getByRole("button", { name: "Stopp" }).first()).toBeVisible();
+  await panel.getByRole("button", { name: "Stopp" }).first().click();
+  await expect(panel.getByRole("img", { name: "Coach bereit" })).toBeVisible();
+  // Einstellung bleibt im Browser erhalten
+  await page.reload();
+  await page.getByRole("button", { name: "Coach öffnen" }).click();
+  await expect(page.getByRole("dialog", { name: "Coach" }).getByLabel("Antworten automatisch vorlesen")).toBeChecked();
+});

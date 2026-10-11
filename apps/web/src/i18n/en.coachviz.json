@@ -1,0 +1,61 @@
+{
+  "coach": {
+    "avatar": {
+      "idle": "Coach ready",
+      "thinking": "Coach is analysing",
+      "speaking": "Coach is speaking"
+    },
+    "speech": {
+      "read": "Read aloud",
+      "stop": "Stop",
+      "auto": "Read answers aloud automatically",
+      "rate": "Speaking rate",
+      "slow": "slow",
+      "normal": "normal",
+      "fast": "fast",
+      "unsupported": "Your browser has no speech output.",
+      "hint": "The voice comes from your browser; nothing is sent to a service."
+    },
+    "viz": {
+      "nodata": "There is not enough data for this yet.",
+      "better": "better",
+      "worse": "worse",
+      "usual": "as usual",
+      "form": {
+        "title": "Your daily form",
+        "caption": "The needle shows how your day compares with your own average of the last 28 days: 50 means as usual. It is a statistical orientation, not a medical assessment."
+      },
+      "recovery": {
+        "title": "Recovery balance",
+        "caption": "Bars to the right are better than your normal range, bars to the left worse. For resting heart rate a lower value counts as better."
+      },
+      "hrv": {
+        "title": "What HRV means",
+        "aria": "Two heartbeat strips: rested with varying gaps, strained with even gaps.",
+        "relaxed": "Rested: the gaps vary more",
+        "strained": "Strained: the gaps are even",
+        "caption": "HRV measures how much the gaps between two heartbeats vary (in milliseconds). More variation usually means your body is well recovered. What matters is the comparison with your own value, not with other people's.",
+        "mine": "Your value: {{value}} ms, usual {{baseline}} ms"
+      },
+      "sleep": {
+        "title": "Sleep stages of a night",
+        "aria": "Schematic night with awake, REM, core and deep sleep in several cycles.",
+        "stage": {
+          "wake": "Awake",
+          "rem": "REM",
+          "core": "Core",
+          "deep": "Deep"
+        },
+        "start": "Falling asleep",
+        "end": "Waking up",
+        "caption": "A night has several cycles of about 90 minutes. Deep sleep comes mostly in the first half of the night, REM sleep more towards the morning. The picture is a schematic, not a recording of your night.",
+        "mine": "Your average of the last 14 days: sleep {{asleep}} h, deep {{deep}} h, REM {{rem}} h"
+      },
+      "load": {
+        "title": "Training load",
+        "caption": "Ratio of the last 7 days to your weekly average of the last 28 days. Between 0.8 and 1.3 the load fits what your body is used to. A rough estimate from duration and heart rate.",
+        "mine": "Last 7 days: {{acute}}, average per week: {{chronic}}"
+      }
+    }
+  }
+}

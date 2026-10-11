@@ -21,7 +21,9 @@
   höchstens einmal je Tag und gebündelt (bis 3 Zeilen, Rest als «und n weitere»). Ein Befund gilt als neu, wenn er mit demselben Schweregrad in den
   letzten 7 Tagen («genauer ansehen») bzw. 21 Tagen («beachten») nicht gemeldet wurde; eine Verschärfung meldet sofort. Einzelentwicklungen von
   Ruhepuls, HRV, Gewicht und Schlaf bleiben bei der Art `trend`. Der Text enthält keine Messwerte, der Push nur «Dein Check-up hat neue
-  Auffälligkeiten.». Der Text ist ein fester Baustein, **kein KI-Text**.
+  Auffälligkeiten.». Der Text ist ein fester Baustein.
+- **KI-Bericht** (`checkup_report`, Opt-in, Standard aus): Ist die Art eingeschaltet und die KI nutzbar (`docs/AI.md`), ersetzt ein von der KI formulierter
+  Bericht den festen Text; bei Fehlern gilt der feste Text. Pro Tag entsteht höchstens eine der beiden Mitteilungen.
 
 ## Ziele
 

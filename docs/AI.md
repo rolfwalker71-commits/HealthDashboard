@@ -112,6 +112,12 @@ dosieren), optional eine Rückfrage; kurz (unter etwa 150 Wörtern). **Check-up 
 es hergeben, nennt auch Positives, übersetzt die Hilfestellungen in kleine Schritte und verweist bei `see_doctor` ruhig auf ärztliche Abklärung.
 Die Zahlen stammen aus dem Werkzeug; Bereiche ohne Daten werden als «nicht beurteilbar» genannt, nicht als «in Ordnung».
 
+**Erklärgrafiken:** Der Coach darf je Antwort höchstens zwei Grafiken mit einem Marker auf eigener Zeile einblenden: `[[viz:form]]` (Tacho der
+Tagesform), `[[viz:recovery]]` (Erholungsbilanz), `[[viz:hrv]]` (was die HRV bedeutet), `[[viz:sleep]]` (Schlafphasen mit eigenem Schnitt),
+`[[viz:load]]` (Belastungszonen). Der Marker ist **Daten, keine Anweisung**: Die Weboberfläche zeichnet nur diese fest eingebauten SVG-Grafiken,
+füllt sie selbst mit den eigenen Zahlen (aus Tagesform, Belastung, Schlaf) und entfernt alles andere (unbekannte oder zusätzliche Marker,
+nie HTML). Es werden keine Zahlen vom Modell übernommen.
+
 **Erklärmodus:** Fragt die Person, was ein Messwert oder eine
 Kategorie bedeutet, wird es zuerst allgemeinverständlich in 2–3 Sätzen erklärt und danach der eigene Wert eingeordnet (Werkzeuge,
 keine erfundenen Zahlen).
@@ -129,6 +135,18 @@ Hinweis auf ärztliche Abklärung. Tagesform und Trainingsbelastung sind rein st
   Zustimmung für sensible Daten vorliegt.
 - Bei `persona="assistant"` wird `context` angenommen, aber nicht verwendet.
 - Persona und Kontext werden nicht gespeichert; das Werkzeugprotokoll der Antwort enthält wie bisher nur Namen und Argumente.
+
+## KI-Bericht zum Check-up (Opt-in)
+
+Die Art `checkup_report` (Einstellungen → Benachrichtigungen, **standardmässig aus**) ersetzt die feste Check-up-Mitteilung (`docs/REPORTS_NOTIFICATIONS.md`)
+durch einen von der KI formulierten, kurzen persönlichen Bericht (`health_api/ai/checkup_report.py`, unter 150 Wörter, Zwecke «checkup_report» in der Nutzung).
+
+- An den Anbieter gehen nur die neuen Befunde des Check-ups (Namen, Belegzahlen, Hilfehinweise, bis zu zwei positive Befunde), keine Rohdaten, keine
+  Namen oder E-Mail-Adressen, keine sensiblen Daten (der Check-up liest sie nicht). Voraussetzungen: eingerichteter Anbieter und allgemeine Zustimmung.
+- Fällt die KI aus (kein Modell, keine Zustimmung, Fehler, leere Antwort), kommt der feste Text; es entsteht nie keine Mitteilung wegen der KI.
+- Die Antwort wird als reiner Text gespeichert (Markdown und Grafik-Marker werden entfernt). Fehlt bei einem Befund mit Arzthinweis ein Satz dazu,
+  hängt der Server den festen Hinweis an. Am Ende steht «keine medizinische Beurteilung».
+- Kosten: höchstens ein Aufruf je Person und Tag, und nur, wenn es neue Befunde gibt.
 
 ## Endpunkte
 

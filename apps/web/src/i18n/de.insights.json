@@ -5,11 +5,13 @@
   "notifications": {
     "kind": {
       "weekly_summary": "Wochenrückblick",
-      "checkup": "Check-up"
+      "checkup": "Check-up",
+      "checkup_report": "Check-up-Bericht der KI"
     },
     "kindHint": {
       "weekly_summary": "Montags ab 07:00 Uhr: Zusammenfassung der letzten Woche (einmal pro Woche).",
-      "checkup": "Täglich ab 08:00 Uhr, wenn der Check-up neue Auffälligkeiten findet (ohne Messwerte im Push-Text)."
+      "checkup": "Täglich ab 08:00 Uhr, wenn der Check-up neue Auffälligkeiten findet (ohne Messwerte im Push-Text).",
+      "checkup_report": "Opt-in: Statt der Stichpunkte schreibt die KI den Check-up als kurzen persönlichen Bericht. Braucht deine KI-Zustimmung; Auszüge der Befunde (ohne Rohdaten) gehen an den KI-Anbieter."
     }
   },
   "form": {

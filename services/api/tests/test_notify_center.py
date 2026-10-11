@@ -24,8 +24,9 @@ async def test_settings_default_and_update(client):
     _, h = await user_headers(client)
     s = (await client.get(f"{N}/settings", headers=h)).json()
     kinds = {k["kind"]: k for k in s["kinds"]}
-    assert set(kinds) == {"sync_problem", "import_error", "report_ready", "goal_progress", "goal_achieved", "trend", "admin_message", "weekly_summary", "checkup"}
-    assert all(k["enabled"] for k in kinds.values()) and s["subscriptions"] == 0
+    assert set(kinds) == {"sync_problem", "import_error", "report_ready", "goal_progress", "goal_achieved", "trend", "admin_message", "weekly_summary", "checkup", "checkup_report"}
+    assert all(k["enabled"] for n, k in kinds.items() if n != "checkup_report") and s["subscriptions"] == 0
+    assert kinds["checkup_report"]["enabled"] is False  # KI-Bericht ist Opt-in
     out = (await client.put(f"{N}/settings", headers=h, json={"kinds": [{"kind": "trend", "enabled": False, "push": False}]})).json()
     t = next(k for k in out["kinds"] if k["kind"] == "trend")
     assert t == {"kind": "trend", "enabled": False, "push": False}
