@@ -7,14 +7,17 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ..ai import agent, explain, gateway, service
+from ..ai import agent, explain, gateway, service, voice
 from ..ai.tools import ToolError, period
 from ..ai.tools import ToolContext as _Ctx
 from ..db import get_session
-from ..deps import audit, client_ip, current_user
+from ..deps import audit, client_ip, current_user, get_limiter
 from ..models import User, utcnow
 from ..models_ai import AiConsent, AiConversation, AiMessage
-from ..schemas_ai import ConsentIn, ConversationDetail, ConversationIn, ConversationOut, ExplainIn, MessageIn, MessageOut
+from ..ratelimit import RateLimiter
+from ..schemas_ai import (
+    ConsentIn, ConversationDetail, ConversationIn, ConversationOut, ExplainIn, MessageIn, MessageOut, SpeechIn, VoiceIn,
+)
 
 log = logging.getLogger("health_api.ai")
 router = APIRouter(prefix="/ai", tags=["ai"])
@@ -25,15 +28,17 @@ def _t(user: User, de: str, en: str, lang: str | None = None) -> str:
 
 
 def _consent_out(c: service.ConsentState) -> dict:
-    return dict(general=c.general, sensitive=c.sensitive, version=c.version, text_version=c.text_version)
+    return dict(general=c.general, sensitive=c.sensitive, version=c.version, text_version=c.text_version, cloud_voice=c.cloud_voice)
 
 
 @router.get("/status")
 async def ai_status(user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
     models = await service.active_models(db)
     default = await service.pick_model(db) if models else None
+    vc = await voice.get_config(db)
     return dict(
         enabled=bool(models), consent=_consent_out(await service.get_consent(db, user)),
+        voice=dict(cloud_available=vc.enabled, limit_reached=vc.limit_reached),
         models=[dict(id=str(m.id), name=m.display_name, provider_kind=p.kind) for m, p in models],
         default_model_id=str(default[0].id) if default else None,
     )
@@ -61,10 +66,42 @@ async def grant_consent(body: ConsentIn, request: Request, user: User = Depends(
 async def revoke_consent(request: Request, user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
     row = await db.get(AiConsent, user.id)
     if row is not None and row.revoked_at is None:
-        row.revoked_at, row.sensitive_at = utcnow(), None
+        row.revoked_at, row.sensitive_at, row.cloud_voice_at = utcnow(), None, None
         await audit(db, "ai.consent_revoked", user_id=user.id, ip=client_ip(request))
         await db.commit()
     return _consent_out(await service.get_consent(db, user))
+
+
+@router.put("/voice")
+async def set_cloud_voice(body: VoiceIn, request: Request, user: User = Depends(current_user), db: AsyncSession = Depends(get_session)):
+    """Cloud-Stimme für die eigene Person ein- oder ausschalten (Zustimmung: Coach-Texte gehen an Google)."""
+    if not (await service.get_consent(db, user)).general:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, _t(user, "Für die KI fehlt deine Zustimmung.", "Your consent for the AI is missing."))
+    row = await db.get(AiConsent, user.id)
+    row.cloud_voice_at = utcnow() if body.cloud else None
+    await audit(db, "ai.cloud_voice_on" if body.cloud else "ai.cloud_voice_off", user_id=user.id, ip=client_ip(request))
+    await db.commit()
+    return _consent_out(await service.get_consent(db, user))
+
+
+@router.post("/speech")
+async def speech(body: SpeechIn, user: User = Depends(current_user), db: AsyncSession = Depends(get_session),
+                 limiter: RateLimiter = Depends(get_limiter)):
+    """Spricht einen Text mit der Cloud-Stimme (MP3). Der Browser fällt bei jedem Fehler auf die Browser-Stimme zurück."""
+    lang = service.lang_of(user, body.lang)
+    consent = await service.get_consent(db, user)
+    if not consent.general or not consent.cloud_voice:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, _t(user, "Die Cloud-Stimme ist für dich nicht eingeschaltet.",
+                                                           "The cloud voice is not switched on for you.", lang))
+    if not await limiter.hit(f"speech:{user.id}", 90, 60):
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, _t(user, "Zu viele Anfragen. Bitte kurz warten.", "Too many requests. Please wait.", lang))
+    try:
+        audio = await voice.synthesize(db, body.text, lang, body.rate)
+    except voice.VoiceError as e:
+        code = {"not_configured": status.HTTP_409_CONFLICT, "limit_reached": status.HTTP_429_TOO_MANY_REQUESTS,
+                "bad_request": status.HTTP_422_UNPROCESSABLE_CONTENT}.get(e.kind, status.HTTP_502_BAD_GATEWAY)
+        raise HTTPException(code, e.message(lang)) from e
+    return Response(content=audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
 
 
 async def _require_ready(db: AsyncSession, user: User, model_id: uuid.UUID | None, lang: str | None = None):

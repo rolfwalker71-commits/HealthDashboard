@@ -125,3 +125,55 @@ test("Coach: Figur und Vorlesen (Browser-Stimme, ohne Marker und Markdown)", asy
   await page.getByRole("button", { name: "Coach öffnen" }).click();
   await expect(page.getByRole("dialog", { name: "Coach" }).getByLabel("Antworten automatisch vorlesen")).toBeChecked();
 });
+
+/** Ersetzt <audio>-Wiedergabe: merkt sich abgespielte Quellen und beendet jede nach kurzer Zeit. */
+async function fakeAudio(page: import("@playwright/test").Page) {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __played: string[] };
+    w.__played = [];
+    class A {
+      src = ""; onended: (() => void) | null = null; onerror: (() => void) | null = null;
+      play() { w.__played.push(this.src); setTimeout(() => this.onended?.(), 20); return Promise.resolve(); }
+      pause() {}
+    }
+    (window as unknown as { Audio: unknown }).Audio = A;
+  });
+}
+
+test("Coach: Cloud-Stimme mit Zustimmung, Text geht an den Server, Wiedergabe über Audio", async ({ page }) => {
+  await fakeAudio(page);
+  await mockApi(page, { authed: true });
+  await mockInsightsApi(page);
+  const ai = await mockAi(page, { enabled: true, general: true, reply: "Alles **gut**. Mach weiter so.", cloudAvailable: true });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Coach öffnen" }).click();
+  const panel = page.getByRole("dialog", { name: "Coach" });
+  const cloud = panel.getByRole("checkbox", { name: "Natürliche Stimme (Google Cloud)" });
+  await expect(cloud).not.toBeChecked();
+  await cloud.click(); // bleibt bis zur Zustimmung ausgeschaltet
+  await expect(panel.getByText(/an Google Cloud gesendet/)).toBeVisible(); // erst nach Zustimmung eingeschaltet
+  expect(ai.cloudVoice).toBeFalsy();
+  await panel.getByRole("button", { name: "Zustimmen und einschalten" }).click();
+  await expect(cloud).toBeChecked();
+  expect(ai.cloudVoice).toBe(true);
+  await panel.getByRole("button", { name: "Wie steht es heute um meine Form?" }).click();
+  await panel.getByRole("button", { name: "Vorlesen" }).click();
+  await expect.poll(() => ai.speechTexts!.length).toBeGreaterThan(0);
+  expect(ai.speechTexts!.join(" ")).toBe("Alles gut. Mach weiter so.");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __played: string[] }).__played.length)).toBeGreaterThan(0);
+});
+
+test("Coach: Limit der Cloud-Stimme führt zur Browser-Stimme", async ({ page }) => {
+  await fakeSpeech(page);
+  await fakeAudio(page);
+  await mockApi(page, { authed: true });
+  await mockInsightsApi(page);
+  const ai = await mockAi(page, { enabled: true, general: true, reply: "Ruhepuls 52 /min.", cloudAvailable: true, speechStatus: 429 });
+  ai.cloudVoice = true;
+  await page.goto("/");
+  await page.getByRole("button", { name: "Coach öffnen" }).click();
+  const panel = page.getByRole("dialog", { name: "Coach" });
+  await panel.getByRole("button", { name: "Wie steht es heute um meine Form?" }).click();
+  await panel.getByRole("button", { name: "Vorlesen" }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken.join(" "))).toContain("Ruhepuls 52 pro Minute.");
+});

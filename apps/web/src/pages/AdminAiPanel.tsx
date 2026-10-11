@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Card, Empty, ErrorBox, Input, Segmented, Select, Spinner } from "../components/ui";
 import {
-  adminKeys, type AdminAiSettings, type AdminModel, type AdminProvider, type ProviderKind, type RemoteModel, type TestResult, type Usage,
+  adminKeys, type AdminAiSettings, type AdminModel, type AdminVoice, type AdminProvider, type ProviderKind, type RemoteModel, type TestResult, type Usage,
 } from "../components/ai/api";
 import { parsePrice } from "../components/ai/logic";
 import { currentLang } from "../i18n";
@@ -22,6 +22,7 @@ export function AdminAiPanel() {
       <Card className="border-amber-300 text-sm">{t("ai.admin.privacy")}</Card>
       <Providers />
       <Models />
+      <VoicePanel />
       <UsagePanel />
     </section>
   );
@@ -221,6 +222,78 @@ function ModelRow({ m, isDefault, onDefault, onChange }: { m: AdminModel; isDefa
       {invalid && <p role="alert" className="text-xs text-red-700 dark:text-red-300">{t("ai.admin.priceInvalid")}</p>}
       {(patch.isError || del.isError) && <ErrorBox error={patch.error ?? del.error} />}
     </li>
+  );
+}
+
+function VoicePanel() {
+  const { t } = useTranslation();
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: adminKeys.voice, queryFn: () => api<AdminVoice>("/admin/ai/voice") });
+  const [key, setKey] = useState("");
+  const [limit, setLimit] = useState<string | null>(null);
+  const [de, setDe] = useState<string | null>(null);
+  const [en, setEn] = useState<string | null>(null);
+  const done = (v: AdminVoice) => { qc.setQueryData(adminKeys.voice, v); void qc.invalidateQueries({ queryKey: ["ai", "status"] }); setKey(""); setLimit(null); setDe(null); setEn(null); };
+  const save = useMutation({ mutationFn: (body: Record<string, unknown>) => api<AdminVoice>("/admin/ai/voice", { method: "PUT", body }), onSuccess: done });
+  const test = useMutation({
+    mutationFn: () => api<{ ok: boolean; message?: string; message_en?: string }>("/admin/ai/voice/test", { method: "POST" }),
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: adminKeys.voice }); },
+  });
+  if (q.isPending) return <Card><Spinner /></Card>;
+  if (q.isError) return <Card><ErrorBox error={q.error} /></Card>;
+  const v = q.data;
+  const limitValue = limit ?? String(v.monthly_limit);
+  const parsed = Number(limitValue.replace(/[’'\s]/g, ""));
+  const limitOk = limitValue.trim() !== "" && Number.isInteger(parsed) && parsed >= 0;
+  const dirty = key.trim() !== "" || limit !== null || de !== null || en !== null;
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    save.mutate({
+      ...(key.trim() ? { api_key: key.trim() } : {}), ...(limit !== null && limitOk ? { monthly_limit: parsed } : {}),
+      ...(de !== null && de.trim() ? { voice_de: de.trim() } : {}), ...(en !== null && en.trim() ? { voice_en: en.trim() } : {}),
+    });
+  };
+  const failure = test.data && !test.data.ok ? ((currentLang() === "de" ? test.data.message : test.data.message_en) ?? t("ai.admin.voice.testFailed")) : null;
+  return (
+    <Card className="space-y-4" aria-labelledby="admin-voice-h">
+      <h3 id="admin-voice-h" className="font-medium">{t("ai.admin.voice.title")}</h3>
+      <p className="muted text-sm">{t("ai.admin.voice.help")}</p>
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input type="checkbox" className="size-5" checked={v.enabled} disabled={save.isPending || !v.api_key_set}
+          onChange={(e) => save.mutate({ enabled: e.target.checked })} />
+        <span className="font-medium">{t("ai.admin.voice.enabled")}</span>
+      </label>
+      <form onSubmit={submit} className="space-y-3" aria-label={t("ai.admin.voice.title")}>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Input label={t("ai.admin.voice.apiKey")} type="password" value={key} onChange={(e) => setKey(e.target.value)} autoComplete="off"
+            placeholder={v.api_key_set ? t("ai.admin.voice.keySet", { last4: v.api_key_last4 ?? "" }) : ""} />
+          <Input label={t("ai.admin.voice.limit")} inputMode="numeric" value={limitValue} onChange={(e) => setLimit(e.target.value)} aria-invalid={!limitOk} />
+          <Input label={t("ai.admin.voice.voiceDe")} value={de ?? v.voice_de} onChange={(e) => setDe(e.target.value)} autoComplete="off" />
+          <Input label={t("ai.admin.voice.voiceEn")} value={en ?? v.voice_en} onChange={(e) => setEn(e.target.value)} autoComplete="off" />
+        </div>
+        <p className="muted text-xs">{t("ai.admin.voice.note")}</p>
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit" disabled={!dirty || !limitOk || save.isPending}>{t("ai.admin.voice.save")}</Button>
+          <Button type="button" variant="secondary" disabled={!v.api_key_set || test.isPending} onClick={() => test.mutate()}>{t("ai.admin.voice.test")}</Button>
+          {v.api_key_set && (
+            <Button type="button" variant="danger" disabled={save.isPending}
+              onClick={() => { if (window.confirm(t("ai.admin.voice.confirmClear"))) save.mutate({ clear_api_key: true, enabled: false }); }}>
+              {t("ai.admin.voice.clear")}
+            </Button>
+          )}
+        </div>
+      </form>
+      {test.data && (
+        <p role="status" className="text-sm" style={{ color: test.data.ok ? "var(--ok)" : "var(--bad)" }}>
+          {test.data.ok ? t("ai.admin.voice.testOk") : failure}
+        </p>
+      )}
+      {(save.isError || test.isError) && <ErrorBox error={save.error ?? test.error} />}
+      <p className="text-sm tabular-nums">
+        {t("ai.admin.voice.usage", { used: formatNumber(v.used_chars, 0), limit: v.monthly_limit > 0 ? formatNumber(v.monthly_limit, 0) : "∞", calls: formatNumber(v.used_calls, 0), month: v.month })}
+        {v.limit_reached && <strong className="ml-2" style={{ color: "var(--warn)" }}>{t("ai.admin.voice.limitReached")}</strong>}
+      </p>
+    </Card>
   );
 }
 

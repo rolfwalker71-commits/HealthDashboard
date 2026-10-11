@@ -44,6 +44,7 @@ class ConsentState:
     sensitive: bool
     version: str | None
     text_version: str
+    cloud_voice: bool = False
 
 
 async def get_consent(db: AsyncSession, user: User) -> ConsentState:
@@ -51,7 +52,7 @@ async def get_consent(db: AsyncSession, user: User) -> ConsentState:
     row = await db.get(AiConsent, user.id)
     if row is None or row.general_at is None or row.revoked_at is not None or row.version != tv:
         return ConsentState(False, False, row.version if row else None, tv)
-    return ConsentState(True, row.sensitive_at is not None, row.version, tv)
+    return ConsentState(True, row.sensitive_at is not None, row.version, tv, cloud_voice=row.cloud_voice_at is not None)
 
 
 async def active_models(db: AsyncSession) -> list[tuple[AiModel, AiProvider]]:

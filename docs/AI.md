@@ -148,6 +148,25 @@ durch einen von der KI formulierten, kurzen persönlichen Bericht (`health_api/a
   hängt der Server den festen Hinweis an. Am Ende steht «keine medizinische Beurteilung».
 - Kosten: höchstens ein Aufruf je Person und Tag, und nur, wenn es neue Befunde gibt.
 
+## Cloud-Stimme (Opt-in, Google Cloud Text-to-Speech)
+
+Optional für die Sprachausgabe des Coaches (`health_api/ai/voice.py`); ohne Einrichtung gilt die Browser-Stimme.
+
+- **Einrichtung (Administration → KI → Sprachausgabe):** ein Google-API-Schlüssel für die Installation (verschlüsselt wie die KI-Schlüssel, nie angezeigt,
+  Übergabe im Header `X-Goog-Api-Key`, nicht in der Adresse), Schalter, Monatslimit in Zeichen (Standard 900’000, 0 = ohne Limit) und Stimmen
+  (Standard Chirp 3 HD: `de-DE-Chirp3-HD-Aoede`, `en-GB-Chirp3-HD-Aoede`). In Google Cloud muss die «Cloud Text-to-Speech API» aktiviert sein.
+- **Einwilligung je Person:** `PUT /ai/voice {cloud}` (setzt `ai_consents.cloud_voice_at`, braucht die allgemeine KI-Zustimmung). Widerruf der
+  KI-Zustimmung schaltet sie mit aus und wird nicht stillschweigend wieder eingeschaltet.
+- **Weg des Textes:** Browser → `POST /ai/speech {text ≤ 4500 Zeichen, lang, rate}` → dieser Server → Google; Antwort MP3. Nichts wird gespeichert,
+  weder Text noch Audio; der Server führt nur einen Monatszähler (Zeichen, Aufrufe). Logs enthalten weder Text noch Schlüssel. Je Person höchstens
+  90 Anfragen pro Minute.
+- **Kostenbremse und Rückfall:** Über dem Monatslimit antwortet der Server mit 429 und ruft Google nicht auf. Bei jedem Fehler (Limit, 5xx, falscher
+  Schlüssel, Netz) spricht die Oberfläche mit der Browser-Stimme weiter. Der Zähler gilt je UTC-Kalendermonat und nur für erfolgreiche Aufrufe;
+  Googles eigene Abrechnung kann davon abweichen.
+- **Endpunkte:** `GET /ai/status` (`voice.cloud_available`, `voice.limit_reached`, `consent.cloud_voice`), `PUT /ai/voice`, `POST /ai/speech`;
+  Administration: `GET|PUT /admin/ai/voice`, `POST /admin/ai/voice/test`.
+- **Nicht geprüft:** echte Aufrufe an Google (Tests laufen mit simuliertem HTTP-Verkehr), Gültigkeit der voreingestellten Stimmennamen.
+
 ## Endpunkte
 
 Benutzer (`/api/v1/ai`): `GET /status`, `POST|DELETE /consent`, `GET|POST /conversations`, `GET|DELETE /conversations/{id}`,

@@ -7,15 +7,17 @@ export const ADMIN_MODEL = { id: "m1", provider_id: "p1", provider_name: "OpenAI
 
 export interface AiState {
   enabled: boolean; general: boolean; sensitive: boolean; failChat: boolean; reply?: string;
+  cloudAvailable?: boolean; cloudVoice?: boolean; speechStatus?: number; speechTexts?: string[];
   messages: Array<{ id: string; role: string; content: string; tool_calls: unknown; created_at: string }>;
   conversations: Array<{ id: string; title: string; model_id: string; created_at: string; updated_at: string }>;
   providers: (typeof PROVIDER)[]; calls: string[]; bodies: Record<string, unknown>;
 }
 
 /** Zusatz-Routen für die KI. Nach `mockApi` aufrufen, damit sie Vorrang haben. */
-export async function mockAi(page: Page, init: Partial<Pick<AiState, "enabled" | "general" | "sensitive" | "failChat" | "reply">> = {}): Promise<AiState> {
+export async function mockAi(page: Page, init: Partial<Pick<AiState, "enabled" | "general" | "sensitive" | "failChat" | "reply" | "cloudAvailable" | "speechStatus">> = {}): Promise<AiState> {
   const st: AiState = { enabled: true, general: false, sensitive: false, failChat: false, messages: [], conversations: [], providers: [{ ...PROVIDER }], calls: [], bodies: {}, ...init };
-  const consent = () => ({ general: st.general, sensitive: st.sensitive, version: st.general ? "1" : null, text_version: "1" });
+  st.speechTexts = [];
+  const consent = () => ({ general: st.general, sensitive: st.sensitive, version: st.general ? "1" : null, text_version: "1", cloud_voice: !!st.cloudVoice });
   const ok = (route: Route, body: unknown, status = 200) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
 
   await page.route("**/api/v1/ai/**", async (route) => {
@@ -24,7 +26,13 @@ export async function mockAi(page: Page, init: Partial<Pick<AiState, "enabled" |
     st.calls.push(`${req.method()} ${p}`);
     const body = req.postData() ? JSON.parse(req.postData()!) : undefined;
     if (body) st.bodies[`${req.method()} ${p}`] = body;
-    if (p === "/ai/status") return ok(route, { enabled: st.enabled, consent: consent(), models: st.enabled ? [MODEL] : [], default_model_id: st.enabled ? "m1" : null });
+    if (p === "/ai/status") return ok(route, { enabled: st.enabled, consent: consent(), models: st.enabled ? [MODEL] : [], default_model_id: st.enabled ? "m1" : null, voice: { cloud_available: !!st.cloudAvailable, limit_reached: false } });
+    if (p === "/ai/voice" && req.method() === "PUT") { st.cloudVoice = !!body.cloud; return ok(route, consent()); }
+    if (p === "/ai/speech") {
+      st.speechTexts!.push(String(body.text));
+      if (st.speechStatus && st.speechStatus !== 200) return ok(route, { detail: "Das Monatslimit der Cloud-Stimme ist erreicht." }, st.speechStatus);
+      return route.fulfill({ status: 200, contentType: "audio/mpeg", body: Buffer.from("ID3fake") });
+    }
     if (p === "/ai/consent" && req.method() === "POST") { st.general = true; st.sensitive = !!body.sensitive; return ok(route, consent()); }
     if (p === "/ai/consent" && req.method() === "DELETE") { st.general = false; st.sensitive = false; return ok(route, consent()); }
     if (p === "/ai/conversations" && req.method() === "GET") return ok(route, st.conversations);

@@ -49,7 +49,7 @@ async function detail(r: Response): Promise<string> {
   return r.statusText || `HTTP ${r.status}`;
 }
 
-export async function api<T = unknown>(path: string, init: { method?: string; body?: unknown; auth?: boolean } = {}): Promise<T> {
+export async function api<T = unknown>(path: string, init: { method?: string; body?: unknown; auth?: boolean; as?: "json" | "blob" } = {}): Promise<T> {
   const url = (init.method ?? (init.body !== undefined ? "POST" : "GET")) === "GET" ? withOwner(path) : path;
   const doFetch = () => fetch(`/api/v1${url}`, {
     method: init.method ?? (init.body !== undefined ? "POST" : "GET"),
@@ -67,7 +67,8 @@ export async function api<T = unknown>(path: string, init: { method?: string; bo
     else { onSessionLost?.(); throw new ApiError(401, await detail(r)); }
   }
   if (!r.ok) throw new ApiError(r.status, await detail(r));
-  return r.status === 204 ? (undefined as T) : ((await r.json()) as T);
+  if (r.status === 204) return undefined as T;
+  return init.as === "blob" ? ((await r.blob()) as T) : ((await r.json()) as T);
 }
 
 export async function webLogin(email: string, password: string): Promise<void> {

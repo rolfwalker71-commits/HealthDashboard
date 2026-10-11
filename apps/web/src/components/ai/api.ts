@@ -2,9 +2,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../lib/api";
 
-export interface AiConsent { general: boolean; sensitive: boolean; version: string | null; text_version: string }
+export interface AiConsent { general: boolean; sensitive: boolean; version: string | null; text_version: string; cloud_voice?: boolean }
 export interface AiModelInfo { id: string; name: string; provider_kind: ProviderKind }
-export interface AiStatus { enabled: boolean; consent: AiConsent; models: AiModelInfo[]; default_model_id: string | null }
+/** `voice`: Cloud-Stimme ist eingerichtet (cloud_available) bzw. das Monatslimit ist erreicht; die eigene Wahl steht in `consent.cloud_voice`. */
+export interface AiStatus {
+  enabled: boolean; consent: AiConsent; models: AiModelInfo[]; default_model_id: string | null;
+  voice?: { cloud_available: boolean; limit_reached: boolean };
+}
 export type ProviderKind = "openai" | "anthropic" | "ollama";
 /** Coach = freundliche Persona des Assistenten; der Kontext trägt nur Kennungen (Messgrösse, Gruppe, Bildschirm), nie Werte. */
 export type AiPersona = "assistant" | "coach";
@@ -37,6 +41,15 @@ export function useConsentMutations() {
   });
   const revoke = useMutation({ mutationFn: () => api<AiConsent>("/ai/consent", { method: "DELETE" }), onSuccess: refresh });
   return { grant, revoke };
+}
+
+/** Cloud-Stimme für die eigene Person ein- oder ausschalten. */
+export function useCloudVoice() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (cloud: boolean) => api<AiConsent>("/ai/voice", { method: "PUT", body: { cloud } }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: aiKeys.status }),
+  });
 }
 
 export function useSendMessage() {
@@ -72,10 +85,16 @@ export interface UsageRow {
   calls_without_tokens: number; calls_without_price: number;
 }
 export interface Usage { group: string; from: string; to: string; rows: UsageRow[]; totals: Omit<UsageRow, "key" | "label"> }
+export interface AdminVoice {
+  enabled: boolean; available: boolean; api_key_set: boolean; api_key_last4: string | null; monthly_limit: number;
+  used_chars: number; used_calls: number; month: string; voice_de: string; voice_en: string;
+  default_voice_de: string; default_voice_en: string; limit_reached: boolean;
+}
 export interface AdminAiSettings { default_model_id: string | null; consent_text_version: string }
 
 export const adminKeys = {
   providers: ["ai", "admin", "providers"] as const,
   models: ["ai", "admin", "models"] as const,
   settings: ["ai", "admin", "settings"] as const,
+  voice: ["ai", "admin", "voice"] as const,
 };

@@ -9,7 +9,7 @@ import { ApiError } from "../../lib/api";
 import { RATES, useSpeech, useSpeechPrefs } from "../../lib/speech";
 import { useAuth } from "../../lib/auth";
 import { formatDateTime } from "../../lib/format";
-import { aiKeys, useConversation, useSendMessage, type AiContext, type AiMessage, type AiPersona, type AiStatus } from "./api";
+import { aiKeys, useCloudVoice, useConversation, useSendMessage, type AiContext, type AiMessage, type AiPersona, type AiStatus } from "./api";
 import { EXAMPLE_KEYS } from "./logic";
 import { Markdown } from "./Markdown";
 import { ToolTrace } from "./ToolTrace";
@@ -68,7 +68,11 @@ export function Chat({ status, conversationId, onSelect, persona = "assistant", 
   const [pending, setPending] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const prefs = useSpeechPrefs();
-  const speech = useSpeech(currentLang(), prefs.rate);
+  const cloudVoice = useCloudVoice();
+  const [askCloud, setAskCloud] = useState(false);
+  const cloudAvailable = !!status.voice?.cloud_available;
+  const cloudOn = cloudAvailable && !!status.consent.cloud_voice && !status.voice?.limit_reached;
+  const speech = useSpeech(currentLang(), prefs.rate, { cloud: cloudOn, onCloudError: () => void qc.invalidateQueries({ queryKey: aiKeys.status }) });
   const sentNonce = useRef<number | null>(null);
   const messages = detail.data?.messages ?? [];
   const coach = persona === "coach";
@@ -128,6 +132,13 @@ export function Chat({ status, conversationId, onSelect, persona = "assistant", 
             <p role="status" className="text-sm font-semibold">{t(`coach.avatar.${avatar}`)}</p>
             {speech.supported ? (
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                {cloudAvailable && (
+                  <label className="flex min-h-9 items-center gap-2 text-xs">
+                    <input type="checkbox" checked={!!status.consent.cloud_voice} disabled={cloudVoice.isPending}
+                      onChange={(e) => { if (e.target.checked) setAskCloud(true); else { setAskCloud(false); cloudVoice.mutate(false); speech.stop(); } }}
+                      className="size-4 accent-[var(--accent)]" />{t("coach.speech.cloud")}
+                  </label>
+                )}
                 <label className="flex min-h-9 items-center gap-2 text-xs">
                   <input type="checkbox" checked={prefs.auto} onChange={(e) => { prefs.setAuto(e.target.checked); if (!e.target.checked) speech.stop(); }}
                     className="size-4 accent-[var(--accent)]" />{t("coach.speech.auto")}
@@ -141,6 +152,17 @@ export function Chat({ status, conversationId, onSelect, persona = "assistant", 
                 </label>
               </div>
             ) : <p className="muted text-xs">{t("coach.speech.unsupported")}</p>}
+            {askCloud && !status.consent.cloud_voice && (
+              <div className="space-y-2 rounded-xl p-3 text-xs" style={{ background: "var(--surface)" }} role="group" aria-label={t("coach.speech.cloud")}>
+                <p>{t("coach.speech.cloudAsk")}</p>
+                <div className="flex flex-wrap gap-2">
+                  <Button type="button" disabled={cloudVoice.isPending} onClick={() => cloudVoice.mutate(true, { onSuccess: () => setAskCloud(false) })}>{t("coach.speech.cloudOk")}</Button>
+                  <Button type="button" variant="secondary" onClick={() => setAskCloud(false)}>{t("coach.speech.cloudCancel")}</Button>
+                </div>
+              </div>
+            )}
+            {status.consent.cloud_voice && status.voice?.limit_reached && <p className="muted text-xs">{t("coach.speech.cloudLimit")}</p>}
+            {cloudVoice.isError && <ErrorBox error={cloudVoice.error} />}
           </div>
           {speech.speaking && (
             <Button type="button" variant="secondary" onClick={speech.stop}><Square className="size-4" aria-hidden />{t("coach.speech.stop")}</Button>

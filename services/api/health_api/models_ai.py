@@ -99,4 +99,5 @@ class AiConsent(Base):
     general_at: Mapped[datetime | None] = _ts(nullable=True)
     sensitive_at: Mapped[datetime | None] = _ts(nullable=True)
     revoked_at: Mapped[datetime | None] = _ts(nullable=True)
+    cloud_voice_at: Mapped[datetime | None] = _ts(nullable=True)  # Opt-in: Coach-Texte werden von einer Cloud-Stimme gesprochen
     version: Mapped[str] = mapped_column(String(16), default="1")

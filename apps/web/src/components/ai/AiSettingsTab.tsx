@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Button, Card, ErrorBox, Spinner } from "../ui";
 import { Link } from "react-router-dom";
 import { formatNumber } from "../../lib/format";
-import { useAiStatus, useConsentMutations } from "./api";
+import { useAiStatus, useCloudVoice, useConsentMutations } from "./api";
 import { assistantState, providerKinds } from "./logic";
 
 /** Einstellungen → KI: Status, Zustimmung ansehen und widerrufen, sensible Daten getrennt steuern. */
@@ -10,6 +10,7 @@ export function AiSettingsTab() {
   const { t } = useTranslation();
   const status = useAiStatus();
   const { grant, revoke } = useConsentMutations();
+  const cloud = useCloudVoice();
   if (status.isPending) return <Spinner />;
   if (status.isError) return <ErrorBox error={status.error} />;
   const s = status.data;
@@ -42,6 +43,13 @@ export function AiSettingsTab() {
                 onChange={(e) => grant.mutate({ sensitive: e.target.checked })} />
               <span><span className="font-medium">{t("ai.consent.sensitiveLabel")}</span><br /><span className="muted">{t("ai.consent.sensitiveHelp")}</span></span>
             </label>
+            {s.voice?.cloud_available && (
+              <label className="flex min-h-11 items-start gap-3 text-sm">
+                <input type="checkbox" className="mt-0.5 size-5 shrink-0" checked={!!s.consent.cloud_voice} disabled={cloud.isPending}
+                  onChange={(e) => cloud.mutate(e.target.checked)} />
+                <span><span className="font-medium">{t("coach.speech.cloud")}</span><br /><span className="muted">{t("coach.speech.cloudAsk")}</span></span>
+              </label>
+            )}
             <Button variant="danger" disabled={revoke.isPending}
               onClick={() => { if (window.confirm(t("ai.settings.confirmRevoke"))) revoke.mutate(); }}>
               {t("ai.settings.revoke")}
@@ -49,7 +57,7 @@ export function AiSettingsTab() {
             <p className="muted text-xs">{t("ai.settings.revokeNote")}</p>
           </div>
         )}
-        {(grant.isError || revoke.isError) && <ErrorBox error={grant.error ?? revoke.error} />}
+        {(grant.isError || revoke.isError || cloud.isError) && <ErrorBox error={grant.error ?? revoke.error ?? cloud.error} />}
       </Card>
       <Card className="text-sm"><p>{t("ai.disclaimer")}</p></Card>
     </div>

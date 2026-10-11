@@ -8,13 +8,15 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response,
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ..ai import gateway, service
+from ..ai import gateway, service, voice
 from ..ai.crypto import encrypt_secret, last4
 from ..db import get_session
 from ..deps import audit, client_ip, require_admin
 from ..models import User, as_utc
 from ..models_ai import AiModel, AiProvider, AiUsage
-from ..schemas_ai import AiSettingsIn, ImportModelsIn, ModelIn, ModelUpdate, ProviderIn, ProviderUpdate
+from ..schemas_ai import (
+    AiSettingsIn, ImportModelsIn, ModelIn, ModelUpdate, ProviderIn, ProviderUpdate, VoiceSettingsIn,
+)
 
 router = APIRouter(prefix="/admin/ai", tags=["admin-ai"], dependencies=[Depends(require_admin)])
 
@@ -204,6 +206,42 @@ async def update_settings(body: AiSettingsIn, request: Request, admin: User = De
     await audit(db, "ai.settings_updated", user_id=admin.id, ip=client_ip(request), fields=sorted(sent))
     await db.commit()
     return await _settings_out(db)
+
+
+# ---------- Cloud-Stimme ----------
+
+async def _voice_out(db: AsyncSession) -> dict:
+    c = await voice.get_config(db)
+    return dict(enabled=c.switched_on, available=c.enabled, api_key_set=c.key_set, api_key_last4=c.key_last4, monthly_limit=c.limit,
+                used_chars=c.used_chars, used_calls=c.used_calls, month=c.month, voice_de=c.voices["de"], voice_en=c.voices["en"],
+                default_voice_de=voice.DEFAULT_VOICES["de"], default_voice_en=voice.DEFAULT_VOICES["en"], limit_reached=c.limit_reached)
+
+
+@router.get("/voice")
+async def get_voice(db: AsyncSession = Depends(get_session)):
+    return await _voice_out(db)
+
+
+@router.put("/voice")
+async def update_voice(body: VoiceSettingsIn, request: Request, admin: User = Depends(require_admin), db: AsyncSession = Depends(get_session)):
+    sent = body.model_fields_set
+    await voice.save_settings(
+        db, enabled=body.enabled, api_key=body.api_key, clear_api_key=body.clear_api_key, monthly_limit=body.monthly_limit,
+        voices={k: v for k, v in (("de", body.voice_de), ("en", body.voice_en)) if v})
+    await audit(db, "ai.voice_updated", user_id=admin.id, ip=client_ip(request), fields=sorted(sent - {"api_key"}),
+                key_changed="api_key" in sent or body.clear_api_key)
+    await db.commit()
+    return await _voice_out(db)
+
+
+@router.post("/voice/test")
+async def test_voice(db: AsyncSession = Depends(get_session)):
+    """Spricht einen kurzen Satz (zählt zur Monatsmenge) und meldet nur ok oder die Fehlerart."""
+    try:
+        await voice.synthesize(db, "Test", "de")
+    except voice.VoiceError as e:
+        return dict(ok=False, error=e.kind, message=e.message("de"), message_en=e.message("en"))
+    return dict(ok=True)
 
 
 # ---------- Nutzung ----------

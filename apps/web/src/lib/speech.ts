@@ -1,5 +1,6 @@
 // Sprachausgabe des Coaches über die Browser-Stimme (Web Speech API): lokal, kostenlos, kein Text verlässt das Gerät.
 import { useCallback, useEffect, useRef, useState } from "react";
+import { api } from "./api";
 
 const AUTO_KEY = "hd.coach.speak", RATE_KEY = "hd.coach.rate";
 export const RATES = [0.9, 1, 1.15] as const;
@@ -78,35 +79,50 @@ export function useSpeechPrefs() {
   };
 }
 
-/** Liest Text stückweise vor. `activeId` nennt die Nachricht, die gerade gesprochen wird. */
-export function useSpeech(lang: "de" | "en", rate = 1) {
-  const supported = isSpeechSupported();
+const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=";
+const CLOUD_CHUNK = 450;
+
+export interface SpeechOptions {
+  /** Cloud-Stimme nutzen (eigene Zustimmung und eingerichtet). Bei jedem Fehler fällt die Ausgabe auf die Browser-Stimme zurück. */
+  cloud?: boolean;
+  /** Wird bei einem Fehler der Cloud-Stimme gerufen (z. B. Limit erreicht), damit die Oberfläche den Status neu lädt. */
+  onCloudError?: (e: unknown) => void;
+}
+
+/** Liest Text stückweise vor (Browser-Stimme oder Cloud-Stimme). `activeId` nennt die Nachricht, die gerade gesprochen wird. */
+export function useSpeech(lang: "de" | "en", rate = 1, opts: SpeechOptions = {}) {
+  const browser = isSpeechSupported();
+  const cloud = !!opts.cloud;
+  const supported = browser || cloud;
   const [speaking, setSpeaking] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const run = useRef(0);
   const voices = useRef<SpeechSynthesisVoice[]>([]);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const onCloudError = useRef(opts.onCloudError);
+  onCloudError.current = opts.onCloudError;
+
+  const halt = useCallback(() => {
+    run.current++;
+    if (browser) window.speechSynthesis.cancel();
+    const a = audio.current;
+    if (a) { a.onended = null; a.onerror = null; a.pause(); }
+  }, [browser]);
 
   useEffect(() => {
-    if (!supported) return;
+    if (!browser) return;
     const load = () => { voices.current = window.speechSynthesis.getVoices(); };
     load();
     window.speechSynthesis.addEventListener?.("voiceschanged", load);
-    return () => { window.speechSynthesis.removeEventListener?.("voiceschanged", load); run.current++; window.speechSynthesis.cancel(); };
-  }, [supported]);
+    return () => { window.speechSynthesis.removeEventListener?.("voiceschanged", load); };
+  }, [browser]);
+  useEffect(() => halt, [halt]); // beim Verlassen verstummen
 
-  const stop = useCallback(() => {
-    if (!supported) return;
-    run.current++;
-    window.speechSynthesis.cancel();
-    setSpeaking(false); setActiveId(null);
-  }, [supported]);
+  const stop = useCallback(() => { halt(); setSpeaking(false); setActiveId(null); }, [halt]);
 
-  const speak = useCallback((text: string, id: string | null = null) => {
-    if (!supported) return;
-    const chunks = splitForSpeech(cleanForSpeech(text, lang));
+  const speakBrowser = useCallback((chunks: string[], token: number, id: string | null) => {
+    if (!browser || !chunks.length) { if (run.current === token) { setSpeaking(false); setActiveId(null); } return; }
     window.speechSynthesis.cancel();
-    const token = ++run.current;
-    if (!chunks.length) { setSpeaking(false); setActiveId(null); return; }
     const voice = pickVoice(voices.current, lang) as SpeechSynthesisVoice | null;
     const done = () => { if (run.current === token) { setSpeaking(false); setActiveId(null); } };
     chunks.forEach((c, i) => {
@@ -119,15 +135,67 @@ export function useSpeech(lang: "de" | "en", rate = 1) {
       u.onerror = done;
       window.speechSynthesis.speak(u);
     });
-  }, [supported, lang, rate]);
+  }, [browser, lang, rate]);
 
-  /** iOS erlaubt Sprache erst nach einer Geste: beim Absenden einmal «aufwecken», damit die Antwort später sprechen darf. */
-  const unlock = useCallback(() => {
+  const speakCloud = useCallback(async (text: string, token: number, id: string | null) => {
+    const chunks = splitForSpeech(text, CLOUD_CHUNK);
+    const a = audio.current ?? (audio.current = new Audio());
+    const fetchChunk = (k: number) => api<Blob>("/ai/speech", { body: { text: chunks[k], lang, rate }, as: "blob" });
+    setSpeaking(true); setActiveId(id);
+    let next = fetchChunk(0);
+    next.catch(() => undefined); // Fehler werden unten behandelt
+    for (let i = 0; i < chunks.length; i++) {
+      let blob: Blob;
+      try { blob = await next; } catch (e) {
+        if (run.current !== token) return;
+        onCloudError.current?.(e);
+        speakBrowser(chunks.slice(i), token, id); // Rückfall: Rest mit der Browser-Stimme
+        return;
+      }
+      if (run.current !== token) return;
+      if (i + 1 < chunks.length) { next = fetchChunk(i + 1); next.catch(() => undefined); }
+      const url = URL.createObjectURL(blob);
+      try {
+        await new Promise<void>((resolve, reject) => {
+          a.onended = () => resolve();
+          a.onerror = () => reject(new Error("audio"));
+          a.src = url;
+          a.play().catch(reject);
+        });
+      } catch {
+        URL.revokeObjectURL(url);
+        if (run.current !== token) return;
+        speakBrowser(chunks.slice(i), token, id);
+        return;
+      }
+      URL.revokeObjectURL(url);
+      if (run.current !== token) return;
+    }
+    if (run.current === token) { setSpeaking(false); setActiveId(null); }
+  }, [lang, rate, speakBrowser]);
+
+  const speak = useCallback((text: string, id: string | null = null) => {
     if (!supported) return;
-    const u = new SpeechSynthesisUtterance(" ");
-    u.volume = 0;
-    window.speechSynthesis.speak(u);
-  }, [supported]);
+    const clean = cleanForSpeech(text, lang);
+    halt();
+    const token = ++run.current;
+    if (!clean) { setSpeaking(false); setActiveId(null); return; }
+    if (cloud) void speakCloud(clean, token, id);
+    else speakBrowser(splitForSpeech(clean), token, id);
+  }, [supported, cloud, lang, halt, speakCloud, speakBrowser]);
+
+  /** iOS erlaubt Sprache und Ton erst nach einer Geste: beim Absenden einmal «aufwecken», damit die Antwort später sprechen darf. */
+  const unlock = useCallback(() => {
+    if (cloud) {
+      const a = audio.current ?? (audio.current = new Audio());
+      a.src = SILENT_WAV;
+      void a.play().catch(() => undefined);
+    } else if (browser) {
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0;
+      window.speechSynthesis.speak(u);
+    }
+  }, [cloud, browser]);
 
   return { supported, speaking, activeId, speak, stop, unlock };
 }

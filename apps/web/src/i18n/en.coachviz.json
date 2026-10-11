@@ -14,7 +14,12 @@
       "normal": "normal",
       "fast": "fast",
       "unsupported": "Your browser has no speech output.",
-      "hint": "The voice comes from your browser; nothing is sent to a service."
+      "hint": "The voice comes from your browser; nothing is sent to a service.",
+      "cloud": "Natural voice (Google Cloud)",
+      "cloudAsk": "To read aloud, the text of the coach answer is sent to Google Cloud (no names, only the answer text). This is optional and can be switched off at any time; otherwise the browser voice is used.",
+      "cloudOk": "Agree and switch on",
+      "cloudCancel": "Cancel",
+      "cloudLimit": "The monthly limit of the cloud voice is reached; the browser voice is used until next month."
     },
     "viz": {
       "nodata": "There is not enough data for this yet.",
@@ -55,6 +60,29 @@
         "title": "Training load",
         "caption": "Ratio of the last 7 days to your weekly average of the last 28 days. Between 0.8 and 1.3 the load fits what your body is used to. A rough estimate from duration and heart rate.",
         "mine": "Last 7 days: {{acute}}, average per week: {{chronic}}"
+      }
+    }
+  },
+  "ai": {
+    "admin": {
+      "voice": {
+        "title": "Speech output: Google Cloud Text-to-Speech (optional)",
+        "help": "A more natural voice for the coach. One key for the installation; each person switches the cloud voice on individually with their own consent. The answer text goes through this server to Google and nothing is stored. Without setup or on errors the browser voice is used.",
+        "enabled": "Switch the cloud voice on for the installation",
+        "apiKey": "Google API key",
+        "keySet": "Set (…{{last4}}), leave empty to keep",
+        "limit": "Monthly limit in characters (0 = no limit)",
+        "voiceDe": "Voice German",
+        "voiceEn": "Voice English",
+        "note": "The key is stored encrypted and never shown. The 'Cloud Text-to-Speech API' must be enabled in the Google Cloud console. Chirp 3 HD is included in the free tier up to 1 million characters per month (check prices and quota with Google).",
+        "save": "Save",
+        "test": "Test cloud voice",
+        "clear": "Remove key",
+        "confirmClear": "Remove the key and switch the cloud voice off?",
+        "testOk": "Connection works.",
+        "testFailed": "Test failed.",
+        "usage": "This month ({{month}}): {{used}} of {{limit}} characters, {{calls}} calls.",
+        "limitReached": "Limit reached"
       }
     }
   }

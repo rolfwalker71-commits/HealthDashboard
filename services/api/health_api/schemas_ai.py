@@ -1,8 +1,11 @@
 import uuid
 from datetime import date, datetime
+from typing import Literal
 from urllib.parse import urlparse
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from .ai.voice import VOICE_PATTERN
 
 PROVIDER_KIND = "^(openai|anthropic|ollama)$"
 
@@ -89,6 +92,26 @@ class ModelUpdate(BaseModel):
 
 class ImportModelsIn(BaseModel):
     model_ids: list[str] = Field(min_length=1, max_length=200)
+
+
+class VoiceIn(BaseModel):
+    cloud: bool
+
+
+class SpeechIn(BaseModel):
+    text: str = Field(min_length=1, max_length=4500)
+    lang: Literal["de", "en"] | None = None
+    rate: float = Field(default=1.0, ge=0.5, le=1.5)
+
+
+class VoiceSettingsIn(BaseModel):
+    """Nur gesendete Felder werden geändert. `api_key` wird nie zurückgegeben."""
+    enabled: bool | None = None
+    api_key: str | None = Field(default=None, min_length=8, max_length=400)
+    clear_api_key: bool = False
+    monthly_limit: int | None = Field(default=None, ge=0, le=100_000_000)  # 0 = ohne Limit
+    voice_de: str | None = Field(default=None, pattern=VOICE_PATTERN)
+    voice_en: str | None = Field(default=None, pattern=VOICE_PATTERN)
 
 
 class AiSettingsIn(BaseModel):
