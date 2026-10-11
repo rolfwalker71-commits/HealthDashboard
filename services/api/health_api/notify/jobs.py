@@ -10,6 +10,7 @@ from ..db import session_maker
 from ..models import User
 from ..models_notify import Notification, NotificationEvent
 from ..reporting.service import run_scheduled
+from .checkup import send_checkup
 from .goals import evaluate_user_goals
 from .summary import send_weekly_summary
 from .watch import check_sync, check_trends
@@ -51,6 +52,10 @@ async def run_trend_check(now: datetime | None = None) -> int:
 
 async def run_weekly_summary(now: datetime | None = None) -> int:
     return await _per_user(send_weekly_summary, now)
+
+
+async def run_checkup(now: datetime | None = None) -> int:
+    return await _per_user(send_checkup, now)
 
 
 async def run_scheduled_reports(now: datetime | None = None) -> int:

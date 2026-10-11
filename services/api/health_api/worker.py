@@ -52,12 +52,17 @@ async def weekly_summaries(ctx: dict) -> int:
     return await notify_jobs.run_weekly_summary()
 
 
+async def checkups(ctx: dict) -> int:
+    """Check-up als Mitteilung: ab 08:00 Ortszeit, höchstens einmal je Tag und Person."""
+    return await notify_jobs.run_checkup()
+
+
 async def cleanup_notifications(ctx: dict) -> dict[str, int]:
     return await notify_jobs.run_notification_cleanup()
 
 
 class WorkerSettings:
-    functions = [cleanup_expired, scheduled_reports, evaluate_goals, check_sync_problems, check_trends, cleanup_notifications, weekly_summaries]
+    functions = [cleanup_expired, scheduled_reports, evaluate_goals, check_sync_problems, check_trends, cleanup_notifications, weekly_summaries, checkups]
     cron_jobs = [
         cron(cleanup_expired, hour={3}, minute={15}),
         cron(cleanup_notifications, hour={3}, minute={30}),
@@ -66,5 +71,6 @@ class WorkerSettings:
         cron(check_sync_problems, minute={20}),
         cron(check_trends, hour={5}, minute={40}),
         cron(weekly_summaries, minute={25}),
+        cron(checkups, minute={50}),
     ]
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)

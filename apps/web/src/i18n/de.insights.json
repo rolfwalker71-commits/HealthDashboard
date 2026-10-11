@@ -4,10 +4,12 @@
   },
   "notifications": {
     "kind": {
-      "weekly_summary": "Wochenrückblick"
+      "weekly_summary": "Wochenrückblick",
+      "checkup": "Check-up"
     },
     "kindHint": {
-      "weekly_summary": "Montags ab 07:00 Uhr: Zusammenfassung der letzten Woche (einmal pro Woche)."
+      "weekly_summary": "Montags ab 07:00 Uhr: Zusammenfassung der letzten Woche (einmal pro Woche).",
+      "checkup": "Täglich ab 08:00 Uhr, wenn der Check-up neue Auffälligkeiten findet (ohne Messwerte im Push-Text)."
     }
   },
   "form": {

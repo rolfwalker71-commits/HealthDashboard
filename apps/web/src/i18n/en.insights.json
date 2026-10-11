@@ -4,10 +4,12 @@
   },
   "notifications": {
     "kind": {
-      "weekly_summary": "Weekly recap"
+      "weekly_summary": "Weekly recap",
+      "checkup": "Check-up"
     },
     "kindHint": {
-      "weekly_summary": "Mondays from 07:00: summary of the last week (once a week)."
+      "weekly_summary": "Mondays from 07:00: summary of the last week (once a week).",
+      "checkup": "Daily from 08:00 when the check-up finds new findings (no health values in the push text)."
     }
   },
   "form": {

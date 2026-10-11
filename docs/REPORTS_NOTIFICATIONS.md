@@ -11,12 +11,17 @@
 
 ## Benachrichtigungen
 
-- Arten: `sync_problem`, `import_error`, `report_ready`, `goal_progress`, `goal_achieved`, `trend`, `admin_message`. Je Art lassen sich
+- Arten: `sync_problem`, `import_error`, `report_ready`, `goal_progress`, `goal_achieved`, `trend`, `admin_message`, `weekly_summary`, `checkup`. Je Art lassen sich
   «Mitteilung» und «Push» einzeln ausschalten (`/notifications/settings`).
 - Glocke in der Oberfläche mit Zähler (`/notifications/unread-count`), Lesen, Alle lesen, Löschen. Die Administration kann eine
   Mitteilung an alle senden (`POST /admin/notifications`).
 - Worker-Aufgaben: Synchronisationsprüfung (keine Daten seit 48 h), Trendprüfung, Zielauswertung (alle 15 Minuten), Bereinigung alter
   Mitteilungen (täglich 03:30). Doppelte Meldungen verhindert die Tabelle `notification_events`.
+- **Check-up** (`checkup`, Worker `checkups`, stündlich zur Minute 50): meldet neue Auffälligkeiten des Check-ups (`docs/INSIGHTS.md`) ab 08:00 Ortszeit,
+  höchstens einmal je Tag und gebündelt (bis 3 Zeilen, Rest als «und n weitere»). Ein Befund gilt als neu, wenn er mit demselben Schweregrad in den
+  letzten 7 Tagen («genauer ansehen») bzw. 21 Tagen («beachten») nicht gemeldet wurde; eine Verschärfung meldet sofort. Einzelentwicklungen von
+  Ruhepuls, HRV, Gewicht und Schlaf bleiben bei der Art `trend`. Der Text enthält keine Messwerte, der Push nur «Dein Check-up hat neue
+  Auffälligkeiten.». Der Text ist ein fester Baustein, **kein KI-Text**.
 
 ## Ziele
 

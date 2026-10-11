@@ -101,6 +101,12 @@ ADVICE = {  # Schlüssel → englischer Hinweis für den Coach; die Weboberfläc
 }
 
 
+def metric_name(type_id: str, lang: str) -> str:
+    """Anzeigename eines Messwerts in der Sprache der Person (Katalog oder abgeleitete Reihe)."""
+    spec = VIRTUAL.get(type_id) or types_by_id().get(type_id) or {}
+    return (spec.get("name") or {}).get(lang) or type_id
+
+
 def _r(v: float | None, n: int = 1) -> float | None:
     return None if v is None else round(v, n)
 
