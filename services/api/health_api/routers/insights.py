@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ..checkup import build_checkup
 from ..db import get_session
 from ..insights import (
     correlation_scan, daily_form, today_of, training_load, trend_signals, weekly_summary, _monday,
@@ -46,3 +47,9 @@ async def get_weekly_summary(week_start: date | None = Query(default=None), scop
     if ws.weekday() != 0:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "week_start muss ein Montag sein.")
     return await weekly_summary(db, scope, ws)
+
+
+@router.get("/checkup")
+async def get_checkup(scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)):
+    """Check-up über alle nicht sensiblen Bereiche: Befunde mit Schweregrad, Belegen und Hilfestellungen (Schlüssel für feste Texte)."""
+    return await build_checkup(db, scope)

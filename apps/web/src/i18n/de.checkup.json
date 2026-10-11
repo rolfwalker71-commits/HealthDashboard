@@ -1,0 +1,82 @@
+{
+  "checkup": {
+    "title": "Check-up",
+    "subtitle": "Auffälligkeiten und Hilfen über alle deine Bereiche",
+    "askCoach": "Mit dem Coach besprechen",
+    "prompt": "Mach einen Check-up über alle meine Gesundheitsdaten: Was ist auffällig, was läuft gut, und was kann ich konkret tun?",
+    "areas": "Bereiche",
+    "area": {
+      "heart": "Herz",
+      "recovery": "Erholung",
+      "respiratory": "Atmung",
+      "sleep": "Schlaf",
+      "activity": "Bewegung",
+      "training": "Training",
+      "body": "Körper",
+      "mobility": "Mobilität",
+      "hearing": "Gehör",
+      "data": "Daten"
+    },
+    "status": {
+      "ok": "in Ordnung",
+      "notice": "beachten",
+      "attention": "genauer ansehen",
+      "no_data": "keine Daten"
+    },
+    "severity": {
+      "attention": "Genauer ansehen",
+      "notice": "Beachten",
+      "info": "Hinweis",
+      "positive": "Läuft gut"
+    },
+    "none": "Nichts Auffälliges: Die geprüften Bereiche liegen in deinem üblichen Normalbereich.",
+    "positives": "Das läuft gut",
+    "help": "Was helfen kann",
+    "doctor": "Sprich darüber mit einer Ärztin oder einem Arzt, besonders wenn es anhält oder Beschwerden dazukommen.",
+    "showAll": "Alle {{n}} Befunde zeigen",
+    "showLess": "Weniger zeigen",
+    "coverage": "{{n}} von {{total}} Messwerten ausgewertet",
+    "note": "Rein statistische Orientierung am eigenen Normalbereich, keine medizinische Beurteilung.",
+    "trend": "{{metric}}: Ø {{recent}} {{unit}} in den letzten {{days}} Tagen, {{delta}} gegenüber deinem üblichen Wert ({{baseline}} {{unit}}).",
+    "item": {
+      "ref_spo2": "Die Sauerstoffsättigung liegt im Schnitt bei {{value}} {{unit}} (Richtwert ab {{threshold}} {{unit}}). Uhren messen nicht exakt.",
+      "ref_resting_hr": "Der Ruhepuls liegt im Schnitt bei {{value}} {{unit}} und damit über {{threshold}}.",
+      "ref_blood_pressure": "Der Blutdruck lag zuletzt im Schnitt bei {{systolic}}/{{diastolic}} {{unit}} (Richtwert unter {{threshold}}).",
+      "ref_resp_rate": "Die Atemfrequenz im Schlaf liegt im Schnitt bei {{value}} {{unit}} (üblich sind 12 bis 20).",
+      "ref_sleep_short": "Du schläfst im Schnitt {{value}} {{unit}} pro Nacht, unter dem Richtwert von {{threshold}} Stunden.",
+      "ref_steps_low": "Du gehst im Schnitt {{value}} Schritte pro Tag, unter {{threshold}}.",
+      "ref_walking_speed": "Deine Gehgeschwindigkeit liegt im Schnitt bei {{value}} {{unit}} und damit unter {{threshold}}.",
+      "ref_steadiness": "Die Gangsicherheit liegt zuletzt bei {{value}} {{unit}} und gilt damit als niedrig.",
+      "ref_headphone": "Der Pegel über Kopfhörer liegt im Schnitt bei {{value}} {{unit}}, ab {{threshold}} wird es für das Gehör auf Dauer belastend.",
+      "ref_training_load": "Die Trainingsbelastung der letzten 7 Tage ist mit dem {{ratio}}-fachen deines Vierwochenmittels erhöht.",
+      "ref_training_balanced": "Deine Trainingsbelastung ist ausgewogen (Verhältnis {{ratio}}).",
+      "ref_no_rest_day": "In den letzten 7 Tagen hattest du keinen Ruhetag ohne Training.",
+      "ref_sleep_irregular": "Deine Schlafzeiten schwanken stark (Einschlafen ±{{bedtime_sd_min}} min, Aufwachen ±{{wake_sd_min}} min).",
+      "pattern_recovery_strain": "Mehrere Erholungswerte weichen gleichzeitig ab ({{metrics}}). Zusammen deutet das auf eine Erholungslücke oder eine starke Belastung hin, ohne dass sich eine Ursache sagen lässt.",
+      "pattern_fitness_gain": "Mehrere Herz-Werte entwickeln sich günstig ({{metrics}}): Das spricht für eine bessere Fitness.",
+      "event_IrregularHeartRhythm": "Die Uhr hat in den letzten 30 Tagen {{count}}-mal einen unregelmässigen Herzrhythmus gemeldet.",
+      "event_HighHeartRate": "Die Uhr hat in den letzten 30 Tagen {{count}}-mal eine hohe Herzfrequenz in Ruhe gemeldet.",
+      "event_LowHeartRate": "Die Uhr hat in den letzten 30 Tagen {{count}}-mal eine niedrige Herzfrequenz gemeldet.",
+      "gap_steps": "Seit {{days_without}} Tagen kommen keine Schritte an. Trägst du die Uhr, und läuft die Synchronisation?",
+      "gap_resting_hr": "Seit {{days_without}} Tagen kommt kein Ruhepuls an. Trägst du die Uhr, und läuft die Synchronisation?",
+      "gap_sleep_h": "Seit {{days_without}} Tagen gibt es keine Schlafdaten. Trägst du die Uhr nachts, und läuft die Synchronisation?"
+    },
+    "advice": {
+      "easy_day": "Plane einen lockeren oder freien Tag und halte die Intensität tief, bis sich die Werte beruhigt haben.",
+      "recovery_focus": "Stelle die Erholung in den Vordergrund: genug Schlaf, ausreichend trinken, leichte Bewegung statt hartem Training.",
+      "sleep_regular": "Geh möglichst zu ähnlichen Zeiten ins Bett und steh zu ähnlichen Zeiten auf; der Abend bleibt ruhig und mit wenig Bildschirm.",
+      "sleep_more": "Versuch diese Woche 7 bis 9 Stunden im Bett zu sein und die Schlafenszeit 20 bis 30 Minuten vorzuziehen.",
+      "move_more": "Verteile kurze Spaziergänge über den Tag; 10 Minuten nach dem Essen sind ein einfacher Anfang.",
+      "move_regular": "Baue Schritt für Schritt eine Routine mit rund 150 Minuten moderater Bewegung pro Woche auf.",
+      "rest_day": "Plane mindestens einen kompletten Ruhetag pro Woche, damit sich der Körper anpassen kann.",
+      "keep_going": "Mach weiter so; hier ist nichts zu ändern.",
+      "watch_symptoms": "Achte auf Beschwerden wie Fieber, Husten oder ungewöhnliche Müdigkeit und ruh dich aus, wenn sie auftreten.",
+      "see_doctor": "Besprich das mit einer Ärztin oder einem Arzt, besonders wenn es anhält oder Beschwerden dazukommen.",
+      "check_device": "Prüfe, ob die Uhr getragen wird und synchronisiert; sonst fehlen diese Daten in der Auswertung.",
+      "strength_balance": "Ergänze zwei- bis dreimal pro Woche leichte Kraft- und Gleichgewichtsübungen.",
+      "protect_hearing": "Dreh die Lautstärke herunter und mach Hörpausen; rund 60 Prozent der Lautstärke sind eine gute Faustregel.",
+      "measure_again": "Miss an einigen Tagen in Ruhe nach, bevor du Schlüsse ziehst.",
+      "weight_check": "Prüfe, ob die Veränderung gewollt ist, und wiege dich wöchentlich zur gleichen Tageszeit."
+    }
+  }
+}

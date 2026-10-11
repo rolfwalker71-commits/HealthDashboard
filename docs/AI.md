@@ -66,9 +66,10 @@ Einstellungen → Administration → KI:
 | `get_activity_rings` | Ringe je Tag mit Zielen und Anzahl geschlossener Tage |
 | `get_daily_form` | Tagesform 0–100 (50 = wie üblich) aus Ruhepuls, HRV, Schlaf und Schritten gegenüber dem eigenen 28-Tage-Schnitt, mit Vortag und auffälligen Entwicklungen; optional `date` |
 | `get_training_load` | Trainingsbelastung je Woche, akute/chronische Belastung (Verhältnis, Status), Ruhetage der letzten 7 Tage; optional `weeks` (1–12, Standard 8) |
+| `get_health_checkup` | **Check-up über alle Bereiche** (Herz, Erholung, Atmung, Schlaf, Bewegung, Training, Körper, Mobilität, Gehör): Befunde nach Schweregrad mit Belegen und Hilfestellungen, Status je Bereich; keine Argumente |
 | `get_weekly_summary` | Wochenrückblick (Montag bis Sonntag): Schritte, Schlaf, Ruhepuls, Workouts, Vergleich mit der Vorwoche; optional `week_start` (ein Montag, Standard: letzte vollständige Woche) |
 
-Die drei Auswertungswerkzeuge (`get_daily_form`, `get_training_load`, `get_weekly_summary`) rufen die Funktionen aus `health_api/insights.py`
+Die vier Auswertungswerkzeuge (`get_daily_form`, `get_training_load`, `get_weekly_summary`, `get_health_checkup`) rufen die Funktionen aus `health_api/insights.py`
 auf (dieselben Zahlen wie `/api/v1/insights/…`), immer mit dem **eigenen** Zugriffsbereich des Benutzers (keine Familienfreigabe, kein
 Parameter für eine fremde Person). Sie liefern kompakte, aggregierte Ergebnisse (keine Rohdaten) mit dem Hinweis «statistische
 Orientierung, keine medizinische Beurteilung». Sie nutzen nur Ruhepuls, HRV, Schlaf, Schritte und Workouts (nicht sensibel); eine
@@ -106,7 +107,12 @@ dieselbe Zustimmung (allgemein, getrennt «sensible Daten»), dieselbe Nutzungss
 **Verhalten des Coaches** (Zusatz zum Systemprompt, englisch formuliert; die Antwort kommt in der Sprache der Person, de-CH ohne Eszett):
 freundlich, motivierend und konkret, per «du». Aufbau: zuerst 1–2 Sätze Einordnung mit Zahlen aus den Werkzeugen, gemessen am eigenen
 Normalbereich (28-Tage-Schnitt), dann höchstens 2–3 kleine Vorschläge für heute oder diese Woche (Schlaf, Bewegung, Erholung, Training
-dosieren), optional eine Rückfrage; kurz (unter etwa 150 Wörtern). **Erklärmodus:** Fragt die Person, was ein Messwert oder eine
+dosieren), optional eine Rückfrage; kurz (unter etwa 150 Wörtern). **Check-up (proaktiv):** Bei «Wie geht es mir?», «Ist etwas auffällig?» oder wenn der Coach ohne konkrete Frage geöffnet wird, ruft er zuerst
+`get_health_checkup` auf (Regeln in `docs/INSIGHTS.md`), nennt höchstens die 2–3 wichtigsten Befunde, verbindet sie über Bereiche hinweg, wo die Daten
+es hergeben, nennt auch Positives, übersetzt die Hilfestellungen in kleine Schritte und verweist bei `see_doctor` ruhig auf ärztliche Abklärung.
+Die Zahlen stammen aus dem Werkzeug; Bereiche ohne Daten werden als «nicht beurteilbar» genannt, nicht als «in Ordnung».
+
+**Erklärmodus:** Fragt die Person, was ein Messwert oder eine
 Kategorie bedeutet, wird es zuerst allgemeinverständlich in 2–3 Sätzen erklärt und danach der eigene Wert eingeordnet (Werkzeuge,
 keine erfundenen Zahlen).
 

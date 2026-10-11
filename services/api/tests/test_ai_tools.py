@@ -246,7 +246,7 @@ def test_no_free_sql_surface():
     """Kein Werkzeug nimmt SQL oder eine Benutzer-ID entgegen; Schemas verbieten zusätzliche Argumente."""
     assert set(TOOLS) == {"list_available_metrics", "get_latest", "get_series", "get_stats", "get_correlation", "compare_periods",
                           "get_workouts_summary", "list_workouts", "get_sleep_summary", "get_activity_rings",
-                          "get_daily_form", "get_training_load", "get_weekly_summary"}
+                          "get_daily_form", "get_training_load", "get_weekly_summary", "get_health_checkup"}
     for spec in tool_specs():
         props = set(spec["parameters"]["properties"])
         assert spec["parameters"]["additionalProperties"] is False

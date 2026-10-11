@@ -9,7 +9,7 @@ export function CoachTile({ className = "" }: { className?: string }) {
   const status = useAiStatus();
   const { openCoach } = usePanels();
   if (!status.data?.enabled) return null;
-  const asks = ["today", "recovery", "week"] as const;
+  const asks = ["checkup", "today", "recovery", "week"] as const;
   return (
     <section className={`tile flex flex-col gap-3 ${className}`} aria-label={t("coach.name")}>
       <div className="flex items-center gap-2">

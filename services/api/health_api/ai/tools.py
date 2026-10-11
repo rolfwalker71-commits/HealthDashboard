@@ -18,6 +18,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..aggregate import user_tz
 from ..catalog import load_catalog, types_by_id
+from ..checkup import ADVICE as CHECKUP_ADVICE
+from ..checkup import BY_KEY, build_checkup
+from ..checkup import METRICS as CHECKUP_METRICS
 from ..insights import FORM_COMPONENTS, _monday, daily_form, training_load, trend_signals, weekly_summary
 from ..models import ActivitySummary, HealthSample, User, Workout, as_utc
 from ..notify.watch import TREND_METRICS
@@ -530,6 +533,25 @@ async def get_daily_form(ctx: ToolContext, a: dict) -> dict:
     return out
 
 
+async def get_health_checkup(ctx: ToolContext, a: dict) -> dict:
+    _require_released(ctx, [m.type for m in CHECKUP_METRICS])
+    res = await build_checkup(ctx.db, _own_scope(ctx), ctx.today_local())
+    for f in res["findings"]:
+        f["metrics"] = [name_of(BY_KEY[k].type, ctx.lang) for k in f["metrics"] if k in BY_KEY]
+        f["advice"] = [dict(key=k, hint=CHECKUP_ADVICE[k]) for k in f["advice"] if k in CHECKUP_ADVICE]
+        if f["id"].startswith("gap:"):
+            f["evidence"]["metric"] = name_of(BY_KEY[f["id"].split(":", 1)[1]].type, ctx.lang)
+    res.pop("note", None)
+    return dict(
+        **res,
+        explanation="findings are sorted by severity (attention > notice > info > positive). kind trend_* compares the last days "
+                    "with the user's own earlier normal range (evidence: recent, baseline, delta_pct, z); reference_* are general "
+                    "adult guideline values; pattern combines several areas; event counts device-detected events in 30 days; "
+                    "data_gap means no recent data. areas gives a status per area (ok, notice, attention, no_data). "
+                    "see_doctor=true means: recommend a medical check calmly, without alarming. Missing data is missing, not zero.",
+        note=STATISTICAL_NOTE[ctx.lang])
+
+
 async def get_training_load(ctx: ToolContext, a: dict) -> dict:
     scope = _own_scope(ctx)
     scope.require(WORKOUT)
@@ -608,6 +630,11 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
                            "compared with the user's own 28-day average, with the previous day and notable 7-vs-90-day trends. "
                            "Statistical orientation only, not a medical assessment.",
          {"date": _p("date", "Day to assess (default: today)")}, get_daily_form),
+    Tool("get_health_checkup", "Cross-area health check-up: all notable findings across heart, recovery, respiratory, sleep, "
+                               "activity, training, body, mobility and hearing, each with severity, evidence numbers and "
+                               "suggested help, plus a status per area. Call this FIRST for 'how am I doing', 'is anything "
+                               "off', 'what should I look at' and for proactive advice. Statistical orientation only.",
+         {}, get_health_checkup),
     Tool("get_training_load", "Training load: workouts per week (count, minutes, distance, energy, load estimate), acute vs. chronic "
                               "load ratio with status and rest days in the last 7 days. Statistical orientation only.",
          {"weeks": _p("integer", "Number of weeks to show (1-12, default 8)", minimum=1, maximum=12)}, get_training_load),

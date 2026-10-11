@@ -29,7 +29,7 @@ export function CoachBody({ context, prompt, nonce }: { context?: CoachContext; 
   const metricName = context?.metric ? name(context.metric) : null;
   const starters = metricName
     ? [t("coach.starter.metricMeaning", { name: metricName }), t("coach.starter.metricTrend", { name: metricName }), t("coach.starter.metricLinks", { name: metricName })]
-    : [t("coach.starter.form"), t("coach.starter.recovery"), t("coach.starter.week"), t("coach.starter.training")];
+    : [t("coach.starter.checkup"), t("coach.starter.form"), t("coach.starter.recovery"), t("coach.starter.week"), t("coach.starter.training")];
 
   return (
     <div className="flex min-h-full flex-col gap-4">

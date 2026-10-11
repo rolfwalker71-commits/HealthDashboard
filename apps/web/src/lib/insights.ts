@@ -20,6 +20,17 @@ export interface WeeklySummary {
   week_start: string; week_end: string; steps_total: number | null; steps_avg: number | null; steps_prev_avg: number | null;
   sleep_avg_h: number | null; resting_hr_avg: number | null; resting_hr_prev: number | null; workouts: number | null; workout_minutes: number | null;
 }
+export type CheckupSeverity = "positive" | "info" | "notice" | "attention";
+export type CheckupArea = "heart" | "recovery" | "respiratory" | "sleep" | "activity" | "training" | "body" | "mobility" | "hearing" | "data";
+export interface CheckupFinding {
+  id: string; area: CheckupArea; kind: string; severity: CheckupSeverity; metrics: string[]; types: string[];
+  evidence: Record<string, string | number | boolean | null>; advice: string[]; see_doctor: boolean;
+}
+export interface CheckupArea_ { area: CheckupArea; status: "ok" | "notice" | "attention" | "no_data"; metrics_checked: number }
+export interface Checkup {
+  date: string; findings: CheckupFinding[]; areas: CheckupArea_[];
+  coverage: { metrics_total: number; metrics_with_data: number; metrics_evaluated: number }; note: string;
+}
 export interface Annotation { id: string; day: string; title: string; note: string | null; color: string | null; created_at: string }
 
 const quiet = { retry: false, staleTime: 5 * 60_000 } as const;
@@ -29,6 +40,8 @@ export const useTrainingLoad = () => useQuery({ queryKey: ["insights", "load"], 
 export const useCorrelationScan = () =>
   useQuery({ queryKey: ["insights", "corr"], queryFn: () => api<{ items: CorrelationItem[]; days: number }>("/insights/correlations?days=90"), ...quiet });
 export const useWeeklySummary = () => useQuery({ queryKey: ["insights", "week"], queryFn: () => api<WeeklySummary>("/insights/weekly-summary"), ...quiet });
+
+export const useCheckup = () => useQuery({ queryKey: ["insights", "checkup"], queryFn: () => api<Checkup>("/insights/checkup"), ...quiet });
 
 export const useAnnotations = (from?: string, to?: string) =>
   useQuery({

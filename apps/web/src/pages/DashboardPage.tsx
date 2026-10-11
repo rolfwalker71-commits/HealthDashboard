@@ -17,6 +17,7 @@ import { RANGES, type RangeKey } from "../lib/range";
 import { FormScore } from "../components/insights/FormScore";
 import { WeeklyCard } from "../components/insights/WeeklyCard";
 import { CoachTile } from "../components/coach/CoachTile";
+import { CheckupCard } from "../components/insights/CheckupCard";
 import { TodayTiles } from "../components/insights/TodayTiles";
 import { TEMPLATES, templateWidgets, type TemplateId } from "../lib/templates";
 import { useCatalogMap, useDashboards, useTypesWithData } from "../lib/queries";
@@ -105,6 +106,7 @@ export function DashboardPage() {
               </div>
             </div>
           )}
+          {active.id === list.data[0]?.id && <CheckupCard />}
           <div className="flex flex-wrap items-center gap-3">
             <Segmented label={t("cmp.global")} value={globalRange} onChange={setGlobalRange}
               options={[{ value: "own", label: t("cmp.own") }, ...(["7d", "30d", "90d", "1y"] as RangeKey[]).map((r) => ({ value: r, label: t(`range.${r}`) }))]} />

@@ -26,6 +26,13 @@ Nicht getestet: echte KI-Anbieter, Web Push auf einem echten iPhone, Apple Karte
 - **Geprüft:** 235 Backend-Tests (5 übersprungen), Ruff; 95 Web-Unit-Tests, 94 E2E-Läufe (47 je Desktop und iPhone-Ansicht).
 - **Nicht geprüft:** Coach mit echtem KI-Anbieter (Qualität der Antworten, Werkzeugaufrufe), Erklärtexte durch eine Fachperson (Richtwerte siehe `docs/UI.md`), iPad/Tablet-Breiten ausserhalb der Playwright-Geräte.
 
+## Check-up und proaktiver Coach (11.10.2026)
+
+- **Check-up:** `GET /insights/checkup` wertet 26 nicht sensible Messwerte und die Trainingsbelastung bereichsübergreifend aus (Entwicklungen, Richtwerte, Muster wie «Erholungslücke», Ereignisse, Datenlücken) mit Schweregrad, Belegen und Hilfestellungen. Regelbasiert, ohne KI-Anbieter. Doku: `docs/INSIGHTS.md`, Entscheidung 43.
+- **Coach:** neues Werkzeug `get_health_checkup`, Prompt für den proaktiven Check-up («Wie geht es mir?»); Dashboard-Karte «Check-up» mit Sprung in den Coach.
+- **Geprüft:** 244 Backend-Tests (6 übersprungen), Ruff; 98 Web-Unit-Tests, 100 E2E-Läufe (SQLite, Playwright).
+- **Nicht geprüft:** Qualität der Coach-Antworten mit echtem KI-Anbieter; Richtwerte und Hilfetexte durch eine Fachperson; keine Mitteilung (Push) bei neuen Auffälligkeiten (bewusst nicht Teil dieses Schritts).
+
 ## Phase 3 – Web-PWA (abgeschlossen)
 
 Verifiziert am 09.10.2026: React/Vite/Tailwind-PWA mit Anmeldung (Refresh-Token als HttpOnly-Cookie, Access-Token nur im Arbeitsspeicher), konfigurierbarem Dashboard (Widgets hinzufügen, entfernen, per Ziehen sortieren, Grösse ändern, mehrere Dashboards), Gesundheitsdaten (Liste, Detail, Statistik), Einstellungen (Profil, Geräte, Synchronisation, Sicherheit, Datenschutz, Administration), Dark/Light, de-CH/en, mobiler Tab-Leiste und Desktop-Seitenleiste, Offline-Hinweis, Update-Erkennung und optionalem Offline-Speicher (Opt-in, bei Abmeldung gelöscht). Service Worker cached nur statische Dateien, nie `/api`.

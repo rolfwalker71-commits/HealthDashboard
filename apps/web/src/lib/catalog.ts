@@ -18,6 +18,11 @@ const LABEL: Record<string, string> = {
   "kcal/kg/hr": "kcal/kg/h", uS: "µS", count: "",
 };
 
+/** Anzeigeeinheit zu einer Katalog- oder Server-Einheit (z. B. «count/min» → «/min»). */
+export function unitLabel(unit: string | null | undefined): string {
+  return unit ? (LABEL[unit] ?? unit) : "";
+}
+
 /** Wandelt HealthKit-Rohwerte in Anzeigewerte um (Anteile -> Prozent, Distanzen -> km). */
 export function displayValue(type: CatalogType | undefined, id: string, v: number): { value: number; unit: string } {
   const unit = type?.unit ?? null;

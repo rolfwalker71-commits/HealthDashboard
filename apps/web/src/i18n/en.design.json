@@ -41,7 +41,8 @@
       "training": "How much training suits me right now?",
       "metricMeaning": "What does “{{name}}” mean and how do you rate my value?",
       "metricTrend": "How has “{{name}}” developed over the last 90 days?",
-      "metricLinks": "Is “{{name}}” linked to my sleep or training?"
+      "metricLinks": "Is “{{name}}” linked to my sleep or training?",
+      "checkup": "Run a check-up across all my values."
     },
     "prompt": {
       "metric": "What does “{{name}}” mean and how do you rate my current value?",
@@ -56,7 +57,8 @@
     "quick": {
       "today": "How is my form today?",
       "recovery": "What helps my recovery today?",
-      "week": "Explain my week."
+      "week": "Explain my week.",
+      "checkup": "Run a check-up across all my values."
     }
   },
   "health": {
@@ -98,7 +100,8 @@
     "tool": {
       "get_daily_form": "Daily form retrieved",
       "get_training_load": "Training load retrieved",
-      "get_weekly_summary": "Weekly summary retrieved"
+      "get_weekly_summary": "Weekly summary retrieved",
+      "get_health_checkup": "Check-up retrieved"
     }
   },
   "today": {

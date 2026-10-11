@@ -127,3 +127,28 @@ test("Schlaf-Widget und Kennzahlen laden ohne Fehler, auch wenn Zusatzdienste fe
   await expect(page.getByRole("alert")).toHaveCount(0);
   expect(CATALOG.types.length).toBeGreaterThan(0);
 });
+
+test("Dashboard: Check-up zeigt Bereiche, Auffälligkeiten mit Hilfen und was gut läuft", async ({ page }) => {
+  await mockApi(page, { authed: true });
+  await mockInsightsApi(page);
+  await page.goto("/");
+  const card = page.getByRole("region", { name: "Check-up" });
+  await expect(card.getByRole("list", { name: "Bereiche" }).getByText("Erholung")).toBeVisible();
+  await expect(card.getByText("genauer ansehen", { exact: true })).toBeVisible();
+  await expect(card.getByText(/Mehrere Erholungswerte weichen gleichzeitig ab \(.+\)\. Zusammen deutet das/)).toBeVisible();
+  await expect(card.getByText(/Ø 64\.9 \/min in den letzten 7 Tagen, \+17\.8 %/)).toBeVisible();
+  await expect(card.getByText("Stelle die Erholung in den Vordergrund", { exact: false })).toBeVisible();
+  await expect(card.getByText(/Die Sauerstoffsättigung liegt im Schnitt bei 90 %/)).toBeVisible();
+  await expect(card.getByText(/Sprich darüber mit einer Ärztin oder einem Arzt/)).toBeVisible();
+  await expect(card.getByText("Das läuft gut")).toBeVisible();
+  await expect(card.getByText(/7 von 26 Messwerten ausgewertet/)).toBeVisible();
+  await expect(card.getByText(/keine medizinische Beurteilung/)).toBeVisible();
+});
+
+test("Check-up ohne ausgewertete Daten bleibt unsichtbar", async ({ page }) => {
+  await mockApi(page, { authed: true });
+  await mockInsightsApi(page, { checkup: { date: "2026-10-09", findings: [], areas: [], coverage: { metrics_total: 26, metrics_with_data: 0, metrics_evaluated: 0 }, note: "statistical_only" } });
+  await page.goto("/");
+  await expect(page.getByRole("region", { name: "Tagesform" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Check-up" })).toHaveCount(0);
+});

@@ -1,0 +1,82 @@
+{
+  "checkup": {
+    "title": "Check-up",
+    "subtitle": "Notable findings and help across all your areas",
+    "askCoach": "Discuss with the coach",
+    "prompt": "Run a check-up across all my health data: what stands out, what is going well, and what can I do concretely?",
+    "areas": "Areas",
+    "area": {
+      "heart": "Heart",
+      "recovery": "Recovery",
+      "respiratory": "Breathing",
+      "sleep": "Sleep",
+      "activity": "Movement",
+      "training": "Training",
+      "body": "Body",
+      "mobility": "Mobility",
+      "hearing": "Hearing",
+      "data": "Data"
+    },
+    "status": {
+      "ok": "fine",
+      "notice": "worth noting",
+      "attention": "look closer",
+      "no_data": "no data"
+    },
+    "severity": {
+      "attention": "Look closer",
+      "notice": "Worth noting",
+      "info": "Note",
+      "positive": "Going well"
+    },
+    "none": "Nothing unusual: the areas checked are within your usual range.",
+    "positives": "Going well",
+    "help": "What can help",
+    "doctor": "Talk to a doctor about it, especially if it persists or symptoms come with it.",
+    "showAll": "Show all {{n}} findings",
+    "showLess": "Show less",
+    "coverage": "{{n}} of {{total}} measurements evaluated",
+    "note": "Purely statistical orientation relative to your own normal range, not a medical assessment.",
+    "trend": "{{metric}}: avg {{recent}} {{unit}} over the last {{days}} days, {{delta}} compared with your usual value ({{baseline}} {{unit}}).",
+    "item": {
+      "ref_spo2": "Oxygen saturation averages {{value}} {{unit}} (guideline from {{threshold}} {{unit}}). Watches are not exact.",
+      "ref_resting_hr": "Resting heart rate averages {{value}} {{unit}}, above {{threshold}}.",
+      "ref_blood_pressure": "Blood pressure recently averaged {{systolic}}/{{diastolic}} {{unit}} (guideline below {{threshold}}).",
+      "ref_resp_rate": "Breathing rate during sleep averages {{value}} {{unit}} (usual is 12 to 20).",
+      "ref_sleep_short": "You sleep {{value}} {{unit}} per night on average, below the guideline of {{threshold}} hours.",
+      "ref_steps_low": "You average {{value}} steps per day, below {{threshold}}.",
+      "ref_walking_speed": "Your walking speed averages {{value}} {{unit}}, below {{threshold}}.",
+      "ref_steadiness": "Walking steadiness is recently {{value}} {{unit}}, which counts as low.",
+      "ref_headphone": "Headphone level averages {{value}} {{unit}}; from {{threshold}} it becomes a strain on hearing over time.",
+      "ref_training_load": "Your training load over the last 7 days is {{ratio}} times your four-week average, which is elevated.",
+      "ref_training_balanced": "Your training load is balanced (ratio {{ratio}}).",
+      "ref_no_rest_day": "You had no rest day without training in the last 7 days.",
+      "ref_sleep_irregular": "Your sleep times vary a lot (falling asleep ±{{bedtime_sd_min}} min, waking ±{{wake_sd_min}} min).",
+      "pattern_recovery_strain": "Several recovery values deviate at the same time ({{metrics}}). Together this points to a recovery deficit or heavy strain, though the numbers cannot tell the cause.",
+      "pattern_fitness_gain": "Several heart values are moving in a favourable direction ({{metrics}}), which points to better fitness.",
+      "event_IrregularHeartRhythm": "Your watch reported an irregular heart rhythm {{count}} times in the last 30 days.",
+      "event_HighHeartRate": "Your watch reported a high resting heart rate {{count}} times in the last 30 days.",
+      "event_LowHeartRate": "Your watch reported a low heart rate {{count}} times in the last 30 days.",
+      "gap_steps": "No steps have arrived for {{days_without}} days. Are you wearing the watch, and is sync running?",
+      "gap_resting_hr": "No resting heart rate has arrived for {{days_without}} days. Are you wearing the watch, and is sync running?",
+      "gap_sleep_h": "There has been no sleep data for {{days_without}} days. Are you wearing the watch at night, and is sync running?"
+    },
+    "advice": {
+      "easy_day": "Plan an easy or rest day and keep intensity low until the values settle.",
+      "recovery_focus": "Put recovery first: enough sleep, fluids, and light movement instead of hard training.",
+      "sleep_regular": "Go to bed and get up at similar times; keep the evening calm and screens dimmed.",
+      "sleep_more": "Aim for 7 to 9 hours in bed this week and move bedtime 20 to 30 minutes earlier.",
+      "move_more": "Spread short walks over the day; 10 minutes after meals is an easy start.",
+      "move_regular": "Build up a routine of about 150 minutes of moderate movement per week, step by step.",
+      "rest_day": "Plan at least one full rest day per week so your body can adapt.",
+      "keep_going": "Keep it up; nothing to change here.",
+      "watch_symptoms": "Watch for symptoms such as fever, cough or unusual fatigue and rest if they appear.",
+      "see_doctor": "Discuss this with a doctor, especially if it persists or symptoms come with it.",
+      "check_device": "Check that the watch is worn and synced; otherwise this evaluation lacks data.",
+      "strength_balance": "Add light strength and balance exercises two to three times a week.",
+      "protect_hearing": "Turn the volume down and take listening breaks; about 60 percent volume is a good rule.",
+      "measure_again": "Measure again in calm conditions on a few days before drawing conclusions.",
+      "weight_check": "Check whether the change is intended and weigh yourself weekly at the same time of day."
+    }
+  }
+}
