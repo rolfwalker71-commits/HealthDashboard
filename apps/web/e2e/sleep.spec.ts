@@ -12,6 +12,7 @@ test("Nachtansicht: Schlafphasen werden als Balken gezeichnet, mit Zeilen je Pha
   const box = await chart.locator('rect[data-stage="3"]').boundingBox();
   expect(box!.width).toBeGreaterThan(20);
   await expect(chart.locator("li", { hasText: "Kernschlaf" })).toBeVisible();
+  await expect(chart.locator("line[data-connector]")).toHaveCount(1); // Linie vom Kern- zum Tiefschlaf
   await expect(chart.locator("title").first()).toHaveText(/Kernschlaf \d\d:\d\d–\d\d:\d\d \(1 h 50 min\)/);
 });
 

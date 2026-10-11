@@ -16,6 +16,19 @@ export function cleanSegments(segs: Segment[] | undefined) {
     .sort((x, y) => x.a - y.a);
 }
 
+export const BRIDGE_MS = 10 * 60_000;
+
+/** Verbindungen zwischen aufeinanderfolgenden Phasen (wie in Health-Apps): senkrechte Linie am Beginn der nächsten Phase,
+ *  auch über kleine Lücken (bis `maxGap`), nur bei Wechsel der Phase. */
+export function connectors(segs: { a: number; b: number; stage: number }[], maxGap = BRIDGE_MS) {
+  const out: { at: number; from: number; to: number }[] = [];
+  for (let i = 1; i < segs.length; i++) {
+    const p = segs[i - 1], s = segs[i];
+    if (p.stage !== s.stage && s.a - p.b <= maxGap) out.push({ at: s.a, from: p.stage, to: s.stage });
+  }
+  return out;
+}
+
 /** Volle Stunden im Bereich (Schrittweite wächst mit der Dauer, damit die Beschriftung nicht überläuft). */
 export function hourTicks(t0: number, t1: number): number[] {
   const hours = (t1 - t0) / 3_600_000;
@@ -45,13 +58,10 @@ export function SleepHypnogram({ segments, timeZone, names, label }: { segments:
         <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" className="min-w-0 flex-1" style={{ height }} aria-hidden>
           {lanes.map((s, i) => <line key={s} x1="0" x2={W} y1={i * ROW + ROW / 2} y2={i * ROW + ROW / 2} stroke="var(--border)" strokeDasharray="3 6" vectorEffect="non-scaling-stroke" />)}
           {ticks.map((tk) => <line key={tk} x1={x(tk)} x2={x(tk)} y1="0" y2={height} stroke="var(--border)" vectorEffect="non-scaling-stroke" />)}
-          {segs.map((s, i) => {
-            const prev = segs[i - 1];
-            return prev && prev.stage !== s.stage && Math.abs(prev.b - s.a) < 120_000 ? (
-              <line key={`c${i}`} x1={x(s.a)} x2={x(s.a)} y1={lane(prev.stage) * ROW + ROW / 2} y2={lane(s.stage) * ROW + ROW / 2}
-                stroke="var(--muted)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-            ) : null;
-          })}
+          {connectors(segs).map((c, i) => (
+            <line key={`c${i}`} data-connector="" x1={x(c.at)} x2={x(c.at)} y1={lane(c.from) * ROW + ROW / 2} y2={lane(c.to) * ROW + ROW / 2}
+              stroke={STAGE_COLOR[c.to]} strokeWidth="2" strokeOpacity="0.85" vectorEffect="non-scaling-stroke" />
+          ))}
           {segs.map((s, i) => (
             <rect key={i} data-stage={s.stage} x={x(s.a)} y={lane(s.stage) * ROW + 7} width={Math.max(2, x(s.b) - x(s.a))} height={ROW - 14} rx="2" fill={STAGE_COLOR[s.stage]}>
               <title>{`${names[s.stage]} ${formatTime(new Date(s.a), timeZone)}–${formatTime(new Date(s.b), timeZone)} (${formatDuration((s.b - s.a) / 1000)})`}</title>
