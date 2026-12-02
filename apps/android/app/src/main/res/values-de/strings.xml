@@ -6,6 +6,7 @@
     <string name="password">Passwort</string>
     <string name="login">Anmelden</string>
     <string name="error_url">Bitte eine https-Adresse eingeben (http geht nur im lokalen Netz).</string>
+    <string name="error_server_old">Der Server ist veraltet und kennt die Android-App noch nicht. Bitte den Server aktualisieren und dich dann erneut anmelden.</string>
     <string name="error_offline">Server nicht erreichbar</string>
     <string name="hc_missing_title">Health Connect fehlt</string>
     <string name="hc_missing_body">Installiere oder aktualisiere Health Connect und kehre dann zur App zurück.</string>

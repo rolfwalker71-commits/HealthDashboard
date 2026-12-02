@@ -116,6 +116,7 @@ private fun Login(app: HealthSyncApp, onDone: () -> Unit) {
     val scope = rememberCoroutineScope()
     val invalidUrl = stringResource(R.string.error_url)
     val offline = stringResource(R.string.error_offline)
+    val outdated = stringResource(R.string.error_server_old)
 
     Page(stringResource(R.string.app_name)) {
         Text(stringResource(R.string.login_intro))
@@ -138,7 +139,11 @@ private fun Login(app: HealthSyncApp, onDone: () -> Unit) {
                     SyncRunner.schedule(app, app.state.background)
                     onDone()
                 } catch (e: ApiException) {
-                    error = if (e.message == "invalid_url") invalidUrl else e.message
+                    error = when {
+                        e.message == "invalid_url" -> invalidUrl
+                        e.serverOutdated -> outdated
+                        else -> e.message
+                    }
                 } catch (e: Exception) {
                     error = "$offline (${e.message})"
                 } finally {

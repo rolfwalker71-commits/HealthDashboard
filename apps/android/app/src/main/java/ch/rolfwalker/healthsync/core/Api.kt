@@ -6,6 +6,9 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.HttpUrl
@@ -16,7 +19,23 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-class ApiException(val code: Int, message: String) : IOException(message)
+class ApiException(val code: Int, message: String) : IOException(message) {
+    /** Server vor dem Android-Stand: Er kennt die Plattform «android» nicht und lehnt die Anmeldung ab. */
+    val serverOutdated: Boolean get() = code == 422 && message.orEmpty().startsWith("body.device.platform")
+}
+
+/** Meldung aus der Fehlerantwort der API: Text oder, bei Eingabefehlern (422), «Feld: Grund» je Eintrag. */
+fun errorDetail(body: String): String? = runCatching {
+    when (val detail = json.parseToJsonElement(body).jsonObject["detail"]) {
+        is JsonPrimitive -> detail.content
+        is JsonArray -> detail.joinToString("; ") { entry ->
+            val e = entry.jsonObject
+            val field = e["loc"]?.jsonArray?.joinToString(".") { it.jsonPrimitive.content }.orEmpty()
+            "$field: ${e["msg"]?.jsonPrimitive?.content.orEmpty()}"
+        }.ifEmpty { null }
+        else -> null
+    }
+}.getOrNull()
 
 /** Das, was die Synchronisation vom Server braucht (in Tests ersetzbar). */
 interface SyncApi {
@@ -42,8 +61,7 @@ class Api(private val credentials: CredentialStore, private val onAuthLost: () -
         http.newCall(request.build()).execute().use { response ->
             val text = response.body.string()
             if (!response.isSuccessful) {
-                val detail = runCatching { json.parseToJsonElement(text).jsonObject["detail"]?.jsonPrimitive?.content }.getOrNull()
-                throw ApiException(response.code, detail ?: "HTTP ${response.code}")
+                throw ApiException(response.code, errorDetail(text) ?: "HTTP ${response.code}")
             }
             text
         }

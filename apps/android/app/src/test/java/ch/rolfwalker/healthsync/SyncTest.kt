@@ -124,6 +124,16 @@ class SyncTest {
         assertEquals(37 to "running", sportOf(ExerciseSessionRecord.EXERCISE_TYPE_RUNNING))
     }
 
+    @Test fun oldServerIsRecognisedFromTheValidationError() {
+        val old = """{"detail":[{"type":"string_pattern_mismatch","loc":["body","device","platform"],"msg":"String should match pattern"}]}"""
+        assertTrue(ApiException(422, errorDetail(old)!!).serverOutdated)
+        val mail = """{"detail":[{"loc":["body","email"],"msg":"value is not a valid email address"}]}"""
+        assertEquals("body.email: value is not a valid email address", errorDetail(mail))
+        assertFalse(ApiException(422, errorDetail(mail)!!).serverOutdated)
+        assertEquals("E-Mail oder Passwort ist falsch.", errorDetail("""{"detail":"E-Mail oder Passwort ist falsch."}"""))
+        assertNull(errorDetail("<html>"))
+    }
+
     @Test fun httpOnlyInTheLocalNetwork() {
         assertEquals("https://health.example.ch/", ServerUrl.parse("health.example.ch/").toString())
         assertNotNull(ServerUrl.parse("http://192.168.1.20:8080"))

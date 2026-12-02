@@ -21,8 +21,8 @@ android {
         applicationId = "ch.rolfwalker.healthsync"
         minSdk = 28
         targetSdk = 36
-        versionCode = 2026120201
-        versionName = "1.0"
+        versionCode = 2026120202
+        versionName = "1.0.1"
     }
 
     signingConfigs {

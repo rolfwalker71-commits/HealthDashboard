@@ -6,6 +6,7 @@
     <string name="password">Password</string>
     <string name="login">Sign in</string>
     <string name="error_url">Please enter an https address (http only works in your local network).</string>
+    <string name="error_server_old">The server is outdated and does not know the Android app yet. Please update the server, then sign in again.</string>
     <string name="error_offline">Server not reachable</string>
     <string name="hc_missing_title">Health Connect is missing</string>
     <string name="hc_missing_body">Install or update Health Connect, then return to this app.</string>
