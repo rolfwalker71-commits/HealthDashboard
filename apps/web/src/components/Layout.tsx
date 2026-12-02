@@ -8,6 +8,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useRegisterSW } from "virtual:pwa-register/react";
 import { Button, Spinner } from "./ui";
 import { NotificationBell } from "./notifications/NotificationBell";
+import { PlatformSwitch } from "./PlatformSwitch";
 import { ViewAsBar } from "./ViewAsBar";
 import { inkColor, toneColor, toneForPath } from "../lib/colors";
 import { PanelProvider, usePanels } from "./Panels";
@@ -23,6 +24,9 @@ const ITEMS = [
   { to: "/ziele", key: "nav.goals", icon: Target, tone: "goals" },
   { to: "/einstellungen", key: "nav.settings", icon: Settings, tone: "settings" },
 ] as const;
+
+// Hier hätte der Schalter keine Wirkung: Diese Bereiche arbeiten immer mit allen Daten.
+const UNFILTERED = /^\/(einstellungen|berichte|assistent|benachrichtigungen|mehr)/;
 
 const FAMILY = { to: "/familie", key: "nav.family", icon: Users, tone: "family" } as const;
 
@@ -98,7 +102,7 @@ export function Layout() {
           )}
           <main className="safe-top min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-2 md:px-8" style={{ "--tone": inkColor(toneForPath(pathname)) } as React.CSSProperties}>
             <div className="mb-2 flex items-center justify-end gap-2 md:hidden"><CoachButton compact /><NotificationBell /></div>
-            <div className="mx-auto max-w-[1500px]"><ViewAsBar /><Suspense fallback={<Spinner />}><Outlet /></Suspense></div>
+            <div className="mx-auto max-w-[1500px]">{!UNFILTERED.test(pathname) && <PlatformSwitch />}<ViewAsBar /><Suspense fallback={<Spinner />}><Outlet /></Suspense></div>
           </main>
 
           {/* Smartphone: Tab-Leiste mit 4 Hauptbereichen + «Mehr» */}

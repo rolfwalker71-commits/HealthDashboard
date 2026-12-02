@@ -48,7 +48,7 @@ export function ActivitiesPage() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {total && [["workouts.count", formatNumber(total.count, 0)], ["workouts.distance", `${formatNumber(total.distance / 1000, 1)} km`], ["workouts.duration", formatDuration(total.duration)], ["workouts.energy", `${formatNumber(total.energy, 0)} kcal`]].map(([k, v], i) => (
+        {total && [["workouts.count", formatNumber(total.count, 0)], ["workouts.distance", `${formatNumber(total.distance / 1000, 1)} km`], ["workouts.duration", formatDuration(total.duration)], ["workouts.energy", total.energy ? `${formatNumber(total.energy, 0)} kcal` : "–"]].map(([k, v], i) => (
           <Card key={k} className="panel-tone" style={{ "--tone": [inkColor("mobility"), inkColor("activity"), inkColor("body"), inkColor("heart")][i] } as React.CSSProperties}><div className="muted text-xs">{t(k)}</div><div className="stat-value text-4xl text-[var(--tone,var(--accent))]">{v}</div></Card>))}
       </div>
 

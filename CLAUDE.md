@@ -61,6 +61,7 @@ Demo mit synthetischen Daten: `docs/DEMO.md` (`scripts/seed_demo.py`).
 - **Neue Tabelle mit `user_id`:** Die Migration muss `policy_sql()` anwenden (Vorlage `0010_annotations.py`), oder die Tabelle kommt begründet in `RLS_EXEMPT`. Geprüft wird das nur gegen PostgreSQL (`test_rls_postgres.py` wird mit SQLite übersprungen).
 - **Freigaben:** Lese-Endpunkte für teilbare Daten nutzen `data_scope` (`sharing.py`) und prüfen die Kategorie (`scope.require…`). Im Web muss der Pfad in `OWNER_PATHS` (`lib/api.ts`) stehen, sonst zeigt «Daten von …» die eigenen Daten.
 - **Herkunft:** `origin` setzt der Server aus der Geräteplattform (`origin.py`). Neue Leseendpunkte liefern `origins`; Trainings immer über `merge_workouts` lesen. Web zeigt sie mit `OriginBadge`.
+- **Plattform-Schalter:** Die Web-App sendet `X-Data-Platform`; `platform_filter.py` filtert damit alle ORM-Abfragen der Lese-Auswertungen (neue Präfixe dort eintragen). Core-Abfragen (`select(Table.c…)`) und Schreibzugriffe werden nicht gefiltert. `daily_aggregates.scope`: «all», bei zwei Plattformen an einem Tag zusätzlich je Plattform; nie ohne den ORM-Filter lesen.
 - **i18n:** `i18n.test.ts` verlangt gleiche Schlüssel in de und en, alle im Code verwendeten Schlüssel und kein «ß».
 
 ## Konventionen

@@ -1,3 +1,4 @@
+import { platformHeader } from "./platform";
 // Zugriff auf die REST-API. Das Access-Token lebt nur im Arbeitsspeicher; das Refresh-Token liegt als
 // HttpOnly-Cookie (für JavaScript unsichtbar). Es gibt keinerlei Token im localStorage.
 const XHR = { "X-Requested-With": "health-web" };
@@ -56,6 +57,7 @@ export async function api<T = unknown>(path: string, init: { method?: string; bo
     credentials: "same-origin",
     headers: {
       ...XHR,
+      ...platformHeader(),
       ...(init.body !== undefined ? { "Content-Type": "application/json" } : {}),
       ...(init.auth !== false && accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
     },

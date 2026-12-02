@@ -55,3 +55,5 @@
 | 51 | Trainings von beiden Plattformen mit mindestens halber Zeitüberschneidung zählen beim Lesen einmal; gespeichert bleiben beide | Keine Doppelzählung, nichts geht verloren |
 | 52 | Logos: Health Connect offiziell, Apple neutrales Symbol mit Namen | Apples Regeln für ihr Symbol in Web-Apps sind nicht geklärt |
 | 53 | Android-Verteilung als signierte APK im privaten GitHub-Release (Tag `android-…`, nicht `v…`) | Kein Play-Konto nötig; `v*`-Tags bauen die Server-Images |
+| 54 | Schalter «Beide / iOS / Android» filtert serverseitig und zentral (ORM-Kriterium je Anfrage); Coach, Berichte und Mitteilungen nutzen weiterhin alle Daten | Kennzahlen müssen zur Auswahl passen, nicht nur die Anzeige; Hintergrundläufe kennen keine Auswahl |
+| 55 | Repository seit 02.12.2026 öffentlich (Entscheid des Betreibers), Historie vorher auf Geheimnisse geprüft | Download der APK ohne Anmeldung |

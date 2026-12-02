@@ -1,10 +1,12 @@
 import { getViewAs } from "./api";
+import { getPlatform } from "./platform";
 
 // Optionaler lokaler Offline-Speicher (Opt-in). Standardmässig wird NICHTS gespeichert.
 // Gespeichert werden nur ausdrücklich freigegebene, bereits geladene Dashboard-Zeitreihen
 // (aggregierte Werte, keine Rohdaten, keine GPS-Daten). Abmeldung löscht alles.
 const FLAG = "hd.offline.enabled";
 const PREFIX = "hd.offline.v1:";
+const scoped = (key: string) => PREFIX + (getPlatform() ? `${getPlatform()}:` : "") + key;
 
 export const isOfflineEnabled = (): boolean => { try { return localStorage.getItem(FLAG) === "1"; } catch { return false; } };
 
@@ -22,10 +24,10 @@ export function clearOfflineCache(): void {
 
 export function saveOffline(key: string, value: unknown): void {
   if (!isOfflineEnabled() || getViewAs()) return; // Daten anderer Personen werden nie lokal gespeichert
-  try { localStorage.setItem(PREFIX + key, JSON.stringify({ at: new Date().toISOString(), value })); } catch { /* Speicher voll */ }
+  try { localStorage.setItem(scoped(key), JSON.stringify({ at: new Date().toISOString(), value })); } catch { /* Speicher voll */ }
 }
 
 export function loadOffline<T>(key: string): { at: string; value: T } | null {
   if (!isOfflineEnabled() || getViewAs()) return null;
-  try { const s = localStorage.getItem(PREFIX + key); return s ? JSON.parse(s) : null; } catch { return null; }
+  try { const s = localStorage.getItem(scoped(key)); return s ? JSON.parse(s) : null; } catch { return null; }
 }

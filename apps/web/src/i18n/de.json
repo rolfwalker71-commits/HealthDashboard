@@ -112,6 +112,11 @@
     "clinical": "Klinische Daten",
     "profile": "Profil"
   },
+  "platform": {
+    "title": "Angezeigte Daten",
+    "both": "Beide",
+    "note": "Alle Werte auf dieser Seite stammen nur aus {{name}}. Coach, Berichte und Mitteilungen nutzen weiterhin alle Daten."
+  },
   "origin": {
     "label": "Datenquelle: {{names}}"
   },

@@ -9,7 +9,7 @@ from ..catalog import types_by_id
 from ..db import get_session
 from ..deps import current_user
 from ..sharing import Scope, category_of_type, data_scope
-from ..models import DailyAggregate, HealthSample, User
+from ..models import DailyAggregate, HealthSample, User, Workout
 from ..origin import union
 from ..schemas import LatestOut, RawSample, SeriesOut, TypeSummary
 from ..seriesutil import BUCKETS, bucket_rows
@@ -20,6 +20,16 @@ def _spec(type_: str) -> dict:
     if spec is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Unbekannter Datentyp.")
     return spec
+
+
+@router.get("/platforms", response_model=list[str])
+async def platforms(scope: Scope = Depends(data_scope), db: AsyncSession = Depends(get_session)) -> list[str]:
+    """Plattformen mit gespeicherten Daten, unabhängig vom Schalter (nur für freigegebene Kategorien)."""
+    found = await db.execute(select(HealthSample.type, HealthSample.origin).where(HealthSample.user_id == scope.user.id).distinct())
+    values = [o for t, o in found if scope.allows(category_of_type(t))]
+    if scope.allows("workout"):
+        values += list(await db.scalars(select(Workout.origin).where(Workout.user_id == scope.user.id).distinct()))
+    return union(values)
 
 
 @router.get("/types", response_model=list[TypeSummary])

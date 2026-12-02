@@ -11,6 +11,7 @@ from . import __version__
 from .bootstrap import ensure_bootstrap_admin
 from .config import get_settings
 from .db import get_engine, session_maker
+from .platform_filter import PlatformFilter
 from .ratelimit import RedisRateLimiter
 from .routers import admin, analysis, auth, dashboards, data, config as config_router, me, sleep, special_read, sync, sync_special, workouts
 
@@ -40,6 +41,7 @@ def create_app(limiter=None) -> FastAPI:
     )
     if limiter is not None:
         app.state.limiter = limiter
+    app.add_middleware(PlatformFilter)
     if settings.cors_origins:
         app.add_middleware(
             CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True,

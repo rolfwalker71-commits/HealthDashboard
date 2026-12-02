@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from .catalog import types_by_id
 from .origin import union
+from .platform_filter import ALL
 from .models import DailyAggregate, HealthSample, User, as_utc
 
 
@@ -88,7 +89,12 @@ async def recompute_days(db: AsyncSession, user: User, data_type: str, days: set
         )
     )
     for d, rows in per_day.items():
-        db.add(DailyAggregate(user_id=user.id, type=data_type, day=d, **_stats(rows, cumulative)))
+        db.add(DailyAggregate(user_id=user.id, type=data_type, day=d, scope=ALL, **_stats(rows, cumulative)))
+        platforms = union(r[5] for r in rows)
+        if len(platforms) > 1:  # für den Plattform-Schalter zusätzlich je Plattform rechnen
+            for p in platforms:
+                db.add(DailyAggregate(user_id=user.id, type=data_type, day=d, scope=p,
+                                      **_stats([r for r in rows if r[5] == p], cumulative)))
 
 
 async def rebuild_user(db: AsyncSession, user: User) -> int:

@@ -2,6 +2,10 @@
 
 Entscheidungen 37–42 in `DECISIONS.md`. Alle Zahlen und Texte folgen den globalen Regeln: Schweizer Rechtschreibung, Datum `dd.mm.yyyy`, Zeit `hh:mm`.
 
+## Plattform-Schalter
+
+Oben auf Dashboard, Gesundheit, Aktivitäten, Analysen, Zielen und Familie: «Beide», «iOS», «Android». Die Wahl bleibt im Browser gespeichert und wirkt auf alle Werte und Kennzahlen dieser Seiten. Aktivitätsringe und EKG gibt es nur unter iOS. HRV in der Tagesform nutzt nur SDNN (Apple). Nach einem Update mit bereits vorhandenen Daten beider Plattformen am selben Tag einmal `POST /api/v1/data/rebuild` ausführen.
+
 ## Gestaltung
 
 - **Fläche und Karten:** neutraler Grund, weisse Karten ohne Rand, Rundung 22 px. Schlüssel in `apps/web/src/index.css` (hell und dunkel).

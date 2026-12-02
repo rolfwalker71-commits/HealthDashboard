@@ -258,7 +258,8 @@ class DailyAggregate(Base):
     duration_s: Mapped[float | None] = mapped_column(Float, nullable=True)
     primary_source: Mapped[str | None] = mapped_column(String(120), nullable=True)
     origins: Mapped[str | None] = mapped_column(String(40), nullable=True)  # kommagetrennt, siehe origin.py
-    __table_args__ = (UniqueConstraint("user_id", "type", "day", name="uq_daily_aggregates_user_type_day"),)
+    scope: Mapped[str] = mapped_column(String(16), default="all", server_default="all")  # siehe platform_filter.py
+    __table_args__ = (UniqueConstraint("user_id", "type", "day", "scope", name="uq_daily_aggregates_user_type_day"),)
 
 
 class Dashboard(Base):

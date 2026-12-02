@@ -112,6 +112,11 @@
     "clinical": "Clinical data",
     "profile": "Profile"
   },
+  "platform": {
+    "title": "Data shown",
+    "both": "Both",
+    "note": "All figures on this page come from {{name}} only. Coach, reports and notifications still use all data."
+  },
   "origin": {
     "label": "Data source: {{names}}"
   },
