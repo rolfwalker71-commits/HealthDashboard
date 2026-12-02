@@ -24,6 +24,7 @@ QUANTITY = [
     ("HeartRateVariabilitySDNN", "heart", "ms", "avg", "Herzfrequenzvariabilität (SDNN)", "Heart rate variability (SDNN)"),
     ("WalkingHeartRateAverage", "heart", "count/min", "avg", "Durchschnittlicher Gehpuls", "Walking heart rate average"),
     ("HeartRateRecoveryOneMinute", "heart", "count/min", "avg", "Herzfrequenzerholung (1 Minute)", "Heart rate recovery (1 min)"),
+    ("HeartRateVariabilityRMSSD", "heart", "ms", "avg", "Herzfrequenzvariabilität (RMSSD)", "Heart rate variability (RMSSD)"),
     ("VO2Max", "heart", "mL/kg/min", "avg", "VO₂max", "VO₂ max"),
     ("OxygenSaturation", "heart", "percent", "avg", "Sauerstoffsättigung", "Oxygen saturation"),
     ("BloodPressureSystolic", "heart", "mmHg", "avg", "Blutdruck systolisch", "Blood pressure systolic"),
@@ -207,6 +208,19 @@ SPECIAL = [
     ("HKCharacteristicTypeIdentifierFitzpatrickSkinType", "characteristic", "profile", "unsupported", "Hauttyp", "Skin type", "Eigenschaft; wird nicht übertragen"),
     ("HKCharacteristicTypeIdentifierWheelchairUse", "characteristic", "profile", "unsupported", "Rollstuhlnutzung", "Wheelchair use", "Eigenschaft; wird nicht übertragen"),
 ]
+# Android (Health Connect) liefert diese Typen; alle übrigen gibt es nur auf Apple. Die interne Kennung bleibt die
+# HealthKit-Kennung, die Android-App rechnet Werte in die hier angegebene Einheit um.
+HEALTH_CONNECT = {
+    *(f"HKQuantityTypeIdentifier{n}" for n in (
+        "HeartRate", "RestingHeartRate", "HeartRateVariabilityRMSSD", "VO2Max", "OxygenSaturation",
+        "BloodPressureSystolic", "BloodPressureDiastolic", "RespiratoryRate", "StepCount", "DistanceWalkingRunning",
+        "FlightsClimbed", "ActiveEnergyBurned", "PushCount", "BodyMass", "Height", "BodyFatPercentage", "LeanBodyMass",
+        "BodyTemperature", "BasalBodyTemperature", "BloodGlucose", "DietaryWater", "DietaryEnergyConsumed",
+        "DietaryCarbohydrates", "DietaryProtein", "DietaryFatTotal", "DietaryFatSaturated", "DietaryFiber",
+        "DietarySugar", "DietarySodium", "DietaryCaffeine")),
+    "HKCategoryTypeIdentifierSleepAnalysis", "HKWorkoutType", "HKWorkoutRoute",
+}
+ANDROID_ONLY = {"HKQuantityTypeIdentifierHeartRateVariabilityRMSSD"}
 SENSITIVE_GROUPS = {"reproductive", "symptoms", "clinical", "mindfulness"}
 
 
@@ -225,6 +239,9 @@ def build():
         types.append(dict(id=ident, kind=kind, group=group, unit=None, aggregation="none", sync=sync,
                           sensitive=group in SENSITIVE_GROUPS or kind in ("route", "ecg"), name={"de": de, "en": en}, note=note))
     ids = [t["id"] for t in types]
+    assert HEALTH_CONNECT <= set(ids), HEALTH_CONNECT - set(ids)
+    for t in types:
+        t["platforms"] = ([] if t["id"] in ANDROID_ONLY else ["apple_health"]) + (["health_connect"] if t["id"] in HEALTH_CONNECT else [])
     assert len(ids) == len(set(ids)), "doppelte Identifikatoren"
     return {
         "version": VERSION,
@@ -240,6 +257,7 @@ def main():
         ROOT / "packages/health-catalog/catalog.json",
         ROOT / "services/api/health_api/data/catalog.json",
         ROOT / "apps/ios/HealthSyncKit/Sources/HealthSyncKit/Resources/catalog.json",
+        ROOT / "apps/android/app/src/main/assets/catalog.json",
     ]
     check = "--check" in sys.argv
     for t in targets:

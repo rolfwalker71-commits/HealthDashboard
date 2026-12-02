@@ -5,6 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import { DeltaChip } from "../components/DeltaChip";
 import { AskCoachButton, HelpButton, MetricExplainer, groupRank } from "../components/Explain";
 import { MetricDetail } from "../components/MetricDetail";
+import { OriginBadge, TypeOrigins } from "../components/OriginBadge";
 import { usePanels } from "../components/Panels";
 import { ScrubGroup, Sparkline, useScrub } from "../components/Sparkline";
 import { MetricTile, Value, useMetricItems, type MetricItem } from "../components/MetricTile";
@@ -39,7 +40,7 @@ function Row({ item, index, onOpen }: { item: Item; index: number; onOpen: () =>
       className="panel hover-bg grid cursor-pointer grid-cols-[1fr_auto] items-center gap-x-5 gap-y-1 !rounded-[18px] px-5 py-3 md:grid-cols-[minmax(160px,230px)_minmax(150px,210px)_minmax(0,1fr)_110px]"
       style={{ "--ring": "var(--surface)" } as CSSProperties}>
       <div className="min-w-0">
-        <span className="block text-[15px] font-bold leading-tight">{item.name}</span>
+        <span className="flex flex-wrap items-center gap-1.5 text-[15px] font-bold leading-tight">{item.name}<OriginBadge origins={item.origins} /></span>
         <span className="muted block text-xs tabular-nums">{when || t("health.samples", { count: formatNumber(item.count, 0) })}</span>
       </div>
       <div className="flex flex-col items-end gap-1 md:items-start" style={{ color }}>
@@ -88,7 +89,7 @@ export function HealthListPage() {
 
   return (
     <div className="space-y-7">
-      <PageHeader title={t("nav.health")} actions={<AskCoachButton context={{ screen: "health" }} prompt={t("coach.prompt.health")} label={t("coach.askShort")} />} />
+      <PageHeader title={t("nav.health")} actions={<><TypeOrigins full /><AskCoachButton context={{ screen: "health" }} prompt={t("coach.prompt.health")} label={t("coach.askShort")} /></>} />
       {(types.data?.length ?? 0) === 0 ? <Empty>{t("health.noData")}</Empty> : (
         <>
           <div className="flex flex-wrap items-center gap-3">

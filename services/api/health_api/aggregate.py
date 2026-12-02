@@ -4,7 +4,7 @@ Regeln:
 - Tag = Kalendertag des Sample-Beginns in der Zeitzone des Benutzers.
 - Kumulative Typen (aggregation == "sum", z. B. Schritte): Mehrere Quellen (iPhone, Apple Watch,
   Drittanbieter) zählen dieselben Bewegungen. Pro Tag wird deshalb EINE primäre Quelle gewählt
-  (bevorzugt eine «Watch», sonst die Quelle mit der grössten Summe); die übrigen werden nicht addiert.
+  (bevorzugt eine «Watch», sonst die Quelle mit der grössten Summe); die übrigen werden nicht addiert. Die Herkunftsangabe nennt trotzdem alle liefernden Plattformen.
 - Diskrete Typen (avg/latest): Statistik über alle Samples des Tages.
 - Fehlende Tage erzeugen keine Zeile (nicht als 0 interpretieren).
 Alles ist aus den Rohdaten reproduzierbar (`rebuild_user`).
@@ -17,6 +17,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .catalog import types_by_id
+from .origin import union
 from .models import DailyAggregate, HealthSample, User, as_utc
 
 
@@ -35,25 +36,31 @@ def _day_bounds(day: date, tz: ZoneInfo) -> datetime:
     return datetime.combine(day, time.min, tzinfo=tz).astimezone(UTC)
 
 
-def _stats(rows: list[tuple[datetime, datetime, float | None, str | None, str | None]], cumulative: bool):
+def _stats(rows: list[tuple[datetime, datetime, float | None, str | None, str | None, str]], cumulative: bool):
     values = [r[2] for r in rows if r[2] is not None]
     duration = sum(max((as_utc(r[1]) - as_utc(r[0])).total_seconds(), 0) for r in rows)
     primary = None
     if cumulative and values:
         by_src: dict[str, float] = defaultdict(float)
-        for _, _, v, name, _dev in rows:
+        watches = set()
+        for _, _, v, name, dev, _origin in rows:
             if v is not None:
                 by_src[name or "?"] += v
-        watch = {k: v for k, v in by_src.items() if "watch" in k.lower()}
+                if "watch" in f"{name} {dev}".lower():
+                    watches.add(name or "?")
+        watch = {k: v for k, v in by_src.items() if k in watches}
         pool = watch or by_src
         primary = max(pool, key=lambda k: pool[k])
-        values = [r[2] for r in rows if r[2] is not None and (r[3] or "?") == primary]
+        used = [r for r in rows if r[2] is not None and (r[3] or "?") == primary]
+        values = [r[2] for r in used]
+    # Alle Plattformen, die an diesem Tag Daten geliefert haben (auch wenn bei Summen nur eine Quelle zählt).
+    origins = ",".join(union(r[5] for r in rows))
     if values:
         total = sum(values)
         return dict(count=len(rows), sum=total, min=min(values), max=max(values),
-                    avg=total / len(values), duration_s=duration, primary_source=primary)
+                    avg=total / len(values), duration_s=duration, primary_source=primary, origins=origins)
     return dict(count=len(rows), sum=None, min=None, max=None, avg=None, duration_s=duration,
-                primary_source=None)
+                primary_source=None, origins=origins)
 
 
 async def recompute_days(db: AsyncSession, user: User, data_type: str, days: set[date]) -> None:
@@ -66,7 +73,7 @@ async def recompute_days(db: AsyncSession, user: User, data_type: str, days: set
     hi = _day_bounds(max(days) + timedelta(days=1), tz)
     result = await db.execute(
         select(HealthSample.start_at, HealthSample.end_at, HealthSample.value,
-               HealthSample.source_name, HealthSample.source_device)
+               HealthSample.source_name, HealthSample.source_device, HealthSample.origin)
         .where(HealthSample.user_id == user.id, HealthSample.type == data_type,
                HealthSample.start_at >= lo, HealthSample.start_at < hi)
     )

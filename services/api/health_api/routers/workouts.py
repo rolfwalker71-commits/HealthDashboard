@@ -10,6 +10,7 @@ from ..aggregate import user_tz
 from ..db import get_session
 from ..deps import current_user
 from ..sharing import GPS, WORKOUT, Scope, data_scope
+from ..origin import merge_workouts, union
 from ..geo import Pt, process_route
 from ..models import HealthSample, RoutePoint, User, UserPreference, Workout, WorkoutRoute, WorkoutStatistic, as_utc
 from ..schemas import PreferencesIn, WorkoutDetail, WorkoutStatOut, WorkoutSummary, ZoneOut
@@ -74,7 +75,8 @@ async def list_workouts(
         q = q.where(Workout.activity_name == activity)
     if min_distance_km is not None:
         q = q.where(Workout.distance_m >= min_distance_km * 1000)
-    return list(await db.scalars(q.order_by(Workout.start_at.desc()).limit(limit).offset(offset)))
+    rows = merge_workouts(await db.scalars(q.order_by(Workout.start_at.desc())))
+    return rows[offset:offset + limit]
 
 
 @router.get("/workouts/summary")
@@ -94,7 +96,7 @@ async def workouts_summary(
         q = q.where(Workout.start_at < datetime.combine(end + timedelta(days=1), time.min, tzinfo=tz).astimezone(UTC))
     from ..seriesutil import bucket_start
     acc: dict[tuple[str, str], dict] = defaultdict(lambda: dict(count=0, duration_s=0.0, distance_m=0.0, energy_kcal=0.0, ascent_m=0.0))
-    for w in await db.scalars(q):
+    for w in merge_workouts(await db.scalars(q.order_by(Workout.start_at))):
         d = as_utc(w.start_at).astimezone(tz).date()
         key = "all" if group == "none" else bucket_start(d, group).isoformat()
         a = acc[(key, w.activity_name)]
@@ -147,6 +149,12 @@ async def workout_detail(workout_id: uuid.UUID, scope: Scope = Depends(data_scop
     max_hr = await _max_hr(db, user)
     hr = await _hr_samples(db, user, w)
     base = WorkoutSummary.model_validate(w).model_dump()
+    # Herkunft auch hier: dasselbe Training kann zusätzlich von der anderen Plattform vorliegen.
+    near = await db.scalars(select(Workout).where(
+        Workout.user_id == user.id, Workout.start_at >= w.start_at - timedelta(days=1), Workout.start_at <= w.end_at))
+    for group in [merge_workouts([w, other]) for other in near if other.id != w.id and other.origin != w.origin]:
+        if len(group) == 1:
+            base["origins"] = union([*base["origins"], *group[0].origins])
     return WorkoutDetail(**base, statistics=[WorkoutStatOut.model_validate(s) for s in stats],
                          zones=zones_for(hr, max_hr, w.end_at), max_hr_setting=max_hr)
 

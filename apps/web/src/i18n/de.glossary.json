@@ -10,7 +10,7 @@
       "activity": {
         "title": "Aktivität",
         "intro": "Schritte, Distanzen, Energie, Trainingsminuten und Stehzeiten zeigen, wie viel du dich im Alltag und beim Training bewegst. So erkennst du Gewohnheiten und Veränderungen über Wochen.",
-        "how": "Schau auf Wochen statt auf einzelne Tage: Wochenende, Ferien und Bürotage unterscheiden sich deutlich. Energiewerte sind Schätzungen. Liefern iPhone und Uhr dieselben Werte, zählt pro Tag eine primäre Quelle.",
+        "how": "Schau auf Wochen statt auf einzelne Tage: Wochenende, Ferien und Bürotage unterscheiden sich deutlich. Energiewerte sind Schätzungen. Liefern Telefon und Uhr dieselben Werte, zählt pro Tag eine primäre Quelle.",
         "watch": "Wenn dir Bewegung ungewohnt schwerfällt oder bei Belastung Brustenge, Schwindel oder starke Atemnot auftreten, lass das ärztlich abklären."
       },
       "sleep": {
@@ -39,7 +39,7 @@
       },
       "nutrition": {
         "title": "Ernährung",
-        "intro": "Energie, Nährstoffe, Wasser und Koffein, so wie sie eine Ernährungs-App in Apple Health einträgt. Ohne Protokoll bleiben diese Werte leer.",
+        "intro": "Energie, Nährstoffe, Wasser und Koffein, so wie sie eine Ernährungs-App in Apple Health oder Health Connect einträgt. Ohne Protokoll bleiben diese Werte leer.",
         "how": "Die Werte sind nur so vollständig wie dein Protokoll: nicht erfasste Mahlzeiten fehlen, und Mengenangaben in Apps sind Schätzungen. Ein einzelner Tag sagt wenig; im Wochenschnitt wird das Bild verlässlicher.",
         "watch": "Bei ungewollten starken Gewichtsveränderungen, anhaltendem Appetitverlust oder wenn dich das Protokollieren belastet, sprich mit einer Fachperson."
       },
@@ -88,6 +88,11 @@
       "HeartRateVariabilitySDNN": {
         "what": "Wie stark die Abstände zwischen deinen Herzschlägen schwanken, in Millisekunden (SDNN). Die Uhr misst das in Ruhe und im Schlaf.",
         "reading": "HRV ist sehr individuell, sinnvoll ist nur der Vergleich mit deinem eigenen Schnitt. Höher als üblich deutet meist auf gute Erholung hin. Werte verschiedener Geräte sind nicht vergleichbar.",
+        "influences": "Schlaf, Stress, Alkohol, Training, Krankheit, Alter und Tageszeit."
+      },
+      "HeartRateVariabilityRMSSD": {
+        "what": "Wie stark sich aufeinanderfolgende Abstände zwischen deinen Herzschlägen unterscheiden, in Millisekunden (RMSSD). Diesen Wert liefert Android über Health Connect.",
+        "reading": "HRV ist sehr individuell, sinnvoll ist nur der Vergleich mit deinem eigenen Schnitt. RMSSD ist nicht mit dem SDNN-Wert von Apple vergleichbar.",
         "influences": "Schlaf, Stress, Alkohol, Training, Krankheit, Alter und Tageszeit."
       },
       "WalkingHeartRateAverage": {
@@ -150,12 +155,12 @@
         "influences": "Genauigkeit der Schätzung, Trainingsumfang, Alter und Gewicht."
       },
       "StepCount": {
-        "what": "Die Zahl deiner Schritte. iPhone und Uhr zählen sie über Bewegungssensoren.",
+        "what": "Die Zahl deiner Schritte. Telefon und Uhr zählen sie über Bewegungssensoren.",
         "reading": "Die Marke 10’000 ist eine Faustregel, kein medizinischer Grenzwert; schon weniger bringt vielen etwas. Vergleiche mit deinem eigenen Schnitt, vor allem über Wochen.",
-        "influences": "Arbeitstag oder Wochenende, Wetter, Ferien, Trainings und ob du das iPhone mitträgst."
+        "influences": "Arbeitstag oder Wochenende, Wetter, Ferien, Trainings und ob du das Telefon mitträgst."
       },
       "DistanceWalkingRunning": {
-        "what": "Die Strecke, die du zu Fuss oder laufend zurücklegst. iPhone und Uhr schätzen sie aus Schritten und Schrittlänge, die Uhr im Freien auch per GPS.",
+        "what": "Die Strecke, die du zu Fuss oder laufend zurücklegst. Telefon und Uhr schätzen sie aus Schritten und Schrittlänge, die Uhr im Freien auch per GPS.",
         "reading": "Ein höherer Wert heisst mehr Bewegung. Mit GPS ist die Strecke genauer als aus der Schrittzahl allein.",
         "influences": "Gehtempo, Schrittlänge, GPS-Empfang und Trainingsumfang."
       },
@@ -190,7 +195,7 @@
         "influences": "Schwimmstil, Technik, Bahnlänge, Ermüdung und Tempo."
       },
       "FlightsClimbed": {
-        "what": "Die Zahl der Stockwerke, die du hinaufgestiegen bist. iPhone und Uhr messen sie mit einem Luftdrucksensor; ein Stockwerk entspricht etwa 3 Metern Höhe.",
+        "what": "Die Zahl der Stockwerke, die du hinaufgestiegen bist. Telefon und Uhr messen sie mit einem Luftdrucksensor; ein Stockwerk entspricht etwa 3 Metern Höhe.",
         "reading": "Ein höherer Wert heisst mehr Steigungen und Treppen. Vergleiche mit deinem eigenen Schnitt.",
         "influences": "Wohn- und Arbeitsort, Lift oder Treppe, Wanderungen und Höhenmeter beim Training."
       },
@@ -813,7 +818,7 @@
       },
       "sources": {
         "title": "Mehrere Quellen",
-        "body": "iPhone, Uhr, Waage und Apps liefern teils dieselben Werte. Damit nichts doppelt gezählt wird, gilt pro Tag eine primäre Quelle. Die Auswahl erfolgt automatisch; deshalb können Summen leicht von anderen Apps abweichen."
+        "body": "Telefon, Uhr, Waage und Apps liefern teils dieselben Werte. Damit nichts doppelt gezählt wird, gilt pro Tag eine primäre Quelle. Die Auswahl erfolgt automatisch; deshalb können Summen leicht von anderen Apps abweichen."
       }
     }
   }

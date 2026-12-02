@@ -1,5 +1,7 @@
 # Tests
 
+**02.12.2026 (Android, Herkunft):** 270 Backend-Tests auf PostgreSQL 17 bestanden (Stand vor der letzten Änderung an der Herkunftsangabe, danach 33 betroffene Tests auf SQLite), Ruff; 112 Web-Unit-Tests, Typprüfung; 8 Android-Unit-Tests; Emulator Android 16: Anmeldung, Freigaben, Synchronisation (71 Einträge, zweiter Lauf 0), Release-APK ohne Duplikate; Web-Anzeige im Browser geprüft. Playwright lokal **nicht** gelaufen (Browser nicht installiert). Kein echtes Android-Gerät.
+
 Stand: 10.10.2026. Lokal ausgeführt (Python 3.13 per uv): 235 Backend-Tests bestanden, 5 übersprungen (SQLite; PostgreSQL 17 mit RLS ausser Reichweite dieses Laufs), Ruff; 95 Web-Unit-Tests, 94 Web-E2E-Läufe (47 Tests je Desktop und iPhone-Ansicht, Playwright); Swift-Tests unverändert (99, Stand 09.10.2026).
 
 | Bereich | Wo | Status |

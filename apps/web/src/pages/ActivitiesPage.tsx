@@ -6,6 +6,7 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { TrainingLoadPanel } from "../components/insights/TrainingLoadPanel";
+import { OriginBadge } from "../components/OriginBadge";
 import { Rings } from "../components/Rings";
 import { Button, Card, Empty, ErrorBox, PageHeader, Segmented, Select, Spinner } from "../components/ui";
 import { api } from "../lib/api";
@@ -55,7 +56,7 @@ export function ActivitiesPage() {
 
       {(rings.data?.length ?? 0) > 0 && (
         <Card>
-          <h2 className="mb-3 font-medium">{t("rings.title")}</h2>
+          <h2 className="mb-3 flex items-center gap-2 font-medium">{t("rings.title")}<OriginBadge origins={["apple_health"]} /></h2>
           <div className="flex gap-4 overflow-x-auto pb-1">
             {rings.data!.map((r) => (
               <figure key={r.day} className="flex shrink-0 flex-col items-center gap-1"><Rings ring={r} size={72} /><figcaption className="muted text-xs">{formatDay(r.day).slice(0, 5)}</figcaption></figure>))}
@@ -76,7 +77,7 @@ export function ActivitiesPage() {
                   <Icon className="size-6 shrink-0 text-brand-600" aria-hidden />
                   <div className="min-w-0 flex-1">
                     <div className="font-medium">{sportLabel(t, w.activity_name)}{w.has_route && <span className="muted ml-2 text-xs">· {t("workouts.route")}</span>}</div>
-                    <div className="muted text-xs">{formatDateTime(w.start_at, user?.timezone)}</div>
+                    <div className="muted flex items-center gap-2 text-xs">{formatDateTime(w.start_at, user?.timezone)}<OriginBadge origins={w.origins} /></div>
                   </div>
                   <div className="text-right text-sm">
                     {w.distance_m ? <div className="font-medium">{formatNumber(w.distance_m / 1000, 2)} km</div> : null}

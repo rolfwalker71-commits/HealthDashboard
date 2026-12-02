@@ -107,7 +107,7 @@ export function rankUnusual(items: { type: string; stats: SparkStats }[], limit 
 const DIRECTION: Record<string, 1 | -1> = {
   RestingHeartRate: -1, HeartRateVariabilitySDNN: 1, HeartRateRecoveryOneMinute: 1, VO2Max: 1, OxygenSaturation: 1,
   StepCount: 1, ActiveEnergyBurned: 1, AppleExerciseTime: 1, AppleStandTime: 1, FlightsClimbed: 1, DistanceWalkingRunning: 1,
-  TimeInDaylight: 1, WalkingSpeed: 1, AppleWalkingSteadiness: 1, SixMinuteWalkTestDistance: 1,
+  TimeInDaylight: 1, HeartRateVariabilityRMSSD: 1, WalkingSpeed: 1, AppleWalkingSteadiness: 1, SixMinuteWalkTestDistance: 1,
   WalkingAsymmetryPercentage: -1, WalkingDoubleSupportPercentage: -1, AppleSleepingBreathingDisturbances: -1,
 };
 export function goodDirection(type: string): 1 | -1 | 0 {

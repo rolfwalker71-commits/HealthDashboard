@@ -190,5 +190,7 @@ def test_catalog_copies_are_current():
     import pathlib
     here = pathlib.Path(__file__).resolve()
     src = here.parents[3] / "packages/health-catalog/catalog.json"
-    dst = here.parents[1] / "health_api/data/catalog.json"
-    assert src.read_text() == dst.read_text(), "python3 packages/health-catalog/generate.py ausführen"
+    for copy in (here.parents[1] / "health_api/data/catalog.json",
+                 here.parents[3] / "apps/android/app/src/main/assets/catalog.json",
+                 here.parents[3] / "apps/ios/HealthSyncKit/Sources/HealthSyncKit/Resources/catalog.json"):
+        assert src.read_text() == copy.read_text(), "python3 packages/health-catalog/generate.py ausführen"

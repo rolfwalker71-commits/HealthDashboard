@@ -1,3 +1,4 @@
+import { TypeOrigins } from "../OriginBadge";
 import { ChevronDown, ClipboardCheck, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -60,7 +61,7 @@ export function CheckupCard({ className = "" }: { className?: string }) {
     <section className={`panel flex flex-col gap-4 p-5 ${className}`} aria-label={t("checkup.title")}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-base font-bold"><ClipboardCheck className="size-5" aria-hidden />{t("checkup.title")}</h2>
+          <h2 className="flex items-center gap-2 text-base font-bold"><ClipboardCheck className="size-5" aria-hidden />{t("checkup.title")}<TypeOrigins /></h2>
           <p className="muted mt-0.5 text-sm">{t("checkup.subtitle")}</p>
         </div>
         {ai.data?.enabled && (

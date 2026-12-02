@@ -10,7 +10,7 @@
       "activity": {
         "title": "Activity",
         "intro": "Steps, distances, energy, exercise minutes and standing time show how much you move in everyday life and during workouts. This helps you spot habits and changes over weeks.",
-        "how": "Look at weeks rather than single days: weekends, holidays and office days differ clearly. Energy values are estimates. When iPhone and watch deliver the same values, one primary source counts per day.",
+        "how": "Look at weeks rather than single days: weekends, holidays and office days differ clearly. Energy values are estimates. When phone and watch deliver the same values, one primary source counts per day.",
         "watch": "If movement feels unusually hard, or chest tightness, dizziness or severe shortness of breath occur during exertion, have it checked by a doctor."
       },
       "sleep": {
@@ -28,7 +28,7 @@
       "mobility": {
         "title": "Mobility",
         "intro": "Walking pace, step length, walking steadiness and stair climbing, estimated by the iPhone from your movement. They give a picture of how safe and mobile you are on the move.",
-        "how": "The values only arise when you carry your iPhone while walking; bag, shoes and surface affect them. The trend over weeks counts, not a single walk.",
+        "how": "The values only arise when you carry your phone while walking; bag, shoes and surface affect them. The trend over weeks counts, not a single walk.",
         "watch": "If you feel increasingly unsteady when walking, stumble more often or have fallen, have it checked by a doctor."
       },
       "respiratory": {
@@ -88,6 +88,11 @@
       "HeartRateVariabilitySDNN": {
         "what": "How much the time between your heartbeats varies, in milliseconds (SDNN). The watch measures it at rest and during sleep.",
         "reading": "HRV is very individual, so only the comparison with your own average is meaningful. Higher than usual generally points to good recovery. Values from different devices are not comparable.",
+        "influences": "Sleep, stress, alcohol, training, illness, age and time of day."
+      },
+      "HeartRateVariabilityRMSSD": {
+        "what": "How much successive intervals between your heartbeats differ, in milliseconds (RMSSD). Android provides this value through Health Connect.",
+        "reading": "HRV is very individual, so only the comparison with your own average is meaningful. RMSSD is not comparable with the SDNN value from Apple.",
         "influences": "Sleep, stress, alcohol, training, illness, age and time of day."
       },
       "WalkingHeartRateAverage": {
@@ -150,12 +155,12 @@
         "influences": "Accuracy of the estimate, amount of training, age and weight."
       },
       "StepCount": {
-        "what": "The number of your steps. iPhone and watch count them with motion sensors.",
+        "what": "The number of your steps. Phone and watch count them with motion sensors.",
         "reading": "The mark of 10,000 is a rule of thumb, not a medical limit; even fewer steps help many people. Compare with your own average, over weeks.",
-        "influences": "Workday or weekend, weather, holidays, workouts and whether you carry your iPhone."
+        "influences": "Workday or weekend, weather, holidays, workouts and whether you carry your phone."
       },
       "DistanceWalkingRunning": {
-        "what": "The distance you cover on foot or running. iPhone and watch estimate it from steps and stride length, the watch also uses GPS outdoors.",
+        "what": "The distance you cover on foot or running. Phone and watch estimate it from steps and stride length, the watch also uses GPS outdoors.",
         "reading": "A higher value means more movement. With GPS the distance is more accurate than from step count alone.",
         "influences": "Pace, stride length, GPS reception and amount of training."
       },
@@ -190,7 +195,7 @@
         "influences": "Swim style, technique, pool length, fatigue and pace."
       },
       "FlightsClimbed": {
-        "what": "The number of flights of stairs you climbed. iPhone and watch measure them with a barometric sensor; one flight is about 3 metres of height.",
+        "what": "The number of flights of stairs you climbed. Phone and watch measure them with a barometric sensor; one flight is about 3 metres of height.",
         "reading": "A higher value means more climbing and stairs. Compare with your own average.",
         "influences": "Where you live and work, lift or stairs, hikes and elevation during workouts."
       },
@@ -548,7 +553,7 @@
         "what": "Vitamin B1, important for energy metabolism and nerves. The value only appears if a nutrition app records it."
       },
       "EnvironmentalAudioExposure": {
-        "what": "The average noise level around you, in dB(A). iPhone and watch measure it with the microphone.",
+        "what": "The average noise level around you, in dB(A). Phone and watch measure it with the microphone.",
         "reading": "Guideline: over hours, levels from about 80 to 85 dB(A) can harm hearing; the louder, the shorter the safe time. A normal conversation is about 60 dB(A).",
         "influences": "Traffic, events, workshop, sport and the position of the watch or iPhone."
       },

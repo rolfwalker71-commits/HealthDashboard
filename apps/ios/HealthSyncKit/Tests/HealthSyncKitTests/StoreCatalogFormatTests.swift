@@ -91,7 +91,7 @@ struct CatalogTests {
         #expect(Set(catalog.adapterTypes.map(\.id)) == [
             AdapterID.workout, AdapterID.route, AdapterID.ecg, AdapterID.activitySummary])
         let all = catalog.syncTypes.count + catalog.adapterTypes.count + catalog.unsupportedTypes.count + catalog.localOnlyTypes.count
-        #expect(all == catalog.types.count)
+        #expect(all == catalog.types.count - 1)  // ohne HRV (RMSSD), die nur Android liefert
     }
 
     @Test func importTypesAreSyncPlusAdapterOnly() throws {

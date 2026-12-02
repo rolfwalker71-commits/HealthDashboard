@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Chart } from "../components/Chart";
+import { OriginBadge } from "../components/OriginBadge";
 import { RouteChart } from "../components/RouteCharts";
 import { RouteMap } from "../components/RouteMap";
 import { Button, Card, Empty, ErrorBox, PageHeader, Spinner } from "../components/ui";
@@ -69,7 +70,7 @@ export function WorkoutDetailPage() {
     <div className="space-y-4">
       <Link to="/aktivitaeten" className="muted inline-flex min-h-9 items-center gap-1 text-sm"><ArrowLeft className="size-4" aria-hidden />{t("nav.activities")}</Link>
       <PageHeader title={sportLabel(t, d.activity_name)} />
-      <p className="muted -mt-3 text-sm">{formatDateTime(d.start_at, user?.timezone)} – {formatDateTime(d.end_at, user?.timezone).slice(11)}{d.source_name ? ` · ${d.source_name}` : ""}</p>
+      <p className="muted -mt-3 text-sm">{formatDateTime(d.start_at, user?.timezone)} – {formatDateTime(d.end_at, user?.timezone).slice(11)}{d.source_name ? ` · ${d.source_name}` : ""} <OriginBadge origins={d.origins} full className="ml-1 align-middle" /></p>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {stats.map(([k, v]) => <Card key={k} className="panel-tone"><dt className="muted text-xs">{k}</dt><dd className="stat-value mt-1 text-4xl text-[var(--tone,var(--accent))]">{v}</dd></Card>)}
       </dl>

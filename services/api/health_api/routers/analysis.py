@@ -11,6 +11,7 @@ from ..catalog import types_by_id
 from ..db import get_session
 from ..deps import current_user
 from ..sharing import Scope, data_scope
+from ..origin import merge_workouts
 from ..models import DailyAggregate, User, Workout, as_utc
 from ..aggregate import user_tz
 from ..routers.sleep import load_nights
@@ -58,7 +59,7 @@ async def _daily_virtual(db: AsyncSession, user: User, type_: str, start: date |
             elif type_ == "virtual:sleep_efficiency" and n["efficiency"]:
                 out[n["date"]] = n["efficiency"]
         return out
-    for w in await db.scalars(select(Workout).where(Workout.user_id == user.id)):
+    for w in merge_workouts(await db.scalars(select(Workout).where(Workout.user_id == user.id).order_by(Workout.start_at))):
         d = as_utc(w.start_at).astimezone(tz).date()
         if (start and d < start) or (end and d > end):
             continue

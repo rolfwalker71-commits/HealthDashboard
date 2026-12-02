@@ -7,7 +7,8 @@ from statistics import mean
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ..models import ActivitySummary, SyncState, User, Workout, as_utc
+from ..models import ActivitySummary, DailyAggregate, SyncState, User, Workout, as_utc
+from ..origin import merge_workouts, union
 from ..routers.analysis import load_series
 from ..routers.sleep import load_nights
 from ..sleep import regularity
@@ -59,7 +60,7 @@ async def _workouts(db: AsyncSession, user: User, start: date, end: date) -> dic
     hi = datetime.combine(end + timedelta(days=1), time.min, tzinfo=tz).astimezone(UTC)
     rows = await db.scalars(select(Workout).where(Workout.user_id == user.id, Workout.start_at >= lo, Workout.start_at < hi))
     by: dict[str, dict] = defaultdict(lambda: dict(count=0, distance_km=0.0, duration_min=0.0, energy_kcal=0.0))
-    for w in rows:
+    for w in merge_workouts(rows):
         g = by[w.activity_name]
         g["count"] += 1
         g["distance_km"] += (w.distance_m or 0) / 1000
@@ -158,6 +159,17 @@ def missing_summary(core: dict) -> list[dict]:
     return out
 
 
+async def _sources(db: AsyncSession, user: User, start: date, end: date) -> list[str]:
+    """Plattformen, deren Daten im Zeitraum vorliegen (Tageswerte und Trainings)."""
+    days = await db.scalars(select(DailyAggregate.origins).where(
+        DailyAggregate.user_id == user.id, DailyAggregate.day >= start, DailyAggregate.day <= end).distinct())
+    tz = tz_of(user)
+    workouts = await db.scalars(select(Workout.origin).where(
+        Workout.user_id == user.id, Workout.start_at >= datetime.combine(start, time.min, tzinfo=tz).astimezone(UTC),
+        Workout.start_at < datetime.combine(end + timedelta(days=1), time.min, tzinfo=tz).astimezone(UTC)).distinct())
+    return union([*days, *workouts])
+
+
 async def build_report_data(db: AsyncSession, user: User, kind: str, start: date, end: date,
                             prev: tuple[date, date]) -> dict:
     cur = await compute_core(db, user, start, end)
@@ -169,4 +181,5 @@ async def build_report_data(db: AsyncSession, user: User, kind: str, start: date
         previous_period=dict(start=prev[0].isoformat(), end=prev[1].isoformat()),
         timezone=user.timezone, data_as_of=asof.isoformat() if asof else None,
         metrics=cur, trends=trends(cur, pre), missing=missing_summary(cur),
+        sources=await _sources(db, user, start, end),
     )

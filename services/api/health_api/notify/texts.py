@@ -8,7 +8,7 @@ T: dict[str, dict[str, str]] = {
     "de": {
         "app": "Health Analytics",
         "sync_problem.title": "Synchronisation prüfen",
-        "sync_problem.body": "Seit mehr als 48 Stunden wurden keine neuen Daten synchronisiert. Öffne die Health Sync App auf deinem iPhone, damit die Daten wieder aktuell sind.",
+        "sync_problem.body": "Seit mehr als 48 Stunden wurden keine neuen Daten synchronisiert. Öffne die Health-Sync-App auf deinem Telefon, damit die Daten wieder aktuell sind.",
         "import_error.title": "Hinweis zum Datenimport",
         "import_error.body": "Beim Import sind {count} technische Meldungen aufgetreten. Details findest du unter Einstellungen > Synchronisation.",
         "report_ready.title": "Bericht fertig",
@@ -72,7 +72,7 @@ T: dict[str, dict[str, str]] = {
     "en": {
         "app": "Health Analytics",
         "sync_problem.title": "Check synchronisation",
-        "sync_problem.body": "No new data has been synchronised for more than 48 hours. Open the Health Sync app on your iPhone to bring your data up to date.",
+        "sync_problem.body": "No new data has been synchronised for more than 48 hours. Open the Health Sync app on your phone to bring your data up to date.",
         "import_error.title": "Note on data import",
         "import_error.body": "{count} technical messages occurred during import. Details are under Settings > Synchronisation.",
         "report_ready.title": "Report ready",

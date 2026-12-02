@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { OriginBadge, TypeOrigins } from "./OriginBadge";
 import { Rings } from "./Rings";
 import { api } from "../lib/api";
 import { formatDate, formatDay, formatDuration, formatNumber, isoDay } from "../lib/format";
@@ -52,6 +53,11 @@ export function WidgetCard({ widget, timeZone, rangeOverride = null, compare = f
   const head = (
     <div className="flex items-start justify-between gap-2">
       <h2 className={`panel-title truncate ${solid ? "!text-white" : ""}`}>{title}</h2>
+      <span className="mr-auto">
+        {type && <TypeOrigins types={[type]} />}
+        {widget.kind === "sleep" && <TypeOrigins types={["HKCategoryTypeIdentifierSleepAnalysis"]} />}
+        {widget.kind === "activity_rings" && <OriginBadge origins={["apple_health"]} />}
+      </span>
       {widget.kind === "workouts" && <Link to="/aktivitaeten" className={link}>{t("common.details")}</Link>}
       {widget.kind === "sleep" && <Link to="/gesundheit/schlaf" className={link}>{t("common.details")}</Link>}
       {type && <button type="button" onClick={() => openMetric(type)} className={link}>{t("common.details")}</button>}
@@ -230,6 +236,7 @@ function WorkoutsBody({ timeZone }: { timeZone: string }) {
     <ul className="space-y-2 text-sm">{q.data.map((w) => { const I = sportIcon(w.activity_name); return (
       <li key={w.id}><Link to={`/aktivitaeten/${w.id}`} className="flex items-center gap-2"><I className="size-4 text-brand-600" aria-hidden />
         <span className="flex-1 truncate">{t(`sport.${w.activity_name}`, { defaultValue: w.activity_name })}</span>
+        <OriginBadge origins={w.origins} />
         <span className="muted text-xs">{w.distance_m ? `${formatNumber(w.distance_m / 1000, 1)} km` : formatDuration(w.duration_s)}{w.distance_m && w.activity_name === "running" ? ` · ${formatPace(w.duration_s / (w.distance_m / 1000))}` : ""} · {formatDay(new Date(w.start_at).toLocaleDateString("sv-SE", { timeZone }))}</span></Link></li>); })}</ul>
   );
 }

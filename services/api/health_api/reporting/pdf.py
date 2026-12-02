@@ -13,6 +13,7 @@ from reportlab.pdfgen import canvas as rl_canvas
 from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 from xml.sax.saxutils import escape
 
+from ..origin import source_names
 from .fmt import fmt_date, fmt_dt, fmt_hours, fmt_num, lang_of, tz_of
 from .texts import sport_label, tr
 
@@ -191,6 +192,8 @@ def render_pdf(report, user, lang: str | None = None) -> bytes:
     flow.append(_p(f'{t("footer.period")}: {period}', st["body"]))
     flow.append(_p(f'{t("footer.user")}: {user.display_name}', st["body"]))
     flow.append(_p(f'{t("footer.asof")}: {asof}', st["body"]))
+    if data.get("sources"):  # ältere Berichte haben die Angabe nicht
+        flow.append(_p(f'{t("footer.sources")}: {source_names(data["sources"])}', st["body"]))
     flow.append(_p(t("generated", when=fmt_dt(report.created_at, tz)), st["small"]))
     flow.append(Spacer(1, 6))
     flow.append(_p(t("disclaimer"), st["small"]))

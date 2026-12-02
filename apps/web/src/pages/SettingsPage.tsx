@@ -8,6 +8,8 @@ import { formatDateTime, formatNumber } from "../lib/format";
 import { isOfflineEnabled, setOfflineEnabled } from "../lib/offline";
 import { applyTheme, getTheme, type Theme } from "../lib/theme";
 import { useCatalogMap } from "../lib/queries";
+import { OriginBadge } from "../components/OriginBadge";
+import { originOfPlatform } from "../lib/origin";
 import type { Device, SessionInfo, SyncStatus } from "../lib/types";
 import { setLanguage } from "../i18n";
 import { AdminPanel } from "./AdminPage";
@@ -73,6 +75,8 @@ function Profile() {
   );
 }
 
+const originList = (platform: string | undefined) => { const o = originOfPlatform(platform ?? ""); return o ? [o] : []; };
+
 function Devices() {
   const { t } = useTranslation();
   const { user } = useAuth();
@@ -87,7 +91,7 @@ function Devices() {
       <p className="muted text-sm">{t("settings.devicesHelp")}</p>
       {list.length === 0 ? <Empty>{t("settings.noDevices")}</Empty> : list.map((d) => (
         <Card key={d.id} className="flex flex-wrap items-center justify-between gap-3">
-          <div><div className="font-medium">{d.name}</div>
+          <div><div className="flex items-center gap-2 font-medium">{d.name}<OriginBadge origins={originList(d.platform)} full /></div>
             <div className="muted text-xs">{[d.platform, d.model, d.app_version && `v${d.app_version}`].filter(Boolean).join(" · ")}</div>
             <div className="muted text-xs">{t("settings.lastSeen")}: {d.last_seen_at ? formatDateTime(d.last_seen_at, user?.timezone) : "–"}</div></div>
           <Button variant="danger" onClick={() => { if (confirm(t("settings.confirmRevoke", { name: d.name }))) revoke.mutate(d.id); }}>{t("settings.revoke")}</Button>

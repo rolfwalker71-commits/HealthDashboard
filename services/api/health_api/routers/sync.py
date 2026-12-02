@@ -10,6 +10,7 @@ from ..aggregate import local_day, recompute_days, user_tz
 from ..catalog import load_catalog, types_by_id
 from ..db import get_session
 from ..deps import current_user
+from ..origin import origin_for
 from ..models import (
     Device, HealthSample, SyncBatch, SyncDeletion, SyncError, SyncState, User, as_utc,
 )
@@ -55,6 +56,20 @@ async def upload_batch(
         if as_utc(s.end) < as_utc(s.start):
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Ende liegt vor dem Beginn.")
 
+    tz = user_tz(user)
+    affected_days = set()
+
+    async def drop_records(ids: list[str]) -> int:
+        """Entfernt alle Samples der genannten Quell-Records dieses Typs und merkt die betroffenen Tage."""
+        if not ids:
+            return 0
+        cond = (HealthSample.user_id == user.id, HealthSample.type == body.data_type,
+                HealthSample.source_record_id.in_(ids))
+        affected_days.update(local_day(g, tz) for g in await db.scalars(select(HealthSample.start_at).where(*cond)))
+        return (await db.execute(delete(HealthSample).where(*cond))).rowcount or 0
+
+    removed = await drop_records(body.deleted_record_ids)
+    replaced = await drop_records(body.replaced_record_ids)  # danach unten neu angelegt
     incoming = {s.hk_uuid: s for s in body.samples}  # doppelte UUIDs im selben Batch zusammenfassen
     existing: set[uuid.UUID] = set()
     if incoming:
@@ -75,10 +90,10 @@ async def upload_batch(
             start_at=as_utc(s.start), end_at=as_utc(s.end), value=s.value, unit=s.unit,
             category_value=s.category_value, source_name=s.source_name, source_bundle=s.source_bundle,
             source_device=s.source_device, sample_metadata=s.metadata, upload_device_id=device.id,
+            origin=origin_for(device), source_record_id=s.source_record_id,
         ))
 
-    tz = user_tz(user)
-    affected_days = {local_day(s.start, tz) for s in new}
+    affected_days.update(local_day(s.start, tz) for s in new)
     deleted = 0
     if body.deleted_uuids:
         gone = await db.scalars(
@@ -97,6 +112,7 @@ async def upload_batch(
         for u in body.deleted_uuids:
             db.add(SyncDeletion(user_id=user.id, device_id=device.id, hk_uuid=u, data_type=body.data_type))
 
+    deleted += removed
     await db.flush()
     await recompute_days(db, user, body.data_type, affected_days)
     now = datetime.now(UTC)
@@ -107,7 +123,7 @@ async def upload_batch(
         state = SyncState(user_id=user.id, device_id=device.id, data_type=body.data_type,
                           history_complete=False, sample_count=0, deleted_count=0)
         db.add(state)
-    state.sample_count = (state.sample_count or 0) + len(new)
+    state.sample_count = max((state.sample_count or 0) + len(new) - replaced, 0)
     state.deleted_count = (state.deleted_count or 0) + deleted
     if body.anchor is not None:
         state.anchor = body.anchor
@@ -162,7 +178,7 @@ async def status_overview(user: User = Depends(current_user), db: AsyncSession =
         ds = [s for s in states if s.device_id == d.id]
         last = max((s.last_synced_at for s in ds if s.last_synced_at), default=None, key=as_utc)
         devices.append(DeviceSyncOut(device_id=d.id, name=d.name, last_synced_at=last,
-                                     sample_count=sum(s.sample_count for s in ds)))
+                                     sample_count=sum(s.sample_count for s in ds), platform=d.platform))
     last_all = max((s.last_synced_at for s in states if s.last_synced_at), default=None, key=as_utc)
     last_error = await db.scalar(
         select(SyncError).where(SyncError.user_id == user.id).order_by(SyncError.occurred_at.desc()).limit(1)

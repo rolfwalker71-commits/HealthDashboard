@@ -1,5 +1,6 @@
 import uuid
 from datetime import date, datetime
+from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
@@ -10,7 +11,7 @@ class ORM(BaseModel):
 
 class DeviceIn(BaseModel):
     name: str = Field(min_length=1, max_length=120)
-    platform: str = Field(pattern="^(ios|web|other)$")
+    platform: str = Field(pattern="^(ios|android|web|other)$")
     model: str | None = Field(default=None, max_length=64)
     app_version: str | None = Field(default=None, max_length=32)
 
@@ -133,7 +134,11 @@ class SampleIn(BaseModel):
     source_name: str | None = Field(default=None, max_length=120)
     source_bundle: str | None = Field(default=None, max_length=160)
     source_device: str | None = Field(default=None, max_length=120)
+    source_record_id: str | None = Field(default=None, max_length=128)
     metadata: dict[str, str | int | float | bool] | None = None
+
+
+RecordIds = list[Annotated[str, Field(min_length=1, max_length=128)]]
 
 
 class BatchIn(BaseModel):
@@ -142,6 +147,9 @@ class BatchIn(BaseModel):
     data_type: str = Field(max_length=96)
     samples: list[SampleIn] = Field(default_factory=list, max_length=5000)
     deleted_uuids: list[uuid.UUID] = Field(default_factory=list, max_length=5000)
+    # Health Connect: Records können sich ändern oder verschwinden; ein Record ergibt mehrere Samples.
+    replaced_record_ids: RecordIds = Field(default_factory=list, max_length=5000)
+    deleted_record_ids: RecordIds = Field(default_factory=list, max_length=5000)
     anchor: str | None = Field(default=None, max_length=100_000)
     history_complete: bool = False
 
@@ -182,6 +190,7 @@ class DeviceSyncOut(BaseModel):
     name: str
     last_synced_at: datetime | None
     sample_count: int
+    platform: str
 
 
 class SyncStatusOut(BaseModel):
@@ -199,6 +208,7 @@ class TypeSummary(BaseModel):
     count: int
     first_at: datetime
     last_at: datetime
+    origins: list[str] = []
 
 
 class SeriesPoint(BaseModel):
@@ -218,6 +228,7 @@ class SeriesOut(BaseModel):
     aggregation: str
     bucket: str
     points: list[SeriesPoint]
+    origins: list[str] = []
 
 
 class LatestOut(BaseModel):
@@ -227,6 +238,7 @@ class LatestOut(BaseModel):
     category_value: int | None
     at: datetime
     source_name: str | None
+    origin: str
 
 
 class RawSample(BaseModel):
@@ -235,6 +247,7 @@ class RawSample(BaseModel):
     value: float | None
     category_value: int | None
     source_name: str | None
+    origin: str
 
 
 # ---------- Dashboards ----------
@@ -291,6 +304,7 @@ class WorkoutIn(BaseModel):
     source_device: str | None = Field(default=None, max_length=120)
     metadata: dict[str, str | int | float | bool] | None = None
     statistics: list[WorkoutStatIn] = Field(default_factory=list, max_length=60)
+    source_record_id: str | None = Field(default=None, max_length=128)
 
 
 class WorkoutBatchIn(BaseModel):
@@ -298,6 +312,8 @@ class WorkoutBatchIn(BaseModel):
     device_id: uuid.UUID
     workouts: list[WorkoutIn] = Field(default_factory=list, max_length=200)
     deleted_uuids: list[uuid.UUID] = Field(default_factory=list, max_length=5000)
+    replaced_record_ids: RecordIds = Field(default_factory=list, max_length=500)
+    deleted_record_ids: RecordIds = Field(default_factory=list, max_length=5000)
     anchor: str | None = Field(default=None, max_length=100_000)
     history_complete: bool = False
 
@@ -372,6 +388,7 @@ class WorkoutSummary(ORM):
     indoor: bool | None
     source_name: str | None
     has_route: bool
+    origins: list[str]
 
 
 class ZoneOut(BaseModel):

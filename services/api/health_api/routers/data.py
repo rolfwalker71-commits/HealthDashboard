@@ -10,6 +10,7 @@ from ..db import get_session
 from ..deps import current_user
 from ..sharing import Scope, category_of_type, data_scope
 from ..models import DailyAggregate, HealthSample, User
+from ..origin import union
 from ..schemas import LatestOut, RawSample, SeriesOut, TypeSummary
 from ..seriesutil import BUCKETS, bucket_rows
 
@@ -28,7 +29,12 @@ async def types_with_data(scope: Scope = Depends(data_scope), db: AsyncSession =
         select(HealthSample.type, func.count(), func.min(HealthSample.start_at), func.max(HealthSample.end_at))
         .where(HealthSample.user_id == user.id).group_by(HealthSample.type).order_by(HealthSample.type)
     )
-    return [TypeSummary(type=t, count=c, first_at=a, last_at=b) for t, c, a, b in rows if scope.allows(category_of_type(t))]
+    found = await db.execute(select(HealthSample.type, HealthSample.origin).where(HealthSample.user_id == user.id).distinct())
+    origins: dict[str, list[str]] = {}
+    for t, o in found:
+        origins.setdefault(t, []).append(o)
+    return [TypeSummary(type=t, count=c, first_at=a, last_at=b, origins=union(origins.get(t, [])))
+            for t, c, a, b in rows if scope.allows(category_of_type(t))]
 
 
 @router.get("/series", response_model=SeriesOut)
@@ -49,7 +55,8 @@ async def series(
         q = q.where(DailyAggregate.day <= end)
     rows = list((await db.scalars(q.order_by(DailyAggregate.day))).all())
     points = bucket_rows(rows, bucket)
-    return SeriesOut(type=type, unit=spec.get("unit"), aggregation=spec["aggregation"], bucket=bucket, points=points)
+    return SeriesOut(type=type, unit=spec.get("unit"), aggregation=spec["aggregation"], bucket=bucket, points=points,
+                     origins=union(r.origins for r in rows))
 
 
 MAX_SPARKLINES = 60
@@ -82,7 +89,8 @@ async def sparklines(
         for row in await db.scalars(q.order_by(DailyAggregate.type, DailyAggregate.day)):
             by_type[row.type].append(row)
     return [SeriesOut(type=t, unit=catalog[t].get("unit"), aggregation=catalog[t]["aggregation"], bucket=bucket,
-                      points=bucket_rows(by_type[t], bucket)) for t in allowed]
+                      points=bucket_rows(by_type[t], bucket),
+                      origins=union(r.origins for r in by_type[t])) for t in allowed]
 
 
 @router.get("/latest", response_model=list[LatestOut])
@@ -101,7 +109,7 @@ async def latest(
         )
         if row:
             out.append(LatestOut(type=t, value=row.value, unit=row.unit, category_value=row.category_value,
-                                 at=row.end_at, source_name=row.source_name))
+                                 at=row.end_at, source_name=row.source_name, origin=row.origin))
     return out
 
 
@@ -125,7 +133,7 @@ async def samples(
         ).order_by(HealthSample.start_at).limit(limit)
     )
     return [RawSample(start=r.start_at, end=r.end_at, value=r.value, category_value=r.category_value,
-                      source_name=r.source_name) for r in rows]
+                      source_name=r.source_name, origin=r.origin) for r in rows]
 
 
 @router.post("/rebuild")

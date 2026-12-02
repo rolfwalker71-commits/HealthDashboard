@@ -2,6 +2,8 @@
 
 **Architektur-Nachtrag 09.10.2026 übernommen:** Native iOS-App = HealthKit (schlank), Web-PWA = alle Analysen. Siehe DECISIONS 12–15.
 
+**Android (02.12.2026):** App `apps/android/` (Health Connect), Herkunftsanzeige in Web und Berichten. Offen: Test auf echtem Gerät, RMSSD in Tagesform/Check-up/Berichten.
+
 Stand: 10.10.2026 (Phase 5 und 6 abgeschlossen, CI komplett grün (Lauf #24); Design «Farbfelder», Erklärungen und Coach lokal geprüft)
 
 ## Phase 5 – KI, Berichte, Benachrichtigungen, Ziele, Freigaben (abgeschlossen)

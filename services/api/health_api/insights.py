@@ -7,6 +7,7 @@ from statistics import mean, pstdev
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from .origin import merge_workouts
 from .models import User, Workout, as_utc
 from .aggregate import user_tz
 from .notify.watch import TREND_METRICS, trend_signal
@@ -113,7 +114,7 @@ async def training_load(db: AsyncSession, scope: Scope, weeks: int = 12) -> dict
     tz = user_tz(user)
     today = today_of(user)
     first = _monday(today) - timedelta(weeks=weeks - 1)
-    rows = list(await db.scalars(select(Workout).where(Workout.user_id == user.id).order_by(Workout.start_at)))
+    rows = merge_workouts(await db.scalars(select(Workout).where(Workout.user_id == user.id).order_by(Workout.start_at)))
     per_week: dict[date, dict] = {first + timedelta(weeks=i): dict(week=(first + timedelta(weeks=i)).isoformat(), count=0, minutes=0.0,
                                                                       distance_km=0.0, energy_kcal=0.0, load=0.0) for i in range(weeks)}
     day_load: dict[date, float] = defaultdict(float)

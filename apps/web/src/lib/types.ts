@@ -7,13 +7,13 @@ export interface CatalogType {
   sync: "sync" | "adapter" | "local_only"; sensitive: boolean; name: { de: string; en: string }; note?: string;
 }
 export interface Catalog { version: number; types: CatalogType[] }
-export interface TypeSummary { type: string; count: number; first_at: string; last_at: string }
+export interface TypeSummary { type: string; count: number; first_at: string; last_at: string; origins?: string[] }
 export interface SeriesPoint {
   bucket: string; count: number; days: number; sum: number | null; min: number | null; max: number | null;
   avg: number | null; duration_s: number | null;
 }
-export interface Series { type: string; unit: string | null; aggregation: string; bucket: string; points: SeriesPoint[] }
-export interface Latest { type: string; value: number | null; unit: string | null; category_value: number | null; at: string; source_name: string | null }
+export interface Series { type: string; unit: string | null; aggregation: string; bucket: string; points: SeriesPoint[]; origins?: string[] }
+export interface Latest { type: string; value: number | null; unit: string | null; category_value: number | null; at: string; source_name: string | null; origin?: string }
 export type WidgetKind = "metric" | "trend" | "bar" | "number" | "sleep" | "workouts" | "goal" | "activity_rings" | "text";
 export type WidgetConfig = Record<string, string | number | boolean | null>;
 export interface Widget { id?: string; kind: WidgetKind; title?: string | null; config: WidgetConfig; width: number; height: number; position?: number }
@@ -26,7 +26,7 @@ export interface SessionInfo { chain_id: string; device_id: string | null; user_
 export interface SyncState { data_type: string; history_complete: boolean; sample_count: number; deleted_count: number; last_synced_at: string | null }
 export interface SyncStatus {
   total_samples: number; last_synced_at: string | null; types_with_data: number; states: SyncState[];
-  devices: { device_id: string; name: string; last_synced_at: string | null; sample_count: number }[];
+  devices: { device_id: string; name: string; last_synced_at: string | null; sample_count: number; platform?: string }[];
   last_error: { id: string; device_id: string | null; data_type: string | null; message: string; occurred_at: string } | null;
 }
 export interface Invitation { id: string; email: string; role: string; family_id: string | null; expires_at: string; accepted_at: string | null }
@@ -35,7 +35,7 @@ export interface Family { id: string; name: string; created_at: string }
 export interface WorkoutSummary {
   id: string; activity_type: number; activity_name: string; start_at: string; end_at: string; duration_s: number;
   distance_m: number | null; energy_kcal: number | null; elevation_gain_m: number | null; avg_hr: number | null;
-  max_hr: number | null; indoor: boolean | null; source_name: string | null; has_route: boolean;
+  max_hr: number | null; indoor: boolean | null; source_name: string | null; has_route: boolean; origins?: string[];
 }
 export interface Zone { zone: number; label: string; from_bpm: number; to_bpm: number | null; seconds: number }
 export interface WorkoutDetail extends WorkoutSummary {
@@ -58,6 +58,7 @@ export interface CompareData {
   items: { workout: WorkoutSummary; zones: Zone[]; splits: Split[]; pace_s_per_km: number | null; avg_speed_kmh: number | null }[];
 }
 export interface SleepNight {
+  origins?: string[];
   date: string; source: string | null; bed_start: string | null; bed_end: string | null; sleep_start: string | null; wake: string | null;
   in_bed_s: number; asleep_s: number; awake_s: number; core_s: number; deep_s: number; rem_s: number; unspecified_s: number;
   efficiency: number | null; nap_s: number; avg_hr?: number | null; min_hr?: number | null; resp_rate?: number | null; wrist_temp?: number | null;

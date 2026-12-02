@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { MetricChart, summarize } from "./MetricChart";
 import { AnnotationsPanel } from "./insights/Annotations";
 import { CalendarHeatmap } from "./insights/CalendarHeatmap";
+import { OriginBadge } from "./OriginBadge";
 import { Button, Empty, ErrorBox, Segmented, Select, Spinner } from "./ui";
 import { defaultStat, displayValue, pointValue, type Stat } from "../lib/catalog";
 import { downloadExport } from "../lib/download";
@@ -73,6 +74,7 @@ export function MetricDetail({ type, variant = "page", initialRange = "90d" }: {
         <Button variant="secondary" className="ml-auto" onClick={() => void downloadExport(`/analysis/export?types=${encodeURIComponent(type)}${from ? `&from=${from}` : ""}&to=${to}&bucket=${bucket}&format=csv`, "health-export.csv")}>
           <Download className="size-4" aria-hidden />{t("export.csv")}</Button>
       </div>
+      <OriginBadge origins={q.data?.origins} full />
       <div className="rounded-[18px] p-3" style={{ background: "var(--surface-2)" }}>
         {q.isPending ? <Spinner /> : q.isError ? <ErrorBox error={q.error} /> : q.data.points.length === 0 ? <Empty>{t("common.noData")}</Empty> : (
           <MetricChart series={q.data} type={spec} stat={isCategory ? "sum" : stat} kind={spec?.aggregation === "sum" && stat === "sum" ? "bar" : "line"} height={panel ? 260 : 320}

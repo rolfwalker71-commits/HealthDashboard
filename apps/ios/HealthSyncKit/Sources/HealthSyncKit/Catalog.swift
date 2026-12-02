@@ -35,6 +35,11 @@ public struct CatalogType: Codable, Sendable, Identifiable, Hashable {
     public let sensitive: Bool
     public let name: LocalizedName
     public let note: String?
+    /// Plattformen, die den Typ liefern; fehlt in älteren Katalogen.
+    public var platforms: [String]? = nil
+
+    /// Nur Android-Typen (z. B. HRV als RMSSD) gehören nicht in die iOS-App.
+    var onApple: Bool { platforms?.contains("apple_health") ?? true }
 
     public func displayName(language: String) -> String {
         language == "de" ? name.de : name.en
@@ -60,11 +65,11 @@ public struct Catalog: Codable, Sendable {
         return try decode(from: Data(contentsOf: url))
     }
 
-    public var syncTypes: [CatalogType] { types.filter { $0.sync == .sync } }
+    public var syncTypes: [CatalogType] { types.filter { $0.sync == .sync && $0.onApple } }
     public var adapterTypes: [CatalogType] { types.filter { $0.sync == .adapter } }
     public var unsupportedTypes: [CatalogType] { types.filter { $0.sync == .unsupported } }
     /// Alles, was die Pipeline überträgt: gewöhnliche Typen und Adapter.
-    public var importTypes: [CatalogType] { types.filter { $0.sync == .sync || $0.sync == .adapter } }
+    public var importTypes: [CatalogType] { types.filter { ($0.sync == .sync || $0.sync == .adapter) && $0.onApple } }
     public var localOnlyTypes: [CatalogType] { types.filter { $0.sync == .localOnly } }
 
     public func type(id: String) -> CatalogType? { types.first { $0.id == id } }
@@ -76,6 +81,6 @@ public struct Catalog: Codable, Sendable {
     }
 
     public func types(inGroup group: String) -> [CatalogType] {
-        types.filter { $0.group == group }
+        types.filter { $0.group == group && $0.onApple }
     }
 }

@@ -41,5 +41,10 @@ for t in by["sync"]:
 for k, (n, s) in sorted(g.items()):
     out.append(f"| {k} | {n} | {'ja' if s else 'nein'} |")
 out.append("")
+out += ["## Android (Health Connect)", "", "Diese Typen liefert auch bzw. nur die Android-App; alle übrigen gibt es nur auf Apple.", "", "| Typ | Name (de) | nur Android |", "|---|---|---|"]
+for t in types:
+    if "health_connect" in t["platforms"]:
+        out.append(f"| `{t['id']}` | {t['name']['de']} | {'ja' if 'apple_health' not in t['platforms'] else ''} |")
+out.append("")
 (ROOT / "docs/HEALTHKIT_COMPATIBILITY.md").write_text("\n".join(out))
 print("geschrieben:", dict(c))

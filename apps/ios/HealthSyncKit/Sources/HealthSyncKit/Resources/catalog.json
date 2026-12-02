@@ -40,7 +40,11 @@
    "name": {
     "de": "Herzfrequenz",
     "en": "Heart rate"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierRestingHeartRate",
@@ -53,7 +57,11 @@
    "name": {
     "de": "Ruheherzfrequenz",
     "en": "Resting heart rate"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierHeartRateVariabilitySDNN",
@@ -66,7 +74,10 @@
    "name": {
     "de": "Herzfrequenzvariabilität (SDNN)",
     "en": "Heart rate variability (SDNN)"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierWalkingHeartRateAverage",
@@ -79,7 +90,10 @@
    "name": {
     "de": "Durchschnittlicher Gehpuls",
     "en": "Walking heart rate average"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierHeartRateRecoveryOneMinute",
@@ -92,7 +106,26 @@
    "name": {
     "de": "Herzfrequenzerholung (1 Minute)",
     "en": "Heart rate recovery (1 min)"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierHeartRateVariabilityRMSSD",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "ms",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Herzfrequenzvariabilität (RMSSD)",
+    "en": "Heart rate variability (RMSSD)"
+   },
+   "platforms": [
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierVO2Max",
@@ -105,7 +138,11 @@
    "name": {
     "de": "VO₂max",
     "en": "VO₂ max"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierOxygenSaturation",
@@ -118,7 +155,11 @@
    "name": {
     "de": "Sauerstoffsättigung",
     "en": "Oxygen saturation"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierBloodPressureSystolic",
@@ -131,7 +172,11 @@
    "name": {
     "de": "Blutdruck systolisch",
     "en": "Blood pressure systolic"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierBloodPressureDiastolic",
@@ -144,7 +189,11 @@
    "name": {
     "de": "Blutdruck diastolisch",
     "en": "Blood pressure diastolic"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierAtrialFibrillationBurden",
@@ -157,7 +206,10 @@
    "name": {
     "de": "Vorhofflimmern-Anteil",
     "en": "Atrial fibrillation burden"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierPeripheralPerfusionIndex",
@@ -170,7 +222,10 @@
    "name": {
     "de": "Periphere Perfusion",
     "en": "Peripheral perfusion index"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierRespiratoryRate",
@@ -183,7 +238,11 @@
    "name": {
     "de": "Atemfrequenz",
     "en": "Respiratory rate"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierForcedVitalCapacity",
@@ -196,7 +255,10 @@
    "name": {
     "de": "Forcierte Vitalkapazität",
     "en": "Forced vital capacity"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierForcedExpiratoryVolume1",
@@ -209,7 +271,10 @@
    "name": {
     "de": "Einsekundenkapazität (FEV1)",
     "en": "Forced expiratory volume (FEV1)"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierPeakExpiratoryFlowRate",
@@ -222,7 +287,10 @@
    "name": {
     "de": "Spitzenfluss (PEF)",
     "en": "Peak expiratory flow rate"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierInhalerUsage",
@@ -235,7 +303,10 @@
    "name": {
     "de": "Inhalator-Anwendungen",
     "en": "Inhaler usage"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierStepCount",
@@ -248,7 +319,11 @@
    "name": {
     "de": "Schritte",
     "en": "Steps"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDistanceWalkingRunning",
@@ -261,7 +336,11 @@
    "name": {
     "de": "Geh- und Laufdistanz",
     "en": "Walking + running distance"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDistanceCycling",
@@ -274,7 +353,10 @@
    "name": {
     "de": "Raddistanz",
     "en": "Cycling distance"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDistanceSwimming",
@@ -287,7 +369,10 @@
    "name": {
     "de": "Schwimmdistanz",
     "en": "Swimming distance"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDistanceWheelchair",
@@ -300,7 +385,10 @@
    "name": {
     "de": "Rollstuhldistanz",
     "en": "Wheelchair distance"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDistanceDownhillSnowSports",
@@ -313,7 +401,10 @@
    "name": {
     "de": "Distanz Ski/Snowboard",
     "en": "Downhill snow sports distance"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierPushCount",
@@ -326,7 +417,11 @@
    "name": {
     "de": "Rollstuhl-Stösse",
     "en": "Wheelchair pushes"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierSwimmingStrokeCount",
@@ -339,7 +434,10 @@
    "name": {
     "de": "Schwimmzüge",
     "en": "Swimming stroke count"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierFlightsClimbed",
@@ -352,7 +450,11 @@
    "name": {
     "de": "Stockwerke",
     "en": "Flights climbed"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierActiveEnergyBurned",
@@ -365,7 +467,11 @@
    "name": {
     "de": "Aktive Energie",
     "en": "Active energy"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierBasalEnergyBurned",
@@ -378,7 +484,10 @@
    "name": {
     "de": "Ruheenergie",
     "en": "Resting energy"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierAppleExerciseTime",
@@ -391,7 +500,10 @@
    "name": {
     "de": "Trainingsminuten",
     "en": "Exercise minutes"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierAppleMoveTime",
@@ -404,7 +516,10 @@
    "name": {
     "de": "Bewegungsminuten",
     "en": "Move minutes"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierAppleStandTime",
@@ -417,7 +532,10 @@
    "name": {
     "de": "Stehminuten",
     "en": "Stand minutes"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierPhysicalEffort",
@@ -430,7 +548,10 @@
    "name": {
     "de": "Körperliche Anstrengung",
     "en": "Physical effort"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierTimeInDaylight",
@@ -443,7 +564,10 @@
    "name": {
     "de": "Zeit im Tageslicht",
     "en": "Time in daylight"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierCyclingSpeed",
@@ -456,7 +580,10 @@
    "name": {
     "de": "Radgeschwindigkeit",
     "en": "Cycling speed"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierCyclingPower",
@@ -469,7 +596,10 @@
    "name": {
     "de": "Radleistung",
     "en": "Cycling power"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierCyclingCadence",
@@ -482,7 +612,10 @@
    "name": {
     "de": "Trittfrequenz",
     "en": "Cycling cadence"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierCyclingFunctionalThresholdPower",
@@ -495,7 +628,10 @@
    "name": {
     "de": "Funktionelle Leistungsschwelle",
     "en": "Cycling functional threshold power"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierRunningSpeed",
@@ -508,7 +644,10 @@
    "name": {
     "de": "Laufgeschwindigkeit",
     "en": "Running speed"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierRunningPower",
@@ -521,7 +660,10 @@
    "name": {
     "de": "Laufleistung",
     "en": "Running power"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierRunningStrideLength",
@@ -534,7 +676,10 @@
    "name": {
     "de": "Laufschrittlänge",
     "en": "Running stride length"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierRunningVerticalOscillation",
@@ -547,7 +692,10 @@
    "name": {
     "de": "Vertikale Oszillation",
     "en": "Running vertical oscillation"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierRunningGroundContactTime",
@@ -560,7 +708,10 @@
    "name": {
     "de": "Bodenkontaktzeit",
     "en": "Running ground contact time"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierUnderwaterDepth",
@@ -573,7 +724,10 @@
    "name": {
     "de": "Tauchtiefe",
     "en": "Underwater depth"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierWaterTemperature",
@@ -586,7 +740,10 @@
    "name": {
     "de": "Wassertemperatur",
     "en": "Water temperature"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierWalkingSpeed",
@@ -599,7 +756,10 @@
    "name": {
     "de": "Gehgeschwindigkeit",
     "en": "Walking speed"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierWalkingStepLength",
@@ -612,7 +772,10 @@
    "name": {
     "de": "Schrittlänge",
     "en": "Walking step length"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierWalkingAsymmetryPercentage",
@@ -625,7 +788,10 @@
    "name": {
     "de": "Gehasymmetrie",
     "en": "Walking asymmetry"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierWalkingDoubleSupportPercentage",
@@ -638,7 +804,10 @@
    "name": {
     "de": "Doppelte Stützphase",
     "en": "Walking double support"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierAppleWalkingSteadiness",
@@ -651,7 +820,10 @@
    "name": {
     "de": "Gehstabilität",
     "en": "Walking steadiness"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierStairAscentSpeed",
@@ -664,7 +836,10 @@
    "name": {
     "de": "Treppensteiggeschwindigkeit",
     "en": "Stair ascent speed"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierStairDescentSpeed",
@@ -677,7 +852,10 @@
    "name": {
     "de": "Treppenabstiegsgeschwindigkeit",
     "en": "Stair descent speed"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierSixMinuteWalkTestDistance",
@@ -690,7 +868,10 @@
    "name": {
     "de": "6-Minuten-Gehtest",
     "en": "Six-minute walk test distance"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierNumberOfTimesFallen",
@@ -703,7 +884,10 @@
    "name": {
     "de": "Anzahl Stürze",
     "en": "Number of falls"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierBodyMass",
@@ -716,7 +900,11 @@
    "name": {
     "de": "Körpergewicht",
     "en": "Body mass"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierHeight",
@@ -729,7 +917,11 @@
    "name": {
     "de": "Körpergrösse",
     "en": "Height"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierBodyMassIndex",
@@ -742,7 +934,10 @@
    "name": {
     "de": "Body-Mass-Index",
     "en": "Body mass index"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierBodyFatPercentage",
@@ -755,7 +950,11 @@
    "name": {
     "de": "Körperfettanteil",
     "en": "Body fat percentage"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierLeanBodyMass",
@@ -768,7 +967,11 @@
    "name": {
     "de": "Fettfreie Körpermasse",
     "en": "Lean body mass"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierWaistCircumference",
@@ -781,7 +984,10 @@
    "name": {
     "de": "Taillenumfang",
     "en": "Waist circumference"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierBodyTemperature",
@@ -794,7 +1000,11 @@
    "name": {
     "de": "Körpertemperatur",
     "en": "Body temperature"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierBasalBodyTemperature",
@@ -807,7 +1017,11 @@
    "name": {
     "de": "Basaltemperatur",
     "en": "Basal body temperature"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierAppleSleepingWristTemperature",
@@ -820,7 +1034,10 @@
    "name": {
     "de": "Handgelenktemperatur im Schlaf",
     "en": "Sleeping wrist temperature"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierAppleSleepingBreathingDisturbances",
@@ -833,7 +1050,10 @@
    "name": {
     "de": "Atemstörungen im Schlaf",
     "en": "Sleeping breathing disturbances"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierBloodGlucose",
@@ -846,7 +1066,11 @@
    "name": {
     "de": "Blutzucker",
     "en": "Blood glucose"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierInsulinDelivery",
@@ -859,7 +1083,10 @@
    "name": {
     "de": "Insulinabgabe",
     "en": "Insulin delivery"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierBloodAlcoholContent",
@@ -872,7 +1099,10 @@
    "name": {
     "de": "Blutalkohol",
     "en": "Blood alcohol content"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierNumberOfAlcoholicBeverages",
@@ -885,7 +1115,10 @@
    "name": {
     "de": "Alkoholische Getränke",
     "en": "Alcoholic beverages"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierElectrodermalActivity",
@@ -898,7 +1131,10 @@
    "name": {
     "de": "Elektrodermale Aktivität",
     "en": "Electrodermal activity"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierUVExposure",
@@ -911,7 +1147,10 @@
    "name": {
     "de": "UV-Belastung",
     "en": "UV exposure"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierEnvironmentalAudioExposure",
@@ -924,7 +1163,10 @@
    "name": {
     "de": "Umgebungslärm",
     "en": "Environmental audio exposure"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierHeadphoneAudioExposure",
@@ -937,7 +1179,10 @@
    "name": {
     "de": "Kopfhörerlautstärke",
     "en": "Headphone audio exposure"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierEnvironmentalSoundReduction",
@@ -950,7 +1195,10 @@
    "name": {
     "de": "Umgebungsgeräuschreduktion",
     "en": "Environmental sound reduction"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryEnergyConsumed",
@@ -963,7 +1211,11 @@
    "name": {
     "de": "Energieaufnahme",
     "en": "Dietary energy"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryCarbohydrates",
@@ -976,7 +1228,11 @@
    "name": {
     "de": "Kohlenhydrate",
     "en": "Carbohydrates"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryProtein",
@@ -989,7 +1245,11 @@
    "name": {
     "de": "Eiweiss",
     "en": "Protein"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryFatTotal",
@@ -1002,7 +1262,11 @@
    "name": {
     "de": "Fett gesamt",
     "en": "Total fat"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryFatSaturated",
@@ -1015,7 +1279,11 @@
    "name": {
     "de": "Gesättigte Fette",
     "en": "Saturated fat"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryFatMonounsaturated",
@@ -1028,7 +1296,10 @@
    "name": {
     "de": "Einfach ungesättigte Fette",
     "en": "Monounsaturated fat"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryFatPolyunsaturated",
@@ -1041,7 +1312,10 @@
    "name": {
     "de": "Mehrfach ungesättigte Fette",
     "en": "Polyunsaturated fat"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryCholesterol",
@@ -1054,7 +1328,10 @@
    "name": {
     "de": "Cholesterin",
     "en": "Cholesterol"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietarySodium",
@@ -1067,7 +1344,11 @@
    "name": {
     "de": "Natrium",
     "en": "Sodium"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryFiber",
@@ -1080,7 +1361,11 @@
    "name": {
     "de": "Ballaststoffe",
     "en": "Fiber"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietarySugar",
@@ -1093,7 +1378,11 @@
    "name": {
     "de": "Zucker",
     "en": "Sugar"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryWater",
@@ -1106,7 +1395,11 @@
    "name": {
     "de": "Wasseraufnahme",
     "en": "Water"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryCaffeine",
@@ -1119,7 +1412,11 @@
    "name": {
     "de": "Koffein",
     "en": "Caffeine"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryCalcium",
@@ -1132,7 +1429,10 @@
    "name": {
     "de": "Calcium",
     "en": "Calcium"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryIron",
@@ -1145,7 +1445,10 @@
    "name": {
     "de": "Eisen",
     "en": "Iron"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryPotassium",
@@ -1158,7 +1461,10 @@
    "name": {
     "de": "Kalium",
     "en": "Potassium"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryMagnesium",
@@ -1171,7 +1477,10 @@
    "name": {
     "de": "Magnesium",
     "en": "Magnesium"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryZinc",
@@ -1184,7 +1493,10 @@
    "name": {
     "de": "Zink",
     "en": "Zinc"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryVitaminA",
@@ -1197,7 +1509,10 @@
    "name": {
     "de": "Vitamin A",
     "en": "Vitamin A"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryVitaminB6",
@@ -1210,7 +1525,10 @@
    "name": {
     "de": "Vitamin B6",
     "en": "Vitamin B6"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryVitaminB12",
@@ -1223,7 +1541,10 @@
    "name": {
     "de": "Vitamin B12",
     "en": "Vitamin B12"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryVitaminC",
@@ -1236,7 +1557,10 @@
    "name": {
     "de": "Vitamin C",
     "en": "Vitamin C"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryVitaminD",
@@ -1249,7 +1573,10 @@
    "name": {
     "de": "Vitamin D",
     "en": "Vitamin D"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryVitaminE",
@@ -1262,7 +1589,10 @@
    "name": {
     "de": "Vitamin E",
     "en": "Vitamin E"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryVitaminK",
@@ -1275,7 +1605,10 @@
    "name": {
     "de": "Vitamin K",
     "en": "Vitamin K"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryFolate",
@@ -1288,7 +1621,10 @@
    "name": {
     "de": "Folat",
     "en": "Folate"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryBiotin",
@@ -1301,7 +1637,10 @@
    "name": {
     "de": "Biotin",
     "en": "Biotin"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryChloride",
@@ -1314,7 +1653,10 @@
    "name": {
     "de": "Chlorid",
     "en": "Chloride"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryChromium",
@@ -1327,7 +1669,10 @@
    "name": {
     "de": "Chrom",
     "en": "Chromium"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryCopper",
@@ -1340,7 +1685,10 @@
    "name": {
     "de": "Kupfer",
     "en": "Copper"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryIodine",
@@ -1353,7 +1701,10 @@
    "name": {
     "de": "Jod",
     "en": "Iodine"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryManganese",
@@ -1366,7 +1717,10 @@
    "name": {
     "de": "Mangan",
     "en": "Manganese"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryMolybdenum",
@@ -1379,7 +1733,10 @@
    "name": {
     "de": "Molybdän",
     "en": "Molybdenum"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryNiacin",
@@ -1392,7 +1749,10 @@
    "name": {
     "de": "Niacin",
     "en": "Niacin"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryPantothenicAcid",
@@ -1405,7 +1765,10 @@
    "name": {
     "de": "Pantothensäure",
     "en": "Pantothenic acid"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryPhosphorus",
@@ -1418,7 +1781,10 @@
    "name": {
     "de": "Phosphor",
     "en": "Phosphorus"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryRiboflavin",
@@ -1431,7 +1797,10 @@
    "name": {
     "de": "Riboflavin",
     "en": "Riboflavin"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietarySelenium",
@@ -1444,7 +1813,10 @@
    "name": {
     "de": "Selen",
     "en": "Selenium"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKQuantityTypeIdentifierDietaryThiamin",
@@ -1457,7 +1829,10 @@
    "name": {
     "de": "Thiamin",
     "en": "Thiamin"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierSleepAnalysis",
@@ -1470,7 +1845,11 @@
    "name": {
     "de": "Schlafanalyse",
     "en": "Sleep analysis"
-   }
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierMindfulSession",
@@ -1483,7 +1862,10 @@
    "name": {
     "de": "Achtsamkeit",
     "en": "Mindful session"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierAppleStandHour",
@@ -1496,7 +1878,10 @@
    "name": {
     "de": "Stehstunden",
     "en": "Stand hours"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierHighHeartRateEvent",
@@ -1509,7 +1894,10 @@
    "name": {
     "de": "Hohe Herzfrequenz (Ereignis)",
     "en": "High heart rate event"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierLowHeartRateEvent",
@@ -1522,7 +1910,10 @@
    "name": {
     "de": "Niedrige Herzfrequenz (Ereignis)",
     "en": "Low heart rate event"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierIrregularHeartRhythmEvent",
@@ -1535,7 +1926,10 @@
    "name": {
     "de": "Unregelmässiger Rhythmus (Ereignis)",
     "en": "Irregular heart rhythm event"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierLowCardioFitnessEvent",
@@ -1548,7 +1942,10 @@
    "name": {
     "de": "Niedrige Fitness (Ereignis)",
     "en": "Low cardio fitness event"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierEnvironmentalAudioExposureEvent",
@@ -1561,7 +1958,10 @@
    "name": {
     "de": "Umgebungslärm (Ereignis)",
     "en": "Environmental audio exposure event"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierHeadphoneAudioExposureEvent",
@@ -1574,7 +1974,10 @@
    "name": {
     "de": "Kopfhörerlautstärke (Ereignis)",
     "en": "Headphone audio exposure event"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierHandwashingEvent",
@@ -1587,7 +1990,10 @@
    "name": {
     "de": "Händewaschen",
     "en": "Handwashing"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierToothbrushingEvent",
@@ -1600,7 +2006,10 @@
    "name": {
     "de": "Zähneputzen",
     "en": "Toothbrushing"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierSexualActivity",
@@ -1613,7 +2022,10 @@
    "name": {
     "de": "Sexuelle Aktivität",
     "en": "Sexual activity"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierMenstrualFlow",
@@ -1626,7 +2038,10 @@
    "name": {
     "de": "Menstruationsblutung",
     "en": "Menstrual flow"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierIntermenstrualBleeding",
@@ -1639,7 +2054,10 @@
    "name": {
     "de": "Zwischenblutung",
     "en": "Intermenstrual bleeding"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierCervicalMucusQuality",
@@ -1652,7 +2070,10 @@
    "name": {
     "de": "Zervixschleim",
     "en": "Cervical mucus quality"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierOvulationTestResult",
@@ -1665,7 +2086,10 @@
    "name": {
     "de": "Ovulationstest",
     "en": "Ovulation test result"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierPregnancyTestResult",
@@ -1678,7 +2102,10 @@
    "name": {
     "de": "Schwangerschaftstest",
     "en": "Pregnancy test result"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierProgesteroneTestResult",
@@ -1691,7 +2118,10 @@
    "name": {
     "de": "Progesterontest",
     "en": "Progesterone test result"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierContraceptive",
@@ -1704,7 +2134,10 @@
    "name": {
     "de": "Verhütung",
     "en": "Contraceptive"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierLactation",
@@ -1717,7 +2150,10 @@
    "name": {
     "de": "Stillzeit",
     "en": "Lactation"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierPregnancy",
@@ -1730,7 +2166,10 @@
    "name": {
     "de": "Schwangerschaft",
     "en": "Pregnancy"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierInfrequentMenstrualCycles",
@@ -1743,7 +2182,10 @@
    "name": {
     "de": "Seltene Zyklen",
     "en": "Infrequent menstrual cycles"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierIrregularMenstrualCycles",
@@ -1756,7 +2198,10 @@
    "name": {
     "de": "Unregelmässige Zyklen",
     "en": "Irregular menstrual cycles"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierPersistentIntermenstrualBleeding",
@@ -1769,7 +2214,10 @@
    "name": {
     "de": "Anhaltende Zwischenblutung",
     "en": "Persistent intermenstrual bleeding"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierProlongedMenstrualPeriods",
@@ -1782,7 +2230,10 @@
    "name": {
     "de": "Verlängerte Periode",
     "en": "Prolonged menstrual periods"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierAbdominalCramps",
@@ -1795,7 +2246,10 @@
    "name": {
     "de": "Bauchkrämpfe",
     "en": "Abdominal cramps"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierAcne",
@@ -1808,7 +2262,10 @@
    "name": {
     "de": "Akne",
     "en": "Acne"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierAppetiteChanges",
@@ -1821,7 +2278,10 @@
    "name": {
     "de": "Appetitveränderungen",
     "en": "Appetite changes"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierBladderIncontinence",
@@ -1834,7 +2294,10 @@
    "name": {
     "de": "Blasenschwäche",
     "en": "Bladder incontinence"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierBloating",
@@ -1847,7 +2310,10 @@
    "name": {
     "de": "Blähungen",
     "en": "Bloating"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierBreastPain",
@@ -1860,7 +2326,10 @@
    "name": {
     "de": "Brustschmerzen",
     "en": "Breast pain"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierChestTightnessOrPain",
@@ -1873,7 +2342,10 @@
    "name": {
     "de": "Brustenge oder -schmerzen",
     "en": "Chest tightness or pain"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierChills",
@@ -1886,7 +2358,10 @@
    "name": {
     "de": "Schüttelfrost",
     "en": "Chills"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierConstipation",
@@ -1899,7 +2374,10 @@
    "name": {
     "de": "Verstopfung",
     "en": "Constipation"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierCoughing",
@@ -1912,7 +2390,10 @@
    "name": {
     "de": "Husten",
     "en": "Coughing"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierDiarrhea",
@@ -1925,7 +2406,10 @@
    "name": {
     "de": "Durchfall",
     "en": "Diarrhea"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierDizziness",
@@ -1938,7 +2422,10 @@
    "name": {
     "de": "Schwindel",
     "en": "Dizziness"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierDrySkin",
@@ -1951,7 +2438,10 @@
    "name": {
     "de": "Trockene Haut",
     "en": "Dry skin"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierFainting",
@@ -1964,7 +2454,10 @@
    "name": {
     "de": "Ohnmacht",
     "en": "Fainting"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierFatigue",
@@ -1977,7 +2470,10 @@
    "name": {
     "de": "Müdigkeit",
     "en": "Fatigue"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierFever",
@@ -1990,7 +2486,10 @@
    "name": {
     "de": "Fieber",
     "en": "Fever"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierGeneralizedBodyAche",
@@ -2003,7 +2502,10 @@
    "name": {
     "de": "Gliederschmerzen",
     "en": "Generalized body ache"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierHairLoss",
@@ -2016,7 +2518,10 @@
    "name": {
     "de": "Haarausfall",
     "en": "Hair loss"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierHeadache",
@@ -2029,7 +2534,10 @@
    "name": {
     "de": "Kopfschmerzen",
     "en": "Headache"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierHeartburn",
@@ -2042,7 +2550,10 @@
    "name": {
     "de": "Sodbrennen",
     "en": "Heartburn"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierHotFlashes",
@@ -2055,7 +2566,10 @@
    "name": {
     "de": "Hitzewallungen",
     "en": "Hot flashes"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierLossOfSmell",
@@ -2068,7 +2582,10 @@
    "name": {
     "de": "Geruchsverlust",
     "en": "Loss of smell"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierLossOfTaste",
@@ -2081,7 +2598,10 @@
    "name": {
     "de": "Geschmacksverlust",
     "en": "Loss of taste"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierLowerBackPain",
@@ -2094,7 +2614,10 @@
    "name": {
     "de": "Rückenschmerzen unten",
     "en": "Lower back pain"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierMemoryLapse",
@@ -2107,7 +2630,10 @@
    "name": {
     "de": "Gedächtnislücken",
     "en": "Memory lapse"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierMoodChanges",
@@ -2120,7 +2646,10 @@
    "name": {
     "de": "Stimmungsschwankungen",
     "en": "Mood changes"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierNausea",
@@ -2133,7 +2662,10 @@
    "name": {
     "de": "Übelkeit",
     "en": "Nausea"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierNightSweats",
@@ -2146,7 +2678,10 @@
    "name": {
     "de": "Nachtschweiss",
     "en": "Night sweats"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierPelvicPain",
@@ -2159,7 +2694,10 @@
    "name": {
     "de": "Beckenschmerzen",
     "en": "Pelvic pain"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierRapidPoundingOrFlutteringHeartbeat",
@@ -2172,7 +2710,10 @@
    "name": {
     "de": "Herzrasen oder -flattern",
     "en": "Rapid, pounding, or fluttering heartbeat"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierRunnyNose",
@@ -2185,7 +2726,10 @@
    "name": {
     "de": "Laufende Nase",
     "en": "Runny nose"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierShortnessOfBreath",
@@ -2198,7 +2742,10 @@
    "name": {
     "de": "Kurzatmigkeit",
     "en": "Shortness of breath"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierSinusCongestion",
@@ -2211,7 +2758,10 @@
    "name": {
     "de": "Verstopfte Nase",
     "en": "Sinus congestion"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierSkippedHeartbeat",
@@ -2224,7 +2774,10 @@
    "name": {
     "de": "Herzaussetzer",
     "en": "Skipped heartbeat"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierSleepChanges",
@@ -2237,7 +2790,10 @@
    "name": {
     "de": "Schlafveränderungen",
     "en": "Sleep changes"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierSoreThroat",
@@ -2250,7 +2806,10 @@
    "name": {
     "de": "Halsschmerzen",
     "en": "Sore throat"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierVaginalDryness",
@@ -2263,7 +2822,10 @@
    "name": {
     "de": "Vaginale Trockenheit",
     "en": "Vaginal dryness"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierVomiting",
@@ -2276,7 +2838,10 @@
    "name": {
     "de": "Erbrechen",
     "en": "Vomiting"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCategoryTypeIdentifierWheezing",
@@ -2289,7 +2854,10 @@
    "name": {
     "de": "Pfeifende Atmung",
     "en": "Wheezing"
-   }
+   },
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKWorkoutType",
@@ -2303,7 +2871,11 @@
     "de": "Workouts",
     "en": "Workouts"
    },
-   "note": "Workout-Adapter: Workouts mit Statistiken"
+   "note": "Workout-Adapter: Workouts mit Statistiken",
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKWorkoutRoute",
@@ -2317,7 +2889,11 @@
     "de": "GPS-Routen",
     "en": "GPS routes"
    },
-   "note": "Routen-Adapter; besonders sensibel, nie automatisch freigegeben"
+   "note": "Routen-Adapter; besonders sensibel, nie automatisch freigegeben",
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
   },
   {
    "id": "HKElectrocardiogramType",
@@ -2331,7 +2907,10 @@
     "de": "EKG",
     "en": "Electrocardiograms"
    },
-   "note": "EKG-Adapter inkl. Spannungsverlauf; sensibel, keine Diagnose"
+   "note": "EKG-Adapter inkl. Spannungsverlauf; sensibel, keine Diagnose",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKActivitySummaryType",
@@ -2345,7 +2924,10 @@
     "de": "Aktivitätsringe (Tageszusammenfassung)",
     "en": "Activity summaries"
    },
-   "note": "Tageszusammenfassung der Ringe"
+   "note": "Tageszusammenfassung der Ringe",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKDataTypeIdentifierHeartbeatSeries",
@@ -2359,7 +2941,10 @@
     "de": "Herzschlagserien",
     "en": "Heartbeat series"
    },
-   "note": "In Version 1 nicht unterstützt; bleibt in Apple Health"
+   "note": "In Version 1 nicht unterstützt; bleibt in Apple Health",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKAudiogramSampleType",
@@ -2373,7 +2958,10 @@
     "de": "Audiogramme",
     "en": "Audiograms"
    },
-   "note": "In Version 1 nicht unterstützt; bleibt in Apple Health"
+   "note": "In Version 1 nicht unterstützt; bleibt in Apple Health",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKStateOfMindType",
@@ -2387,7 +2975,10 @@
     "de": "Gemütszustand",
     "en": "State of mind"
    },
-   "note": "In Version 1 nicht unterstützt; sensibel, bleibt in Apple Health"
+   "note": "In Version 1 nicht unterstützt; sensibel, bleibt in Apple Health",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKClinicalTypeIdentifierAllergyRecord",
@@ -2401,7 +2992,10 @@
     "de": "Klinische Daten: Allergien",
     "en": "Clinical: allergies"
    },
-   "note": "Bleibt lokal; Übertragung nur nach rechtlicher Prüfung"
+   "note": "Bleibt lokal; Übertragung nur nach rechtlicher Prüfung",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKClinicalTypeIdentifierConditionRecord",
@@ -2415,7 +3009,10 @@
     "de": "Klinische Daten: Diagnosen",
     "en": "Clinical: conditions"
    },
-   "note": "Bleibt lokal"
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKClinicalTypeIdentifierImmunizationRecord",
@@ -2429,7 +3026,10 @@
     "de": "Klinische Daten: Impfungen",
     "en": "Clinical: immunizations"
    },
-   "note": "Bleibt lokal"
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKClinicalTypeIdentifierLabResultRecord",
@@ -2443,7 +3043,10 @@
     "de": "Klinische Daten: Laborwerte",
     "en": "Clinical: lab results"
    },
-   "note": "Bleibt lokal"
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKClinicalTypeIdentifierMedicationRecord",
@@ -2457,7 +3060,10 @@
     "de": "Klinische Daten: Medikamente",
     "en": "Clinical: medications"
    },
-   "note": "Bleibt lokal"
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKClinicalTypeIdentifierProcedureRecord",
@@ -2471,7 +3077,10 @@
     "de": "Klinische Daten: Eingriffe",
     "en": "Clinical: procedures"
    },
-   "note": "Bleibt lokal"
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKClinicalTypeIdentifierVitalSignRecord",
@@ -2485,7 +3094,10 @@
     "de": "Klinische Daten: Vitalwerte",
     "en": "Clinical: vital signs"
    },
-   "note": "Bleibt lokal"
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCharacteristicTypeIdentifierDateOfBirth",
@@ -2499,7 +3111,10 @@
     "de": "Geburtsdatum",
     "en": "Date of birth"
    },
-   "note": "Eigenschaft; wird nicht übertragen"
+   "note": "Eigenschaft; wird nicht übertragen",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCharacteristicTypeIdentifierBiologicalSex",
@@ -2513,7 +3128,10 @@
     "de": "Biologisches Geschlecht",
     "en": "Biological sex"
    },
-   "note": "Eigenschaft; wird nicht übertragen"
+   "note": "Eigenschaft; wird nicht übertragen",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCharacteristicTypeIdentifierBloodType",
@@ -2527,7 +3145,10 @@
     "de": "Blutgruppe",
     "en": "Blood type"
    },
-   "note": "Eigenschaft; wird nicht übertragen"
+   "note": "Eigenschaft; wird nicht übertragen",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCharacteristicTypeIdentifierFitzpatrickSkinType",
@@ -2541,7 +3162,10 @@
     "de": "Hauttyp",
     "en": "Skin type"
    },
-   "note": "Eigenschaft; wird nicht übertragen"
+   "note": "Eigenschaft; wird nicht übertragen",
+   "platforms": [
+    "apple_health"
+   ]
   },
   {
    "id": "HKCharacteristicTypeIdentifierWheelchairUse",
@@ -2555,7 +3179,10 @@
     "de": "Rollstuhlnutzung",
     "en": "Wheelchair use"
    },
-   "note": "Eigenschaft; wird nicht übertragen"
+   "note": "Eigenschaft; wird nicht übertragen",
+   "platforms": [
+    "apple_health"
+   ]
   }
  ]
 }

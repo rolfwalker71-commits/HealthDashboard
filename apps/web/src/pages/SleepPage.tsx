@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { Chart } from "../components/Chart";
+import { OriginBadge } from "../components/OriginBadge";
 import { SleepHypnogram } from "../components/SleepHypnogram";
 import { Card, Empty, ErrorBox, PageHeader, Segmented, Spinner } from "../components/ui";
 import { api } from "../lib/api";
@@ -66,7 +67,7 @@ function NightRow({ n }: { n: SleepNight }) {
   const { user } = useAuth();
   return (
     <li><Link to={`/gesundheit/schlaf/${n.date}`} className="surface flex items-center justify-between gap-3 rounded-lg p-3">
-      <div><div className="font-medium">{formatDay(n.date)}</div><div className="muted text-xs">{n.sleep_start && n.wake ? `${formatTime(n.sleep_start, user?.timezone)} – ${formatTime(n.wake, user?.timezone)}` : "–"}</div></div>
+      <div><div className="flex items-center gap-2 font-medium">{formatDay(n.date)}<OriginBadge origins={n.origins} /></div><div className="muted text-xs">{n.sleep_start && n.wake ? `${formatTime(n.sleep_start, user?.timezone)} – ${formatTime(n.wake, user?.timezone)}` : "–"}</div></div>
       <div className="text-right text-sm"><div className="font-medium">{formatDuration(n.asleep_s)}</div><div className="muted text-xs">{n.efficiency ? t("sleep.eff", { v: formatNumber(n.efficiency * 100, 0) }) : ""}{n.nap_s > 0 ? ` · ${t("sleep.nap", { v: formatDuration(n.nap_s) })}` : ""}</div></div>
     </Link></li>
   );
@@ -92,7 +93,7 @@ export function SleepNightPage() {
     <div className="space-y-4">
       <Link to="/gesundheit/schlaf" className="muted inline-flex min-h-9 items-center gap-1 text-sm"><ArrowLeft className="size-4" aria-hidden />{t("sleep.title")}</Link>
       <PageHeader title={`${t("sleep.night")} ${formatDate(`${day}T12:00:00`, user?.timezone)}`} />
-      <p className="muted -mt-3 text-sm">{t("sleep.source", { source: n.source ?? "–" })}</p>
+      <p className="muted -mt-3 flex flex-wrap items-center gap-2 text-sm">{t("sleep.source", { source: n.source ?? "–" })}<OriginBadge origins={n.origins} full /></p>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">{rows.map(([k, v]) => <Card key={k} className="panel-tone"><dt className="muted text-xs">{k}</dt><dd className="stat-value mt-1 text-4xl text-[var(--tone,var(--accent))]">{v}</dd></Card>)}</dl>
       <Card><h2 className="mb-2 font-medium">{t("sleep.stages")}</h2><SleepHypnogram segments={n.segments} timeZone={user?.timezone} names={names} label={t("sleep.stages")} /></Card>
     </div>

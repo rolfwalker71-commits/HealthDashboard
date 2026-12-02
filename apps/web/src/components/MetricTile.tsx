@@ -1,6 +1,7 @@
 import { useMemo, type CSSProperties, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { DeltaChip } from "./DeltaChip";
+import { OriginBadge } from "./OriginBadge";
 import { Sparkline, useScrub } from "./Sparkline";
 import { valueParts } from "../lib/catalog";
 import { solidColor } from "../lib/colors";
@@ -12,7 +13,7 @@ import type { CatalogType } from "../lib/types";
 /** Eine Messgrösse mit Verlauf im gewählten Zeitraum (Werte, Tage) und Kennzahlen gegenüber den 28 Tagen davor. */
 export interface MetricItem {
   id: string; spec: CatalogType; name: string; tone: string; count: number;
-  values: (number | null)[]; days: string[]; stats: SparkStats;
+  values: (number | null)[]; days: string[]; stats: SparkStats; origins?: string[];
 }
 
 /** Lädt die Verläufe der angegebenen Messgrössen in einem Sammelabruf und bereitet sie für Kacheln und Zeilen auf. */
@@ -31,7 +32,7 @@ export function useMetricItems(rows: { type: string; count: number }[], range: S
       const stats = sparkStats(full, spec.aggregation === "sum" && full[full.length - 1] !== null);
       const cut = Math.max(0, full.length - win.show);
       return { id: r.type, spec, name: name(r.type), tone: toneOfType(r.type, spec.group), count: r.count,
-        values: full.slice(cut), days: days.slice(cut), stats: { ...stats, lastIdx: stats.lastIdx - cut } };
+        origins: series?.origins, values: full.slice(cut), days: days.slice(cut), stats: { ...stats, lastIdx: stats.lastIdx - cut } };
     });
   }, [usable, map, name, sparks.data, win]);
   return { items, pending: sparks.pending, error: sparks.error };
@@ -67,7 +68,7 @@ export function MetricTile({ item, index = 0, onOpen, showCount = true, height =
         <DeltaChip pct={item.stats.pct} type={item.id} onColor />
       </div>
       <div className="flex items-end justify-between gap-2"><Value item={item} v={shown} /></div>
-      <span className="tile-muted text-xs font-semibold tabular-nums">{when}</span>
+      <div className="flex items-center justify-between gap-2"><span className="tile-muted text-xs font-semibold tabular-nums">{when}</span><OriginBadge origins={item.origins} /></div>
       <Sparkline values={item.values} color="#fff" band={item.stats.band} bars={item.spec.aggregation === "sum"} height={height}
         idx={s.idx} onFrac={s.set} delay={(index % 12) * 0.04} label={t("health.spark", { name: item.name })} />
       {showCount && <span className="tile-muted text-xs">{t("health.samples", { count: formatNumber(item.count, 0) })}</span>}

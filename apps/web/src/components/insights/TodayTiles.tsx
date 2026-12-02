@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { DeltaChip } from "../DeltaChip";
 import { MetricTile, useMetricItems } from "../MetricTile";
+import { OriginBadge } from "../OriginBadge";
 import { usePanels } from "../Panels";
 import { Rings } from "../Rings";
 import { Sparkline, useScrub } from "../Sparkline";
@@ -41,7 +42,7 @@ function SleepTile({ index }: { index: number }) {
         <DeltaChip pct={model.stats.pct} onColor />
       </div>
       <span className="stat-value text-6xl">{shown !== null ? hm(shown) : "–"}<span className="ml-1.5 text-sm font-semibold opacity-80">h:min</span></span>
-      <span className="tile-muted text-xs font-semibold tabular-nums">{s.idx === null ? t("today.lastNight") : ""} {formatDay(day)}</span>
+      <div className="flex items-center justify-between gap-2"><span className="tile-muted text-xs font-semibold tabular-nums">{s.idx === null ? t("today.lastNight") : ""} {formatDay(day)}</span><OriginBadge origins={q.data.nights.find((n) => n.date === day)?.origins} /></div>
       <Sparkline values={model.values.slice(-14)} color="#fff" band={model.stats.band} bars height={48} idx={s.idx === null ? null : s.idx - (model.values.length - 14)}
         onFrac={(f) => s.set(f === null ? null : ((model.values.length - 14) + f * 13) / (model.values.length - 1))}
         delay={index * 0.04} label={t("health.spark", { name: t("today.sleep") })} />
@@ -75,7 +76,7 @@ function RingsTile() {
           ))}
         </dl>
       </div>
-      <span className="tile-muted text-xs font-semibold tabular-nums">{formatDay(r.day)}</span>
+      <div className="flex items-center justify-between gap-2"><span className="tile-muted text-xs font-semibold tabular-nums">{formatDay(r.day)}</span><OriginBadge origins={["apple_health"]} /></div>
     </Link>
   );
 }

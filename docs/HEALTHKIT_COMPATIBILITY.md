@@ -1,6 +1,6 @@
 # HealthKit-Kompatibilitäts- und Berechtigungsmatrix
 
-Katalogversion 1 · 193 Datentypen. Erzeugt mit `python3 packages/health-catalog/matrix.py` aus `packages/health-catalog/catalog.json`; nicht von Hand ändern.
+Katalogversion 1 · 194 Datentypen. Erzeugt mit `python3 packages/health-catalog/matrix.py` aus `packages/health-catalog/catalog.json`; nicht von Hand ändern.
 
 Die Identifikatoren sind die rohen HealthKit-Konstanten. Die App löst sie zur Laufzeit auf; ist ein Typ im installierten SDK oder auf dem Gerät nicht vorhanden, wird er als «nicht verfügbar» ausgewiesen. Es werden keine Typen erfunden.
 
@@ -10,7 +10,7 @@ HealthKit verrät einen verweigerten *Lesezugriff* nicht. Die App behauptet desh
 
 | Art | Anzahl | Bedeutung |
 |---|---|---|
-| `sync` | 174 | Wird als Einzelmesswert importiert und synchronisiert. |
+| `sync` | 175 | Wird als Einzelmesswert importiert und synchronisiert. |
 | `adapter` | 4 | Wird über einen spezialisierten Adapter importiert (eigener Datenaufbau). |
 | `unsupported` | 8 | In Version 1 nicht unterstützt. Bleibt in Apple Health; wird nicht angefragt oder übertragen. |
 | `local_only` | 7 | Klinische Daten: bleiben ausschliesslich lokal auf dem Gerät. Nicht angefragt, nicht übertragen, nie an KI. |
@@ -60,7 +60,7 @@ Als `sensitive` markiert sind Zyklus/Fortpflanzung, Symptome, klinische Daten, A
 | activity | 28 | nein |
 | audio | 5 | nein |
 | body | 8 | nein |
-| heart | 15 | nein |
+| heart | 16 | nein |
 | mindfulness | 1 | ja |
 | mobility | 9 | nein |
 | nutrition | 39 | nein |
@@ -69,3 +69,43 @@ Als `sensitive` markiert sind Zyklus/Fortpflanzung, Symptome, klinische Daten, A
 | respiratory | 5 | nein |
 | sleep | 3 | nein |
 | symptoms | 39 | ja |
+
+## Android (Health Connect)
+
+Diese Typen liefert auch bzw. nur die Android-App; alle übrigen gibt es nur auf Apple.
+
+| Typ | Name (de) | nur Android |
+|---|---|---|
+| `HKQuantityTypeIdentifierHeartRate` | Herzfrequenz |  |
+| `HKQuantityTypeIdentifierRestingHeartRate` | Ruheherzfrequenz |  |
+| `HKQuantityTypeIdentifierHeartRateVariabilityRMSSD` | Herzfrequenzvariabilität (RMSSD) | ja |
+| `HKQuantityTypeIdentifierVO2Max` | VO₂max |  |
+| `HKQuantityTypeIdentifierOxygenSaturation` | Sauerstoffsättigung |  |
+| `HKQuantityTypeIdentifierBloodPressureSystolic` | Blutdruck systolisch |  |
+| `HKQuantityTypeIdentifierBloodPressureDiastolic` | Blutdruck diastolisch |  |
+| `HKQuantityTypeIdentifierRespiratoryRate` | Atemfrequenz |  |
+| `HKQuantityTypeIdentifierStepCount` | Schritte |  |
+| `HKQuantityTypeIdentifierDistanceWalkingRunning` | Geh- und Laufdistanz |  |
+| `HKQuantityTypeIdentifierPushCount` | Rollstuhl-Stösse |  |
+| `HKQuantityTypeIdentifierFlightsClimbed` | Stockwerke |  |
+| `HKQuantityTypeIdentifierActiveEnergyBurned` | Aktive Energie |  |
+| `HKQuantityTypeIdentifierBodyMass` | Körpergewicht |  |
+| `HKQuantityTypeIdentifierHeight` | Körpergrösse |  |
+| `HKQuantityTypeIdentifierBodyFatPercentage` | Körperfettanteil |  |
+| `HKQuantityTypeIdentifierLeanBodyMass` | Fettfreie Körpermasse |  |
+| `HKQuantityTypeIdentifierBodyTemperature` | Körpertemperatur |  |
+| `HKQuantityTypeIdentifierBasalBodyTemperature` | Basaltemperatur |  |
+| `HKQuantityTypeIdentifierBloodGlucose` | Blutzucker |  |
+| `HKQuantityTypeIdentifierDietaryEnergyConsumed` | Energieaufnahme |  |
+| `HKQuantityTypeIdentifierDietaryCarbohydrates` | Kohlenhydrate |  |
+| `HKQuantityTypeIdentifierDietaryProtein` | Eiweiss |  |
+| `HKQuantityTypeIdentifierDietaryFatTotal` | Fett gesamt |  |
+| `HKQuantityTypeIdentifierDietaryFatSaturated` | Gesättigte Fette |  |
+| `HKQuantityTypeIdentifierDietarySodium` | Natrium |  |
+| `HKQuantityTypeIdentifierDietaryFiber` | Ballaststoffe |  |
+| `HKQuantityTypeIdentifierDietarySugar` | Zucker |  |
+| `HKQuantityTypeIdentifierDietaryWater` | Wasseraufnahme |  |
+| `HKQuantityTypeIdentifierDietaryCaffeine` | Koffein |  |
+| `HKCategoryTypeIdentifierSleepAnalysis` | Schlafanalyse |  |
+| `HKWorkoutType` | Workouts |  |
+| `HKWorkoutRoute` | GPS-Routen |  |

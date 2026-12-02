@@ -21,6 +21,7 @@ from ..catalog import load_catalog, types_by_id
 from ..checkup import METRICS as CHECKUP_METRICS
 from ..checkup import build_checkup, localize_checkup
 from ..insights import FORM_COMPONENTS, _monday, daily_form, training_load, trend_signals, weekly_summary
+from ..origin import merge_workouts
 from ..models import ActivitySummary, HealthSample, User, Workout, as_utc
 from ..notify.watch import TREND_METRICS
 from ..routers.analysis import VIRTUAL, load_series
@@ -392,7 +393,7 @@ async def get_workouts_summary(ctx: ToolContext, a: dict) -> dict:
     group = a.get("group") or "none"
     tz = ctx.tz
     acc: dict[tuple[str, str], dict] = defaultdict(lambda: dict(count=0, duration_min=0.0, distance_km=0.0, energy_kcal=0.0, ascent_m=0.0))
-    for w in await ctx.db.scalars(_workout_query(ctx, a, start, end)):
+    for w in merge_workouts(await ctx.db.scalars(_workout_query(ctx, a, start, end))):
         d = as_utc(w.start_at).astimezone(tz).date()
         key = "all" if group == "none" else bucket_start(d, group).isoformat()
         x = acc[(key, w.activity_name)]
@@ -424,7 +425,7 @@ async def list_workouts(ctx: ToolContext, a: dict) -> dict:
     if a.get("min_distance_km") is not None:
         q = q.where(Workout.distance_m >= a["min_distance_km"] * 1000)
     limit = a.get("limit", 20)
-    rows = list(await ctx.db.scalars(q.order_by(Workout.start_at.desc()).limit(limit + 1)))
+    rows = merge_workouts(await ctx.db.scalars(q.order_by(Workout.start_at.desc())))
     items = []
     for w in rows[:limit]:
         item = dict(start=as_utc(w.start_at).astimezone(ctx.tz).isoformat(timespec="minutes"), activity=w.activity_name,

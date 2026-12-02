@@ -1,3 +1,4 @@
+import { TypeOrigins } from "../OriginBadge";
 import { useTranslation } from "react-i18next";
 import { useDailyForm, type FormComponent } from "../../lib/insights";
 import { formatNumber } from "../../lib/format";
@@ -69,7 +70,7 @@ export function FormScore({ className = "" }: { className?: string }) {
             {d.components.map((c) => (
               <li key={c.key}>
                 <button type="button" onClick={() => openMetric(c.type)} className="block w-full rounded-2xl p-3 text-left transition hover:bg-white/25" style={{ background: "rgba(255,255,255,.15)" }}>
-                  <span className="tile-muted block text-xs font-semibold">{t(`form.c.${c.key}`)}</span>
+                  <span className="tile-muted flex flex-wrap items-center justify-between gap-1 text-xs font-semibold">{t(`form.c.${c.key}`)}<TypeOrigins types={[c.type]} /></span>
                   <span className="mt-0.5 flex items-baseline justify-between gap-2">
                     <span className="stat-value text-3xl">{formatNumber(c.value, c.key === "steps" ? 0 : 1)}<span className="ml-1 text-xs font-semibold opacity-80">{UNIT[c.key]}</span></span>
                     <DeltaChip pct={c.delta_pct} onColor />

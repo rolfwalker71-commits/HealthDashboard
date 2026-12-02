@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db import get_session
 from ..deps import current_user
+from ..origin import origin_for
 from ..models import (
     ActivitySummary, EcgRecord, RoutePoint, SyncDeletion, User, Workout, WorkoutRoute,
     WorkoutStatistic, as_utc,
@@ -33,6 +34,13 @@ async def upload_workouts(body: WorkoutBatchIn, user: User = Depends(current_use
     if (prev := await previous_batch(db, user, body.batch_id)):
         return prev
     incoming = {w.hk_uuid: w for w in body.workouts}
+    removed = replaced = 0
+    if body.deleted_record_ids:
+        removed = (await db.execute(delete(Workout).where(
+            Workout.user_id == user.id, Workout.source_record_id.in_(body.deleted_record_ids)))).rowcount or 0
+    if body.replaced_record_ids:  # geänderte Records: entfernen (samt Route) und neu anlegen
+        replaced = (await db.execute(delete(Workout).where(
+            Workout.user_id == user.id, Workout.source_record_id.in_(body.replaced_record_ids)))).rowcount or 0
     existing = set()
     if incoming:
         existing = set(await db.scalars(select(Workout.hk_uuid).where(Workout.user_id == user.id, Workout.hk_uuid.in_(list(incoming)))))
@@ -49,6 +57,7 @@ async def upload_workouts(body: WorkoutBatchIn, user: User = Depends(current_use
             energy_kcal=w.energy_kcal, elevation_gain_m=w.elevation_gain_m, avg_hr=w.avg_hr, max_hr=w.max_hr,
             indoor=w.indoor, source_name=w.source_name, source_device=w.source_device,
             workout_metadata=w.metadata, has_route=False,
+            origin=origin_for(device), source_record_id=w.source_record_id,
         )
         db.add(row)
         await db.flush()
@@ -61,8 +70,9 @@ async def upload_workouts(body: WorkoutBatchIn, user: User = Depends(current_use
         deleted = res.rowcount or 0
         for u in body.deleted_uuids:
             db.add(SyncDeletion(user_id=user.id, device_id=device.id, hk_uuid=u, data_type=WORKOUT))
+    deleted += removed
     await record_batch(db, user, device, batch_id=body.batch_id, data_type=WORKOUT, received=len(body.workouts),
-                       inserted=inserted, deleted=deleted, anchor=body.anchor, history_complete=body.history_complete)
+                       inserted=max(inserted - replaced, 0), deleted=deleted, anchor=body.anchor, history_complete=body.history_complete)
     await _commit(db)
     return BatchOut(batch_id=body.batch_id, duplicate=False, received=len(body.workouts), inserted=inserted, deleted=deleted)
 

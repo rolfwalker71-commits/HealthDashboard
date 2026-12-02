@@ -22,12 +22,13 @@ async def load_nights(db: AsyncSession, user: User, start: date, end: date) -> l
     lo = datetime.combine(start - timedelta(days=2), time.min, tzinfo=tz).astimezone(UTC)
     hi = datetime.combine(end + timedelta(days=2), time.min, tzinfo=tz).astimezone(UTC)
     rows = await db.execute(
-        select(HealthSample.start_at, HealthSample.end_at, HealthSample.category_value, HealthSample.source_name).where(
+        select(HealthSample.start_at, HealthSample.end_at, HealthSample.category_value, HealthSample.source_name,
+               HealthSample.origin).where(
             HealthSample.user_id == user.id, HealthSample.type == SLEEP,
             HealthSample.category_value.is_not(None), HealthSample.end_at > lo, HealthSample.start_at < hi,
         )
     )
-    ivs = [Iv(as_utc(a), as_utc(b), int(v), s or "?") for a, b, v, s in rows if 0 <= int(v) <= 5]
+    ivs = [Iv(as_utc(a), as_utc(b), int(v), s or "?", o) for a, b, v, s, o in rows if 0 <= int(v) <= 5]
     return [n for n in analyze_nights(ivs, tz) if start <= n["date"] <= end]
 
 
@@ -48,7 +49,7 @@ async def _vitals(db: AsyncSession, user: User, n: dict) -> dict:
 
 
 def _brief(n: dict, vitals: dict | None = None, with_segments: bool = False) -> dict:
-    keys = ("date", "source", "bed_start", "bed_end", "sleep_start", "wake", "in_bed_s", "asleep_s", "awake_s", "core_s",
+    keys = ("date", "source", "origins", "bed_start", "bed_end", "sleep_start", "wake", "in_bed_s", "asleep_s", "awake_s", "core_s",
             "deep_s", "rem_s", "unspecified_s", "efficiency", "nap_s")
     d = {k: n.get(k) for k in keys}
     if vitals:

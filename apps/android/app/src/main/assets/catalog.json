@@ -1,0 +1,3188 @@
+{
+ "version": 1,
+ "note": "Einheit 'percent': HealthKit liefert Anteile (0..1). Schlaf-Kategoriewerte: 0 imBett, 1 schläft (unspezifisch), 2 wach, 3 Kernschlaf, 4 Tiefschlaf, 5 REM.",
+ "units": [
+  "IU",
+  "L",
+  "L/min",
+  "W",
+  "cm",
+  "count",
+  "count/min",
+  "dBASPL",
+  "degC",
+  "g",
+  "kcal",
+  "kcal/kg/hr",
+  "kg",
+  "m",
+  "m/s",
+  "mL",
+  "mL/kg/min",
+  "mcg",
+  "mg",
+  "mg/dL",
+  "min",
+  "mmHg",
+  "ms",
+  "percent",
+  "uS"
+ ],
+ "types": [
+  {
+   "id": "HKQuantityTypeIdentifierHeartRate",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Herzfrequenz",
+    "en": "Heart rate"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRestingHeartRate",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Ruheherzfrequenz",
+    "en": "Resting heart rate"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierHeartRateVariabilitySDNN",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "ms",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Herzfrequenzvariabilität (SDNN)",
+    "en": "Heart rate variability (SDNN)"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWalkingHeartRateAverage",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Durchschnittlicher Gehpuls",
+    "en": "Walking heart rate average"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierHeartRateRecoveryOneMinute",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Herzfrequenzerholung (1 Minute)",
+    "en": "Heart rate recovery (1 min)"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierHeartRateVariabilityRMSSD",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "ms",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Herzfrequenzvariabilität (RMSSD)",
+    "en": "Heart rate variability (RMSSD)"
+   },
+   "platforms": [
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierVO2Max",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "mL/kg/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "VO₂max",
+    "en": "VO₂ max"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierOxygenSaturation",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Sauerstoffsättigung",
+    "en": "Oxygen saturation"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBloodPressureSystolic",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "mmHg",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Blutdruck systolisch",
+    "en": "Blood pressure systolic"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBloodPressureDiastolic",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "mmHg",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Blutdruck diastolisch",
+    "en": "Blood pressure diastolic"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAtrialFibrillationBurden",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vorhofflimmern-Anteil",
+    "en": "Atrial fibrillation burden"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierPeripheralPerfusionIndex",
+   "kind": "quantity",
+   "group": "heart",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Periphere Perfusion",
+    "en": "Peripheral perfusion index"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRespiratoryRate",
+   "kind": "quantity",
+   "group": "respiratory",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Atemfrequenz",
+    "en": "Respiratory rate"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierForcedVitalCapacity",
+   "kind": "quantity",
+   "group": "respiratory",
+   "unit": "L",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Forcierte Vitalkapazität",
+    "en": "Forced vital capacity"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierForcedExpiratoryVolume1",
+   "kind": "quantity",
+   "group": "respiratory",
+   "unit": "L",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Einsekundenkapazität (FEV1)",
+    "en": "Forced expiratory volume (FEV1)"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierPeakExpiratoryFlowRate",
+   "kind": "quantity",
+   "group": "respiratory",
+   "unit": "L/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Spitzenfluss (PEF)",
+    "en": "Peak expiratory flow rate"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierInhalerUsage",
+   "kind": "quantity",
+   "group": "respiratory",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Inhalator-Anwendungen",
+    "en": "Inhaler usage"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierStepCount",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Schritte",
+    "en": "Steps"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDistanceWalkingRunning",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Geh- und Laufdistanz",
+    "en": "Walking + running distance"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDistanceCycling",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Raddistanz",
+    "en": "Cycling distance"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDistanceSwimming",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Schwimmdistanz",
+    "en": "Swimming distance"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDistanceWheelchair",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Rollstuhldistanz",
+    "en": "Wheelchair distance"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDistanceDownhillSnowSports",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Distanz Ski/Snowboard",
+    "en": "Downhill snow sports distance"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierPushCount",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Rollstuhl-Stösse",
+    "en": "Wheelchair pushes"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierSwimmingStrokeCount",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Schwimmzüge",
+    "en": "Swimming stroke count"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierFlightsClimbed",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Stockwerke",
+    "en": "Flights climbed"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierActiveEnergyBurned",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "kcal",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Aktive Energie",
+    "en": "Active energy"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBasalEnergyBurned",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "kcal",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Ruheenergie",
+    "en": "Resting energy"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleExerciseTime",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "min",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Trainingsminuten",
+    "en": "Exercise minutes"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleMoveTime",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "min",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Bewegungsminuten",
+    "en": "Move minutes"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleStandTime",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "min",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Stehminuten",
+    "en": "Stand minutes"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierPhysicalEffort",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "kcal/kg/hr",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Körperliche Anstrengung",
+    "en": "Physical effort"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierTimeInDaylight",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "min",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Zeit im Tageslicht",
+    "en": "Time in daylight"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierCyclingSpeed",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m/s",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Radgeschwindigkeit",
+    "en": "Cycling speed"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierCyclingPower",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "W",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Radleistung",
+    "en": "Cycling power"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierCyclingCadence",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "count/min",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Trittfrequenz",
+    "en": "Cycling cadence"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierCyclingFunctionalThresholdPower",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "W",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Funktionelle Leistungsschwelle",
+    "en": "Cycling functional threshold power"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRunningSpeed",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m/s",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Laufgeschwindigkeit",
+    "en": "Running speed"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRunningPower",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "W",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Laufleistung",
+    "en": "Running power"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRunningStrideLength",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Laufschrittlänge",
+    "en": "Running stride length"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRunningVerticalOscillation",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "cm",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vertikale Oszillation",
+    "en": "Running vertical oscillation"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierRunningGroundContactTime",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "ms",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Bodenkontaktzeit",
+    "en": "Running ground contact time"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierUnderwaterDepth",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "m",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Tauchtiefe",
+    "en": "Underwater depth"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWaterTemperature",
+   "kind": "quantity",
+   "group": "activity",
+   "unit": "degC",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Wassertemperatur",
+    "en": "Water temperature"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWalkingSpeed",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "m/s",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Gehgeschwindigkeit",
+    "en": "Walking speed"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWalkingStepLength",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "m",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Schrittlänge",
+    "en": "Walking step length"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWalkingAsymmetryPercentage",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Gehasymmetrie",
+    "en": "Walking asymmetry"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWalkingDoubleSupportPercentage",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Doppelte Stützphase",
+    "en": "Walking double support"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleWalkingSteadiness",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Gehstabilität",
+    "en": "Walking steadiness"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierStairAscentSpeed",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "m/s",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Treppensteiggeschwindigkeit",
+    "en": "Stair ascent speed"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierStairDescentSpeed",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "m/s",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Treppenabstiegsgeschwindigkeit",
+    "en": "Stair descent speed"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierSixMinuteWalkTestDistance",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "m",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "6-Minuten-Gehtest",
+    "en": "Six-minute walk test distance"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierNumberOfTimesFallen",
+   "kind": "quantity",
+   "group": "mobility",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Anzahl Stürze",
+    "en": "Number of falls"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBodyMass",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "kg",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Körpergewicht",
+    "en": "Body mass"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierHeight",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "m",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Körpergrösse",
+    "en": "Height"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBodyMassIndex",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "count",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Body-Mass-Index",
+    "en": "Body mass index"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBodyFatPercentage",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "percent",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Körperfettanteil",
+    "en": "Body fat percentage"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierLeanBodyMass",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "kg",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Fettfreie Körpermasse",
+    "en": "Lean body mass"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierWaistCircumference",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "m",
+   "aggregation": "latest",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Taillenumfang",
+    "en": "Waist circumference"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBodyTemperature",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "degC",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Körpertemperatur",
+    "en": "Body temperature"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBasalBodyTemperature",
+   "kind": "quantity",
+   "group": "body",
+   "unit": "degC",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Basaltemperatur",
+    "en": "Basal body temperature"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleSleepingWristTemperature",
+   "kind": "quantity",
+   "group": "sleep",
+   "unit": "degC",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Handgelenktemperatur im Schlaf",
+    "en": "Sleeping wrist temperature"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierAppleSleepingBreathingDisturbances",
+   "kind": "quantity",
+   "group": "sleep",
+   "unit": "count",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Atemstörungen im Schlaf",
+    "en": "Sleeping breathing disturbances"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBloodGlucose",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "mg/dL",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Blutzucker",
+    "en": "Blood glucose"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierInsulinDelivery",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "IU",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Insulinabgabe",
+    "en": "Insulin delivery"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierBloodAlcoholContent",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "percent",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Blutalkohol",
+    "en": "Blood alcohol content"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierNumberOfAlcoholicBeverages",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Alkoholische Getränke",
+    "en": "Alcoholic beverages"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierElectrodermalActivity",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "uS",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Elektrodermale Aktivität",
+    "en": "Electrodermal activity"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierUVExposure",
+   "kind": "quantity",
+   "group": "other",
+   "unit": "count",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "UV-Belastung",
+    "en": "UV exposure"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierEnvironmentalAudioExposure",
+   "kind": "quantity",
+   "group": "audio",
+   "unit": "dBASPL",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Umgebungslärm",
+    "en": "Environmental audio exposure"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierHeadphoneAudioExposure",
+   "kind": "quantity",
+   "group": "audio",
+   "unit": "dBASPL",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Kopfhörerlautstärke",
+    "en": "Headphone audio exposure"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierEnvironmentalSoundReduction",
+   "kind": "quantity",
+   "group": "audio",
+   "unit": "dBASPL",
+   "aggregation": "avg",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Umgebungsgeräuschreduktion",
+    "en": "Environmental sound reduction"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryEnergyConsumed",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "kcal",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Energieaufnahme",
+    "en": "Dietary energy"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryCarbohydrates",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Kohlenhydrate",
+    "en": "Carbohydrates"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryProtein",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Eiweiss",
+    "en": "Protein"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFatTotal",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Fett gesamt",
+    "en": "Total fat"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFatSaturated",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Gesättigte Fette",
+    "en": "Saturated fat"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFatMonounsaturated",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Einfach ungesättigte Fette",
+    "en": "Monounsaturated fat"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFatPolyunsaturated",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Mehrfach ungesättigte Fette",
+    "en": "Polyunsaturated fat"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryCholesterol",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Cholesterin",
+    "en": "Cholesterol"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietarySodium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Natrium",
+    "en": "Sodium"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFiber",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Ballaststoffe",
+    "en": "Fiber"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietarySugar",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "g",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Zucker",
+    "en": "Sugar"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryWater",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mL",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Wasseraufnahme",
+    "en": "Water"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryCaffeine",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Koffein",
+    "en": "Caffeine"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryCalcium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Calcium",
+    "en": "Calcium"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryIron",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Eisen",
+    "en": "Iron"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryPotassium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Kalium",
+    "en": "Potassium"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryMagnesium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Magnesium",
+    "en": "Magnesium"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryZinc",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Zink",
+    "en": "Zinc"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminA",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin A",
+    "en": "Vitamin A"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminB6",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin B6",
+    "en": "Vitamin B6"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminB12",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin B12",
+    "en": "Vitamin B12"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminC",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin C",
+    "en": "Vitamin C"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminD",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin D",
+    "en": "Vitamin D"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminE",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin E",
+    "en": "Vitamin E"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryVitaminK",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Vitamin K",
+    "en": "Vitamin K"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryFolate",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Folat",
+    "en": "Folate"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryBiotin",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Biotin",
+    "en": "Biotin"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryChloride",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Chlorid",
+    "en": "Chloride"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryChromium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Chrom",
+    "en": "Chromium"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryCopper",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Kupfer",
+    "en": "Copper"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryIodine",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Jod",
+    "en": "Iodine"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryManganese",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Mangan",
+    "en": "Manganese"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryMolybdenum",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Molybdän",
+    "en": "Molybdenum"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryNiacin",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Niacin",
+    "en": "Niacin"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryPantothenicAcid",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Pantothensäure",
+    "en": "Pantothenic acid"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryPhosphorus",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Phosphor",
+    "en": "Phosphorus"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryRiboflavin",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Riboflavin",
+    "en": "Riboflavin"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietarySelenium",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mcg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Selen",
+    "en": "Selenium"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKQuantityTypeIdentifierDietaryThiamin",
+   "kind": "quantity",
+   "group": "nutrition",
+   "unit": "mg",
+   "aggregation": "sum",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Thiamin",
+    "en": "Thiamin"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSleepAnalysis",
+   "kind": "category",
+   "group": "sleep",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Schlafanalyse",
+    "en": "Sleep analysis"
+   },
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierMindfulSession",
+   "kind": "category",
+   "group": "mindfulness",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Achtsamkeit",
+    "en": "Mindful session"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierAppleStandHour",
+   "kind": "category",
+   "group": "activity",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Stehstunden",
+    "en": "Stand hours"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHighHeartRateEvent",
+   "kind": "category",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Hohe Herzfrequenz (Ereignis)",
+    "en": "High heart rate event"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLowHeartRateEvent",
+   "kind": "category",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Niedrige Herzfrequenz (Ereignis)",
+    "en": "Low heart rate event"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierIrregularHeartRhythmEvent",
+   "kind": "category",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Unregelmässiger Rhythmus (Ereignis)",
+    "en": "Irregular heart rhythm event"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLowCardioFitnessEvent",
+   "kind": "category",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Niedrige Fitness (Ereignis)",
+    "en": "Low cardio fitness event"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierEnvironmentalAudioExposureEvent",
+   "kind": "category",
+   "group": "audio",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Umgebungslärm (Ereignis)",
+    "en": "Environmental audio exposure event"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHeadphoneAudioExposureEvent",
+   "kind": "category",
+   "group": "audio",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Kopfhörerlautstärke (Ereignis)",
+    "en": "Headphone audio exposure event"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHandwashingEvent",
+   "kind": "category",
+   "group": "other",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Händewaschen",
+    "en": "Handwashing"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierToothbrushingEvent",
+   "kind": "category",
+   "group": "other",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": false,
+   "name": {
+    "de": "Zähneputzen",
+    "en": "Toothbrushing"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSexualActivity",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Sexuelle Aktivität",
+    "en": "Sexual activity"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierMenstrualFlow",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Menstruationsblutung",
+    "en": "Menstrual flow"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierIntermenstrualBleeding",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Zwischenblutung",
+    "en": "Intermenstrual bleeding"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierCervicalMucusQuality",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Zervixschleim",
+    "en": "Cervical mucus quality"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierOvulationTestResult",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Ovulationstest",
+    "en": "Ovulation test result"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierPregnancyTestResult",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Schwangerschaftstest",
+    "en": "Pregnancy test result"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierProgesteroneTestResult",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Progesterontest",
+    "en": "Progesterone test result"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierContraceptive",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Verhütung",
+    "en": "Contraceptive"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLactation",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Stillzeit",
+    "en": "Lactation"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierPregnancy",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Schwangerschaft",
+    "en": "Pregnancy"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierInfrequentMenstrualCycles",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Seltene Zyklen",
+    "en": "Infrequent menstrual cycles"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierIrregularMenstrualCycles",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Unregelmässige Zyklen",
+    "en": "Irregular menstrual cycles"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierPersistentIntermenstrualBleeding",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Anhaltende Zwischenblutung",
+    "en": "Persistent intermenstrual bleeding"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierProlongedMenstrualPeriods",
+   "kind": "category",
+   "group": "reproductive",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Verlängerte Periode",
+    "en": "Prolonged menstrual periods"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierAbdominalCramps",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Bauchkrämpfe",
+    "en": "Abdominal cramps"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierAcne",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Akne",
+    "en": "Acne"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierAppetiteChanges",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Appetitveränderungen",
+    "en": "Appetite changes"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierBladderIncontinence",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Blasenschwäche",
+    "en": "Bladder incontinence"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierBloating",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Blähungen",
+    "en": "Bloating"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierBreastPain",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Brustschmerzen",
+    "en": "Breast pain"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierChestTightnessOrPain",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Brustenge oder -schmerzen",
+    "en": "Chest tightness or pain"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierChills",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Schüttelfrost",
+    "en": "Chills"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierConstipation",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Verstopfung",
+    "en": "Constipation"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierCoughing",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Husten",
+    "en": "Coughing"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierDiarrhea",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Durchfall",
+    "en": "Diarrhea"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierDizziness",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Schwindel",
+    "en": "Dizziness"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierDrySkin",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Trockene Haut",
+    "en": "Dry skin"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierFainting",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Ohnmacht",
+    "en": "Fainting"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierFatigue",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Müdigkeit",
+    "en": "Fatigue"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierFever",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Fieber",
+    "en": "Fever"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierGeneralizedBodyAche",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Gliederschmerzen",
+    "en": "Generalized body ache"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHairLoss",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Haarausfall",
+    "en": "Hair loss"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHeadache",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Kopfschmerzen",
+    "en": "Headache"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHeartburn",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Sodbrennen",
+    "en": "Heartburn"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierHotFlashes",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Hitzewallungen",
+    "en": "Hot flashes"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLossOfSmell",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Geruchsverlust",
+    "en": "Loss of smell"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLossOfTaste",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Geschmacksverlust",
+    "en": "Loss of taste"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierLowerBackPain",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Rückenschmerzen unten",
+    "en": "Lower back pain"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierMemoryLapse",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Gedächtnislücken",
+    "en": "Memory lapse"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierMoodChanges",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Stimmungsschwankungen",
+    "en": "Mood changes"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierNausea",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Übelkeit",
+    "en": "Nausea"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierNightSweats",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Nachtschweiss",
+    "en": "Night sweats"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierPelvicPain",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Beckenschmerzen",
+    "en": "Pelvic pain"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierRapidPoundingOrFlutteringHeartbeat",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Herzrasen oder -flattern",
+    "en": "Rapid, pounding, or fluttering heartbeat"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierRunnyNose",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Laufende Nase",
+    "en": "Runny nose"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierShortnessOfBreath",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Kurzatmigkeit",
+    "en": "Shortness of breath"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSinusCongestion",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Verstopfte Nase",
+    "en": "Sinus congestion"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSkippedHeartbeat",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Herzaussetzer",
+    "en": "Skipped heartbeat"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSleepChanges",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Schlafveränderungen",
+    "en": "Sleep changes"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierSoreThroat",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Halsschmerzen",
+    "en": "Sore throat"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierVaginalDryness",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Vaginale Trockenheit",
+    "en": "Vaginal dryness"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierVomiting",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Erbrechen",
+    "en": "Vomiting"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCategoryTypeIdentifierWheezing",
+   "kind": "category",
+   "group": "symptoms",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "sync",
+   "sensitive": true,
+   "name": {
+    "de": "Pfeifende Atmung",
+    "en": "Wheezing"
+   },
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKWorkoutType",
+   "kind": "workout",
+   "group": "workout",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": false,
+   "name": {
+    "de": "Workouts",
+    "en": "Workouts"
+   },
+   "note": "Workout-Adapter: Workouts mit Statistiken",
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKWorkoutRoute",
+   "kind": "route",
+   "group": "workout",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": true,
+   "name": {
+    "de": "GPS-Routen",
+    "en": "GPS routes"
+   },
+   "note": "Routen-Adapter; besonders sensibel, nie automatisch freigegeben",
+   "platforms": [
+    "apple_health",
+    "health_connect"
+   ]
+  },
+  {
+   "id": "HKElectrocardiogramType",
+   "kind": "ecg",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": true,
+   "name": {
+    "de": "EKG",
+    "en": "Electrocardiograms"
+   },
+   "note": "EKG-Adapter inkl. Spannungsverlauf; sensibel, keine Diagnose",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKActivitySummaryType",
+   "kind": "activity_summary",
+   "group": "activity",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "adapter",
+   "sensitive": false,
+   "name": {
+    "de": "Aktivitätsringe (Tageszusammenfassung)",
+    "en": "Activity summaries"
+   },
+   "note": "Tageszusammenfassung der Ringe",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKDataTypeIdentifierHeartbeatSeries",
+   "kind": "series",
+   "group": "heart",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "unsupported",
+   "sensitive": false,
+   "name": {
+    "de": "Herzschlagserien",
+    "en": "Heartbeat series"
+   },
+   "note": "In Version 1 nicht unterstützt; bleibt in Apple Health",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKAudiogramSampleType",
+   "kind": "audiogram",
+   "group": "audio",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "unsupported",
+   "sensitive": false,
+   "name": {
+    "de": "Audiogramme",
+    "en": "Audiograms"
+   },
+   "note": "In Version 1 nicht unterstützt; bleibt in Apple Health",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKStateOfMindType",
+   "kind": "state_of_mind",
+   "group": "mindfulness",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "unsupported",
+   "sensitive": true,
+   "name": {
+    "de": "Gemütszustand",
+    "en": "State of mind"
+   },
+   "note": "In Version 1 nicht unterstützt; sensibel, bleibt in Apple Health",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKClinicalTypeIdentifierAllergyRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Allergien",
+    "en": "Clinical: allergies"
+   },
+   "note": "Bleibt lokal; Übertragung nur nach rechtlicher Prüfung",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKClinicalTypeIdentifierConditionRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Diagnosen",
+    "en": "Clinical: conditions"
+   },
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKClinicalTypeIdentifierImmunizationRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Impfungen",
+    "en": "Clinical: immunizations"
+   },
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKClinicalTypeIdentifierLabResultRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Laborwerte",
+    "en": "Clinical: lab results"
+   },
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKClinicalTypeIdentifierMedicationRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Medikamente",
+    "en": "Clinical: medications"
+   },
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKClinicalTypeIdentifierProcedureRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Eingriffe",
+    "en": "Clinical: procedures"
+   },
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKClinicalTypeIdentifierVitalSignRecord",
+   "kind": "clinical",
+   "group": "clinical",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "local_only",
+   "sensitive": true,
+   "name": {
+    "de": "Klinische Daten: Vitalwerte",
+    "en": "Clinical: vital signs"
+   },
+   "note": "Bleibt lokal",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCharacteristicTypeIdentifierDateOfBirth",
+   "kind": "characteristic",
+   "group": "profile",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "unsupported",
+   "sensitive": false,
+   "name": {
+    "de": "Geburtsdatum",
+    "en": "Date of birth"
+   },
+   "note": "Eigenschaft; wird nicht übertragen",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCharacteristicTypeIdentifierBiologicalSex",
+   "kind": "characteristic",
+   "group": "profile",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "unsupported",
+   "sensitive": false,
+   "name": {
+    "de": "Biologisches Geschlecht",
+    "en": "Biological sex"
+   },
+   "note": "Eigenschaft; wird nicht übertragen",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCharacteristicTypeIdentifierBloodType",
+   "kind": "characteristic",
+   "group": "profile",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "unsupported",
+   "sensitive": false,
+   "name": {
+    "de": "Blutgruppe",
+    "en": "Blood type"
+   },
+   "note": "Eigenschaft; wird nicht übertragen",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCharacteristicTypeIdentifierFitzpatrickSkinType",
+   "kind": "characteristic",
+   "group": "profile",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "unsupported",
+   "sensitive": false,
+   "name": {
+    "de": "Hauttyp",
+    "en": "Skin type"
+   },
+   "note": "Eigenschaft; wird nicht übertragen",
+   "platforms": [
+    "apple_health"
+   ]
+  },
+  {
+   "id": "HKCharacteristicTypeIdentifierWheelchairUse",
+   "kind": "characteristic",
+   "group": "profile",
+   "unit": null,
+   "aggregation": "none",
+   "sync": "unsupported",
+   "sensitive": false,
+   "name": {
+    "de": "Rollstuhlnutzung",
+    "en": "Wheelchair use"
+   },
+   "note": "Eigenschaft; wird nicht übertragen",
+   "platforms": [
+    "apple_health"
+   ]
+  }
+ ]
+}

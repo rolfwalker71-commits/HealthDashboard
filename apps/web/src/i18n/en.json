@@ -112,8 +112,11 @@
     "clinical": "Clinical data",
     "profile": "Profile"
   },
+  "origin": {
+    "label": "Data source: {{names}}"
+  },
   "health": {
-    "noData": "No data yet. Install the Health Sync app on your iPhone and start syncing.",
+    "noData": "No data yet. Install the Health Sync app on your iPhone or Android phone and start syncing.",
     "search": "Search metric",
     "noMatch": "No matching metrics.",
     "samples": "{{count}} samples",

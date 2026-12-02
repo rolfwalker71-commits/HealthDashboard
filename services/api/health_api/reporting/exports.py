@@ -4,6 +4,7 @@ import io
 import json
 from datetime import date
 
+from ..origin import source_names
 from .fmt import fmt_date, fmt_dt, lang_of, tz_of
 from .texts import sport_label, tr
 
@@ -28,6 +29,8 @@ def render_csv(report, user, lang: str | None = None) -> bytes:
     w.writerow([t("csv.user"), user.display_name])
     w.writerow([t("csv.period"), f"{fmt_date(ps)} - {fmt_date(pe)}"])
     w.writerow([t("csv.asof"), fmt_dt(report.data_as_of, tz) if report.data_as_of else t("asof.none")])
+    if data.get("sources"):
+        w.writerow([t("footer.sources"), source_names(data["sources"])])
     w.writerow([])
     w.writerow([t("section.summary")])
     w.writerow([t("col.metric"), t("col.value"), t("col.unit"), t("col.days"), t("col.missing")])

@@ -24,6 +24,7 @@ class Iv:
     end: datetime
     value: int
     source: str
+    origin: str = "apple_health"
 
 
 def _resolve(intervals: list[Iv]) -> list[tuple[datetime, datetime, int]]:
@@ -56,11 +57,11 @@ def sessionize(intervals: list[Iv]) -> list[list[Iv]]:
 
 
 def analyze_session(session: list[Iv]) -> dict:
-    by_src: dict[str, list[Iv]] = defaultdict(list)
+    by_src: dict[tuple[str, str], list[Iv]] = defaultdict(list)
     for iv in session:
-        by_src[iv.source].append(iv)
+        by_src[(iv.source, iv.origin)].append(iv)
 
-    def score(src: str) -> tuple[int, float]:
+    def score(src: tuple[str, str]) -> tuple[int, float]:
         segs = _resolve(by_src[src])
         staged = any(v in (CORE, DEEP, REM) for _, _, v in segs)
         asleep = sum((b - a).total_seconds() for a, b, v in segs if v in ASLEEP)
@@ -82,7 +83,7 @@ def analyze_session(session: list[Iv]) -> dict:
     sleep_start = asleep_segs[0][0] if asleep_segs else None
     wake = asleep_segs[-1][1] if asleep_segs else None
     return dict(
-        source=primary, start=first, end=last, bed_start=bed_start, bed_end=bed_end, sleep_start=sleep_start, wake=wake,
+        source=primary[0], origins=[primary[1]], start=first, end=last, bed_start=bed_start, bed_end=bed_end, sleep_start=sleep_start, wake=wake,
         in_bed_s=in_bed, asleep_s=asleep, awake_s=dur[AWAKE], core_s=dur[CORE], deep_s=dur[DEEP], rem_s=dur[REM],
         unspecified_s=dur[UNSPEC], efficiency=(asleep / in_bed if in_bed > 0 and asleep > 0 else None),
         segments=[dict(start=a, end=b, stage=v) for a, b, v in segs],
@@ -91,7 +92,7 @@ def analyze_session(session: list[Iv]) -> dict:
 
 def analyze_nights(intervals: list[Iv], tz: ZoneInfo) -> list[dict]:
     """Eine Zeile pro Kalendertag (Tag des Aufwachens). Die längste Sitzung ist die Nacht, weitere sind Nickerchen."""
-    ivs = [Iv(as_utc(i.start), as_utc(i.end), i.value, i.source) for i in intervals if as_utc(i.end) > as_utc(i.start)]
+    ivs = [Iv(as_utc(i.start), as_utc(i.end), i.value, i.source, i.origin) for i in intervals if as_utc(i.end) > as_utc(i.start)]
     per_day: dict[date, list[dict]] = defaultdict(list)
     for s in sessionize(ivs):
         a = analyze_session(s)

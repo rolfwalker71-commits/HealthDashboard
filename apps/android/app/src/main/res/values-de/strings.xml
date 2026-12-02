@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Health Sync</string>
+    <string name="login_intro">Melde dich an deinem eigenen Health-Analytics-Server an. Diese App überträgt nur Daten aus Health Connect; ansehen kannst du sie in der Web-App.</string>
+    <string name="server">Serveradresse</string>
+    <string name="email">E-Mail</string>
+    <string name="password">Passwort</string>
+    <string name="login">Anmelden</string>
+    <string name="error_url">Bitte eine https-Adresse eingeben (http geht nur im lokalen Netz).</string>
+    <string name="error_offline">Server nicht erreichbar</string>
+    <string name="hc_missing_title">Health Connect fehlt</string>
+    <string name="hc_missing_body">Installiere oder aktualisiere Health Connect und kehre dann zur App zurück.</string>
+    <string name="hc_install">Play Store öffnen</string>
+    <string name="permissions">Zugriff auf Health Connect</string>
+    <string name="permissions_state">%1$d von %2$d Datentypen freigegeben</string>
+    <string name="permissions_grant">Zugriff verwalten</string>
+    <string name="no_history">Ohne Zugriff auf frühere Daten werden nur die letzten 30 Tage übertragen.</string>
+    <string name="no_background">Ohne Zugriff im Hintergrund wird nur synchronisiert, wenn du die Taste drückst.</string>
+    <string name="sync">Synchronisation</string>
+    <string name="sync_now">Jetzt synchronisieren</string>
+    <string name="never">Noch nicht synchronisiert</string>
+    <string name="last_sync">Letzte erfolgreiche Synchronisation: %1$s</string>
+    <string name="last_error">Letzter Fehler: %1$s</string>
+    <string name="sync_done">Fertig: %1$s Einträge übertragen.</string>
+    <string name="release_route">Trainingsroute freigeben (%1$d offen)</string>
+    <string name="transferred">Übertragene Einträge</string>
+    <string name="settings">Einstellungen</string>
+    <string name="background_sync">Automatisch synchronisieren (etwa stündlich)</string>
+    <string name="signed_in_as">Angemeldet als %1$s auf %2$s</string>
+    <string name="version">Version %1$s (%2$d)</string>
+    <string name="logout">Abmelden</string>
+    <string name="source_note">Datenquelle: Health Connect</string>
+    <string name="privacy_title">So werden deine Daten verwendet</string>
+    <string name="privacy_body">Health Sync liest nur die Datentypen, die du freigibst, und sendet sie an die von dir eingegebene Serveradresse, die du oder deine Familie selbst betreiben. Keine Werbung, kein Tracking, keine Weitergabe an Dritte durch diese App. Du kannst den Zugriff jederzeit in Health Connect widerrufen und deine Daten in der Web-App löschen.</string>
+</resources>

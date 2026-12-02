@@ -5,6 +5,7 @@
 ```
 Apple Watch / iPhone → HealthKit → Health Sync App → HTTPS/REST → FastAPI → PostgreSQL (PostGIS)
                                                               ↘ Redis ↘ Worker (arq)
+Wear OS / Android → Health Connect → Health Sync (Android) → HTTPS/REST → FastAPI
 Browser / installierte PWA → Nginx Proxy Manager (HTTPS) → web (Nginx) → /api → FastAPI
 ```
 

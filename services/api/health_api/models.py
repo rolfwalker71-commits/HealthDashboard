@@ -166,6 +166,8 @@ class HealthSample(Base):
     value: Mapped[float | None] = mapped_column(Float, nullable=True)
     unit: Mapped[str | None] = mapped_column(String(32), nullable=True)
     category_value: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    origin: Mapped[str] = mapped_column(String(16), default="apple_health", server_default="apple_health")
+    source_record_id: Mapped[str | None] = mapped_column(String(128), nullable=True)  # nur Health Connect
     source_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
     source_bundle: Mapped[str | None] = mapped_column(String(160), nullable=True)
     source_device: Mapped[str | None] = mapped_column(String(120), nullable=True)
@@ -177,6 +179,7 @@ class HealthSample(Base):
     __table_args__ = (
         UniqueConstraint("user_id", "hk_uuid", name="uq_health_samples_user_hk"),
         Index("ix_health_samples_user_type_start", "user_id", "type", "start_at"),
+        Index("ix_health_samples_user_record", "user_id", "source_record_id"),
     )
 
 
@@ -254,6 +257,7 @@ class DailyAggregate(Base):
     avg: Mapped[float | None] = mapped_column(Float, nullable=True)
     duration_s: Mapped[float | None] = mapped_column(Float, nullable=True)
     primary_source: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    origins: Mapped[str | None] = mapped_column(String(40), nullable=True)  # kommagetrennt, siehe origin.py
     __table_args__ = (UniqueConstraint("user_id", "type", "day", name="uq_daily_aggregates_user_type_day"),)
 
 
@@ -301,11 +305,18 @@ class Workout(Base):
     source_device: Mapped[str | None] = mapped_column(String(120), nullable=True)
     workout_metadata: Mapped[dict[str, Any] | None] = mapped_column("metadata", JSON, nullable=True)
     has_route: Mapped[bool] = mapped_column(Boolean, default=False)
+    origin: Mapped[str] = mapped_column(String(16), default="apple_health", server_default="apple_health")
+    source_record_id: Mapped[str | None] = mapped_column(String(128), nullable=True)  # nur Health Connect
     created_at: Mapped[datetime] = _ts(default=utcnow)
     __table_args__ = (
         UniqueConstraint("user_id", "hk_uuid", name="uq_workouts_user_hk"),
         Index("ix_workouts_user_start", "user_id", "start_at"),
     )
+
+    @property
+    def origins(self) -> list[str]:
+        """Plattformen dieses Trainings; mehrere, wenn `origin.merge_workouts` Doppelte zusammengefasst hat."""
+        return getattr(self, "merged_origins", None) or [self.origin or "apple_health"]
 
 
 class WorkoutStatistic(Base):

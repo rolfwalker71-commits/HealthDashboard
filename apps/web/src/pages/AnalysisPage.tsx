@@ -1,3 +1,4 @@
+import { TypeOrigins } from "../components/OriginBadge";
 import { FoundCorrelations } from "../components/insights/FoundCorrelations";
 import { useQuery } from "@tanstack/react-query";
 import { Download } from "lucide-react";
@@ -106,7 +107,7 @@ function StatsCard({ type, stat, range_, label }: { type: string; stat: string; 
     [t("stats.sum"), f(s.sum)], [t("stats.stddev"), f(s.stddev)], [t("stats.trend"), s.trend_slope_per_interval == null ? "–" : `${s.trend_slope_per_interval > 0 ? "+" : ""}${f(s.trend_slope_per_interval)} / ${t("stats.interval")}`],
     [t("stats.change"), s.half_change_ratio == null ? "–" : `${s.half_change_ratio > 0 ? "+" : ""}${formatNumber(s.half_change_ratio * 100, 1)} %`]];
   return (
-    <Card><h3 className="mb-2 font-medium">{label} <span className="muted text-xs">({t(`stat.${stat}`)})</span></h3>
+    <Card><h3 className="mb-2 flex flex-wrap items-center gap-2 font-medium">{label} <span className="muted text-xs">({t(`stat.${stat}`)})</span><TypeOrigins types={[type]} /></h3>
       <dl className="grid grid-cols-3 gap-x-3 gap-y-2 text-sm">{rows.map(([k, v]) => <div key={k}><dt className="muted text-xs">{k}</dt><dd className="font-medium">{v}</dd></div>)}</dl>
       {s.first && s.last && <p className="muted mt-2 text-xs">{formatDay(s.first)} – {formatDay(s.last)}</p>}</Card>
   );

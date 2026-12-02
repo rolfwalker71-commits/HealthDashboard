@@ -2,7 +2,7 @@
 
 Selbst gehostete Plattform zur Erfassung, Synchronisation, Visualisierung und Analyse persönlicher Gesundheitsdaten aus Apple HealthKit für mehrere Familienmitglieder.
 
-**Prinzip: Native iOS-App = HealthKit. Web-PWA = alles andere.**
+**Prinzip: Native Apps = Gesundheitsspeicher des Telefons (iOS: HealthKit, Android: Health Connect). Web-PWA = alles andere.**
 
 | Teil | Aufgabe |
 |---|---|
@@ -28,6 +28,7 @@ Status und offene Punkte: [PROGRESS.md](PROGRESS.md) · Plan: [IMPLEMENTATION_PL
 | Karten (Apple Karten / OpenStreetMap) | [docs/MAPS.md](docs/MAPS.md) |
 | Leistungsmessung | [docs/PERFORMANCE.md](docs/PERFORMANCE.md) |
 | Lokale Demo mit synthetischen Daten | [docs/DEMO.md](docs/DEMO.md) |
+| Android-App bauen, signieren, veröffentlichen | [apps/android/README.md](apps/android/README.md) |
 | iOS-App bauen und signieren | [apps/ios/README.md](apps/ios/README.md) |
 
 ## Repository
@@ -35,6 +36,7 @@ Status und offene Punkte: [PROGRESS.md](PROGRESS.md) · Plan: [IMPLEMENTATION_PL
 | Pfad | Inhalt |
 |---|---|
 | `apps/ios/` | iOS-App «Health Sync» und Swift-Paket `HealthSyncKit` (lokal mit Xcode gebaut, **nicht** in CI) |
+| `apps/android/` | Android-App «Health Sync» (Kotlin, Compose, Health Connect), lokal mit Gradle gebaut, **nicht** in CI |
 | `apps/web/` | Web-PWA (React, TypeScript, Vite, Tailwind, ECharts, MapLibre/MapKit JS) |
 | `services/api/` | FastAPI, Worker (`health_api/worker.py`), Alembic-Migrationen, Tests |
 | `packages/health-catalog/` | Versionierter HealthKit-Datenkatalog (Quelle der Wahrheit) |
