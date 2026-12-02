@@ -21,7 +21,12 @@ size="$(wc -c < "$file" | tr -d ' ')"
 log "Sicherung fertig: $(basename "$file") ($size Bytes)"
 
 # Aufbewahrung: Sicherungen älter als RETENTION_DAYS Tage löschen
-old="$(find "$BACKUP_DIR/dumps" -name 'health-*.dump' -mtime "+$RETENTION_DAYS" | wc -l | tr -d ' ')"
-find "$BACKUP_DIR/dumps" -name 'health-*.dump' -mtime "+$RETENTION_DAYS" -exec sh -c 'rm -f "$1" "$1.sha256"' _ {} \;
+# Erst die Liste bilden, dann löschen: Wird während des Suchlaufs gelöscht, bricht find mit «No such file» ab.
+expired="$(find "$BACKUP_DIR/dumps" -name 'health-*.dump' -mtime "+$RETENTION_DAYS")"
+old=0
+if [ -n "$expired" ]; then
+  old="$(printf '%s\n' "$expired" | wc -l | tr -d ' ')"
+  printf '%s\n' "$expired" | while IFS= read -r f; do rm -f "$f" "$f.sha256"; done
+fi
 find "$BACKUP_DIR/dumps" -name 'health-*.dump.sha256' -mtime "+$RETENTION_DAYS" -delete
 [ "$old" = "0" ] || log "Aufbewahrung: $old alte Sicherung(en) nach $RETENTION_DAYS Tagen gelöscht"
