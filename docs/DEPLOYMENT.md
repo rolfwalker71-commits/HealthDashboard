@@ -2,6 +2,10 @@
 
 Auf dem Server wird **nichts gebaut**. Die Images `health-api`, `health-worker` und `health-web` baut ausschliesslich GitHub Actions (nur `linux/amd64`) und veröffentlicht sie nach GHCR. Der LXC lädt sie nur.
 
+## Datenbank nicht migriert
+
+Werden nur die Images neu gezogen (`docker compose up -d`), fehlen die Migrationen. `GET /api/health` antwortet dann mit HTTP 503 und `schema_outdated`, der API-Container gilt als «unhealthy», und im Protokoll steht «Datenbank nicht migriert». Behebung: `git pull`, dann `scripts/deploy.sh`.
+
 ## Einmalig einrichten
 
 1. **LXC** mit aktivierten Features `nesting=1` (und bei Bedarf `keyctl=1`); Docker Engine mit Compose-Plugin installieren.

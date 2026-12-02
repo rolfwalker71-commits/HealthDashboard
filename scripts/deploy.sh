@@ -57,7 +57,8 @@ for i in $(seq 1 40); do
 done
 $C ps
 if [ -z "${OK:-}" ]; then
-  echo "FEHLER: API nicht erreichbar. Logs: docker compose logs --tail=100 api"
+  echo "FEHLER: API nicht erreichbar oder nicht bereit. Logs: docker compose logs --tail=100 api"
+  curl -sS "http://127.0.0.1:${WEB_PORT:-8080}/api/health" || true; echo  # nennt z. B. eine fehlende Migration
   echo "Rollback: siehe docs/DEPLOYMENT.md (Image-Rollback nur, wenn die Migration abwärtskompatibel ist)."
   exit 1
 fi

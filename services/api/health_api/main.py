@@ -2,7 +2,7 @@ import importlib
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
 from redis.asyncio import Redis
 from sqlalchemy import text
@@ -13,6 +13,7 @@ from .config import get_settings
 from .db import get_engine, session_maker
 from .platform_filter import PlatformFilter
 from .ratelimit import RedisRateLimiter
+from .schema_check import schema_problem
 from .routers import admin, analysis, auth, dashboards, data, config as config_router, me, sleep, special_read, sync, sync_special, workouts
 
 OPTIONAL_ROUTERS = ("account", "ai", "admin_ai", "reports", "notifications", "goals", "push", "sharing", "insights", "annotations")
@@ -28,6 +29,8 @@ def create_app(limiter=None) -> FastAPI:
         if limiter is None:
             redis = Redis.from_url(settings.redis_url)
             app.state.limiter = RedisRateLimiter(redis)
+        if problem := await schema_problem():
+            logging.getLogger(__name__).error(problem)  # nicht abbrechen: /api/health meldet den Grund
         async with session_maker()() as db:
             await ensure_bootstrap_admin(db, settings)
         yield
@@ -49,9 +52,13 @@ def create_app(limiter=None) -> FastAPI:
         )
 
     @app.get("/api/health", tags=["system"])
-    async def health() -> dict[str, str]:
+    async def health(response: Response) -> dict[str, str]:
         async with session_maker()() as db:
             await db.execute(text("SELECT 1"))
+        if problem := await schema_problem():
+            logging.getLogger(__name__).error(problem)
+            response.status_code = 503
+            return {"status": "schema_outdated", "version": __version__, "detail": problem}
         return {"status": "ok", "version": __version__}
 
     for name in OPTIONAL_ROUTERS:  # Module der Phase 5; fehlt ein Modul, wird es übersprungen
